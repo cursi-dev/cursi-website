@@ -3,6 +3,7 @@ export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',
   email: 'team@cursi.dev',
+  logo: '/icons/icon-512.png',
   apps: [
     {
       id: 'lasso-ri',

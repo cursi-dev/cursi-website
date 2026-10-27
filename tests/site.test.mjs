@@ -32,12 +32,21 @@ for (const locale of ['en', 'pt-br']) {
       assert.ok(html.includes(`href="${url}"`));
     }
     assert.ok(html.includes('name="robots" content="index, follow"'));
+    assert.ok(html.includes('rel="manifest" href="/manifest.webmanifest"'));
+    assert.ok(html.includes('href="/favicon.ico"'));
+    assert.ok(html.includes('href="/icons/icon-96.png"'));
+    assert.ok(html.includes('rel="apple-touch-icon" href="/icons/apple-touch-icon.png"'));
+    assert.ok(!html.includes('/icon.svg'));
     assert.ok(html.includes(`content="https://cursi.dev/social/cover-${locale}.png"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
     const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
     assert.ok(json, 'JSON-LD must be included in the static HTML');
     const graph = JSON.parse(json[1])['@graph'];
     assert.equal(graph.find((node) => node['@type'] === 'CollectionPage').inLanguage, copy.htmlLang);
+    const organization = graph.find((node) => node['@type'] === 'Organization');
+    assert.equal(organization.logo.url, 'https://cursi.dev/icons/icon-512.png');
+    assert.equal(organization.logo.width, 512);
+    assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
     assert.equal(apps.length, 2);
     assert.deepEqual(apps.map((app) => app.item.url), ['https://lassori.app', 'https://helloluneta.app']);
@@ -51,6 +60,14 @@ test('crawlers can discover both canonical languages and the sitemap', async () 
   for (const locale of ['en', 'pt-br']) assert.ok(sitemap.includes(`<loc>https://cursi.dev/${locale}/</loc>`));
   assert.ok(sitemap.includes('hreflang="pt-BR"'));
   assert.ok((await output('robots.txt')).includes('Sitemap: https://cursi.dev/sitemap.xml'));
+  const manifest = JSON.parse(await output('manifest.webmanifest'));
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.name, 'cursi.');
+  for (const icon of manifest.icons) {
+    const data = await readFile(new URL(`../out${icon.src}`, import.meta.url));
+    assert.equal(data.toString('hex', 0, 8), '89504e470d0a1a0a');
+    assert.equal(`${data.readUInt32BE(16)}x${data.readUInt32BE(20)}`, icon.sizes);
+  }
 });
 
 test('entry is a usable fallback with canonical and alternate language links', async () => {

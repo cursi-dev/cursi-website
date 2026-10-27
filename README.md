@@ -1,5 +1,7 @@
 # cursi.
 
+<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c. branco sobre grafite" />
+
 [![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
@@ -47,6 +49,7 @@ Cada versão tem cinco partes:
 │   │   ├── layout.tsx          # HTML com lang correto e idiomas permitidos
 │   │   └── page.tsx            # /en/ e /pt-br/, geradas estaticamente
 │   ├── globals.css             # Tokens, tipografia, temas e responsividade
+│   ├── manifest.ts             # Ícones e identidade para navegadores e dispositivos
 │   ├── robots.ts               # robots.txt e referência ao sitemap
 │   └── sitemap.ts              # URLs canônicas e alternâncias de idioma
 ├── components/
@@ -60,10 +63,13 @@ Cada versão tem cinco partes:
 │   └── site.ts                 # Nome, domínio, apps, ícones e URLs oficiais
 ├── public/
 │   ├── apps/                   # Ícones oficiais WebP, 512 × 512
+│   ├── brand/cursi-icon.png    # Imagem original aprovada do símbolo c., 1024 × 1024
+│   ├── icons/                  # Derivações do símbolo, de 16 a 512 px
 │   ├── fonts/manrope-OFL.txt   # Licença da fonte
 │   ├── social/                 # Capas de compartilhamento EN/PT-BR, 1200 × 630
 │   ├── _headers                # Cabeçalhos e cache para hospedagem estática
-│   └── icon.svg                # Favicon da cursi.
+│   └── favicon.ico             # Favicon c. com 16, 32 e 48 px
+├── scripts/generate-brand-assets.mjs # Gera ícones e capas a partir do original
 ├── tests/site.test.mjs          # Idiomas, HTML exportado, SEO e links
 ├── DESIGN.md                   # Regras visuais e escala compartilhada
 ├── PRODUCT.md                  # Propósito, público e princípios de UX
@@ -102,6 +108,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 - **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
 - **Contato:** `site.email` em `lib/site.ts` define o destinatário. Os textos `contactSubject` e `contactBody` em `lib/i18n.ts` definem o e-mail preenchido por idioma. O link `mailto:` é gerado no HTML estático e funciona sem JavaScript.
 - **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, incluindo textos, rótulos de acessibilidade, títulos e descrições de busca.
+- **Logo e favicons:** o original aprovado fica em `public/brand/cursi-icon.png`. Após substituí-lo, execute `npm run brand:generate` para atualizar o favicon ICO, PNGs, ícone Apple e capas sociais dos dois idiomas. O gerador usa Sharp e preserva o desenho original. `site.logo` referencia a versão de 512 px usada nos dados estruturados.
 - **SEO:** `lib/seo.ts` usa `site.url` para URLs canônicas, alternâncias de idioma, Open Graph, Twitter e dados estruturados. As imagens sociais ficam em `public/social/`.
 
 ### Origem dos ícones
@@ -155,7 +162,9 @@ ficam apenas neste README.
 - [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os dois apps. Não inventa preços, avaliações nem disponibilidade.
-- Open Graph e Twitter usam imagens PNG locais de 1200 × 630, traduzidas.
+- Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo c. aprovado e texto traduzido.
+- Favicon ICO, PNG de 96 px para superfícies de busca, Apple Touch Icon de 180 px e manifest com ícones de 192/512 px usam o mesmo símbolo.
+- `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.
 
 Após publicar, o sitemap pode ser enviado ao Google Search Console da propriedade
@@ -167,7 +176,7 @@ não garantem resultados enriquecidos ou posição nas buscas.
 
 Os testes de regressão verificam prioridade da escolha manual, idioma do navegador,
 fallback, conteúdo traduzido no HTML exportado, canonical, `hreflang`, JSON-LD,
-links dos produtos, sitemap e robots. Execute depois do build:
+links dos produtos, sitemap, robots, logo, favicons e manifest exportado. Execute depois do build:
 
 ```sh
 npm run typecheck
