@@ -1,77 +1,187 @@
 # cursi.
 
-Landing page real e responsiva de um estúdio independente de apps para o ecossistema Apple. Next.js App Router + TypeScript + Tailwind CSS 4, com exportação estática.
+[![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Google Fonts](https://img.shields.io/badge/Google_Fonts-Manrope-202020?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/specimen/Manrope)
+
+Site do estúdio independente **cursi.**, que cria apps para o ecossistema Apple.
+Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
+
+## Apps
+
+| App | Proposta | Site oficial |
+| --- | --- | --- |
+| <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | Organizar comunicados, documentos e eventos de relações com investidores. | [lassori.app](https://lassori.app) |
+| <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Ajudar crianças e famílias a reconhecer e conversar sobre emoções. | [helloluneta.app](https://helloluneta.app) |
+
+[![Lasso RI](https://img.shields.io/badge/Lasso_RI-lassori.app-202020?style=flat-square)](https://lassori.app)
+[![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
+
+Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
+
+## Estrutura do site
+
+A raiz `/` detecta o idioma preferido do navegador e abre `/pt-br/` para português
+ou `/en/` para os demais idiomas. Uma escolha manual anterior tem prioridade. As URLs
+explícitas sempre respeitam o idioma pedido, sem redirecionar novamente. O cabeçalho
+oferece um link para trocar de idioma; ele funciona mesmo sem JavaScript.
+
+Cada versão tem quatro partes:
+
+1. **Cabeçalho:** marca cursi., navegação para Apps e Estúdio, troca de idioma e aparência.
+2. **Apresentação (`#top`):** proposta do estúdio e atalho para os apps.
+3. **Apps (`#apps`):** ícone oficial, categoria, descrição e link para cada site. Toda a área do app é clicável.
+4. **Estúdio (`#studio`) e rodapé:** apresentação, assinatura e retorno ao topo.
+
+```text
+.
+├── app/
+│   ├── (entry)/
+│   │   ├── layout.tsx          # Documento da entrada neutra
+│   │   └── page.tsx            # Detecção de idioma e conteúdo de fallback
+│   ├── [locale]/
+│   │   ├── layout.tsx          # HTML com lang correto e idiomas permitidos
+│   │   └── page.tsx            # /en/ e /pt-br/, geradas estaticamente
+│   ├── globals.css             # Tokens, tipografia, temas e responsividade
+│   ├── robots.ts               # robots.txt e referência ao sitemap
+│   └── sitemap.ts              # URLs canônicas e alternâncias de idioma
+├── components/
+│   ├── home-page.tsx           # Composição compartilhada da landing page
+│   ├── language-switch.tsx     # Troca manual e detecção na entrada
+│   ├── site-document.tsx       # HTML, Manrope e tema antes do paint
+│   └── theme-switch.tsx        # Aparência clara, automática ou escura
+├── lib/
+│   ├── i18n.ts                 # Textos EN/PT-BR e seleção de idioma
+│   ├── seo.ts                  # Metadados e dados estruturados JSON-LD
+│   └── site.ts                 # Nome, domínio, apps, ícones e URLs oficiais
+├── public/
+│   ├── apps/                   # Ícones oficiais WebP, 512 × 512
+│   ├── fonts/manrope-OFL.txt   # Licença da fonte
+│   ├── social/                 # Capas de compartilhamento EN/PT-BR, 1200 × 630
+│   ├── _headers                # Cabeçalhos e cache para hospedagem estática
+│   └── icon.svg                # Favicon da cursi.
+├── tests/site.test.mjs          # Idiomas, HTML exportado, SEO e links
+├── DESIGN.md                   # Regras visuais e escala compartilhada
+├── PRODUCT.md                  # Propósito, público e princípios de UX
+├── next.config.ts              # Exportação estática para out/
+└── README.md
+```
 
 ## Rodar localmente
 
-Requer Node.js 22 LTS (ou posterior compatível) e npm.
+Requer **Node.js 22 LTS** e npm. As versões de Node estão em `.node-version` e `.nvmrc`.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000. Para encerrar, pressione Ctrl+C.
+Abra [localhost:3000](http://localhost:3000). Para encerrar, pressione `Ctrl+C`.
 
-## Gerar e conferir a versão de produção
+## Conferir a versão de produção
 
 ```sh
 npm run typecheck
 npm run build
+npm test
 npm run preview
 ```
 
-O build gera a pasta `out/`, que pode ser servida por qualquer hospedagem de arquivos estáticos. `preview` disponibiliza essa pasta na porta 3000. Encerre o servidor de desenvolvimento antes de usar a mesma porta.
+O build gera `out/`, que pode ser servido por qualquer hospedagem de arquivos estáticos.
+O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de iniciá-lo.
 
-## Editar
+## Editar conteúdo e aparência
 
-- `lib/site.ts`: textos principais e URLs dos apps. Substitua cada `url: null` por uma URL HTTPS confirmada. O link real aparece automaticamente; com `null`, aparece o texto não interativo “Link coming soon”.
-- `app/page.tsx`: estrutura, seção do estúdio e composição dos apps. As três frases principais preservam a copy fornecida.
-- `app/globals.css`: cores, tamanhos, espaços, responsividade, temas e transições. Todas as cores da interface usam variáveis CSS.
-- `components/theme-switch.tsx`: aparência clara, automática ou escura. A preferência manual fica no navegador. Na opção automática, mudanças do sistema são acompanhadas pelo CSS.
-- `app/layout.tsx`: título, descrição e metadados sociais. Acrescente URL canônica e imagem social quando houver domínio e material de marca confirmados.
-- `public/icon.svg`: favicon tipográfico provisório, editável.
-- `public/fonts/`: Geist auto-hospedada e sua licença SIL OFL.
+- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain` e `icon`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
+- **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As duas imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
+- **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
+- **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
+- **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, incluindo textos, rótulos de acessibilidade, títulos e descrições de busca.
+- **SEO:** `lib/seo.ts` usa `site.url` para URLs canônicas, alternâncias de idioma, Open Graph, Twitter e dados estruturados. As imagens sociais ficam em `public/social/`.
 
-As formas dos apps são composições editoriais abstratas em CSS, não ícones oficiais ou capturas dos produtos. Não há recursos, plataformas específicas por app, preços ou disponibilidade inventados. As formas podem ser substituídas por imagens reais em `public/` quando estiverem disponíveis.
+### Origem dos ícones
 
-## Publicar pelo GitHub
+As imagens são versões WebP otimizadas dos arquivos usados pelos próprios produtos:
 
-O projeto funciona sem banco de dados, chaves, serviços de API ou variáveis de ambiente.
+- Lasso RI: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
+- Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
 
-### Cloudflare Pages (Git integration)
+As cores e o desenho dos ícones foram preservados. Eles identificam os produtos; não são capturas de tela.
 
-1. No painel do Cloudflare, abra **Workers & Pages → Create application → Pages → Import an existing Git repository**.
-2. Autorize e selecione **patrickfcf/cursi-website**. Branch de produção: **main**. Diretório raiz: a raiz do repositório.
-3. Escolha o preset **Next.js (Static HTML Export)**, se disponível, ou **None**.
-4. Confirme **Build command: `npm run build`** e **Build output directory: `out`**.
-5. Defina **NODE_VERSION = 22** nas variáveis de build. O arquivo `.node-version` também fixa essa versão.
-6. Salve e publique. Os próximos pushes em `main` atualizam o site automaticamente.
-7. Conecte seu domínio em **Custom domains** quando ele estiver confirmado.
+## Publicação
 
-Este é um site estático. Não precisa de adaptador Next.js para Workers, OpenNext, `next-on-pages`, funções ou bindings. Não use `.next` como saída no Pages.
+O projeto não exige banco de dados, chaves de API nem variáveis de ambiente em runtime.
+
+### Cloudflare Pages com Git integration
+
+1. Em **Workers & Pages**, crie um projeto Pages e importe `patrickfcf/cursi-website`.
+2. Selecione a branch de produção `main` e a raiz do repositório como diretório raiz.
+3. Use o preset **Next.js (Static HTML Export)**, quando disponível, ou **None**.
+4. Configure **Build command:** `npm run build`; **Build output directory:** `out`.
+5. Defina **NODE_VERSION = 22**. O arquivo `.node-version` também fixa essa versão.
+6. Publique e associe **cursi.dev** em **Custom domains**. Pushes posteriores em `main` acionam novos builds.
+
+Use `out/` como saída. A exportação estática dispensa Workers, OpenNext, funções e bindings.
 
 ### Outra hospedagem estática
 
-Execute `npm ci` e `npm run build`, depois publique o conteúdo de `out/` na raiz do domínio. `public/_headers` define cabeçalhos de segurança básicos e cache longo somente para os assets com hash do Next.js. O Cloudflare Pages lê esse arquivo na saída.
+Execute `npm ci` e `npm run build` e publique o conteúdo de `out/` na raiz do domínio.
+O Cloudflare Pages lê `public/_headers`, copiado para a saída, com cache longo apenas para assets com hash.
 
-Para hospedar em um subdiretório (por exemplo, GitHub Pages em `/cursi-website/`), configure `basePath` no Next.js e ajuste o caminho do favicon antes de gerar novamente.
+Para um subdiretório, configure `basePath` em `next.config.ts` e revise caminhos absolutos
+para ícones, favicon e metadados antes de compilar.
 
 ## Acessibilidade e privacidade
 
-HTML semântico, link de salto para o conteúdo, foco visível, navegação por teclado, ícones decorativos ocultos de leitores de tela e respeito a `prefers-reduced-motion`. Os temas seguem a preferência do sistema, com escolha manual persistida localmente. Nenhum rastreador, formulário, cookie ou fonte externa.
+HTML semântico, salto para conteúdo, foco visível, navegação por teclado, controles de
+44 × 44 px, textos legíveis e respeito a `prefers-reduced-motion`. Os links externos
+anunciam a abertura em nova aba e usam `noopener noreferrer`.
 
-## Decisões visuais
+O tema acompanha o sistema ou a escolha manual. Tema e idioma usam apenas `localStorage` para lembrar preferências. Não há
+rastreadores, formulário, cookies ou fontes externas em runtime. Os badges do Shields.io
+ficam apenas neste README.
 
-Direção: landing page editorial monocromática para um estúdio indie, com tipografia sans marcante e espaço generoso. Variação 6/10, movimento 3/10 e densidade 2/10. A marca é texto, os painéis são retos e o controle de aparência é arredondado. Movimento apenas na entrada e no hover, sempre com alternativa sem animação.
+## SEO e idiomas
 
-## Referências técnicas
+- `/en/` e `/pt-br/` têm HTML estático completo e `lang` correto antes de qualquer JavaScript.
+- Título, descrição e metadados sociais traduzidos por idioma.
+- Canonical próprio, `hreflang` recíproco para `en`, `pt-BR` e entrada `x-default`.
+- A raiz mantém conteúdo de fallback e canonical para `/en/`, evitando uma terceira cópia canônica.
+- [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
+- [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
+- JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os dois apps. Não inventa preços, avaliações nem disponibilidade.
+- Open Graph e Twitter usam imagens PNG locais de 1200 × 630, traduzidas.
+- Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.
+
+Após publicar, o sitemap pode ser enviado ao Google Search Console da propriedade
+`cursi.dev`. Isso depende do acesso à propriedade; este projeto não inclui credenciais
+nem faz submissões automáticas. Dados estruturados ajudam a descrever o conteúdo e
+não garantem resultados enriquecidos ou posição nas buscas.
+
+## Validação
+
+Os testes de regressão verificam prioridade da escolha manual, idioma do navegador,
+fallback, conteúdo traduzido no HTML exportado, canonical, `hreflang`, JSON-LD,
+links dos produtos, sitemap e robots. Execute depois do build:
+
+```sh
+npm run typecheck
+npm run build
+npm test
+```
+
+Na revisão visual, confira `320`, `390`, `768` e `1280` px, ambos os idiomas,
+os três modos de aparência, persistência após recarregar, foco por teclado e links
+dos dois produtos. Métricas locais variam com dispositivo, rede e hospedagem.
+
+## Referências
 
 - [Exportação estática no Next.js](https://nextjs.org/docs/app/guides/static-exports)
+- [Fontes no Next.js](https://nextjs.org/docs/app/getting-started/fonts)
+- [Versões localizadas no Google Search](https://developers.google.com/search/docs/specialty/international/localized-versions)
 - [Tailwind CSS com Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
-
-- [Sites estáticos Next.js no Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
-
-## Validação desta versão
-
-Build de produção, TypeScript e auditoria npm passaram. Lighthouse local com perfil mobile: desempenho 98, acessibilidade 100, boas práticas 100 e SEO 100; LCP 2,3 s e CLS 0. São medidas locais, não uma garantia de desempenho da hospedagem. Verificados os layouts de 320, 390, 768 e 1280 px, navegação por âncoras, temas e persistência após recarregar.
+- [Next.js estático no Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
+- [Badges do Shields.io](https://shields.io/badges/static-badge)

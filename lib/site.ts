@@ -1,10 +1,21 @@
-/** Confirmed content only. Replace null with a verified https:// URL. */
+/** Product copy and artwork are sourced from each app's official website. */
 export const site = {
   name: 'cursi.',
-  tagline: 'Independent apps for the Apple ecosystem.',
-  lineup: "Lasso RI · Luneta · and what's next.",
+  url: 'https://cursi.dev',
   apps: [
-    { id: 'lasso-ri', name: 'Lasso RI', url: null as string | null, artwork: 'lasso' },
-    { id: 'luneta', name: 'Luneta', url: null as string | null, artwork: 'luneta' },
+    {
+      id: 'lasso-ri',
+      name: 'Lasso RI',
+      url: 'https://lassori.app',
+      domain: 'lassori.app',
+      icon: '/apps/lasso-ri.webp',
+    },
+    {
+      id: 'luneta',
+      name: 'Luneta',
+      url: 'https://helloluneta.app',
+      domain: 'helloluneta.app',
+      icon: '/apps/luneta.webp',
+    },
   ],
-};
+} as const;
