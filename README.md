@@ -1,5 +1,29 @@
 # cursi.
 
+## Livro
+
+`/livro/` apresenta **O Dr. Bicicletinha e a magia dos sorrisos**, de Patrick F. C.
+Fonseca, com versão em inglês em `/en/book/`. O link Livro/Book fica na navegação.
+As páginas são exportadas como HTML completo e preservam o idioma ao trocar de tema
+e a página do livro ao trocar de idioma. A edição anunciada é em português.
+
+Dados em `lib/book.ts`; textos em `lib/i18n.ts`; apresentação em
+`components/book-page.tsx`. Inclui sinopse adaptada, autor, ficha técnica, quatro
+livrarias, o comparador Booklover e o catálogo da editora. Preços e estoque ficam
+nas lojas. Há canonical, hreflang, sitemap, metadados sociais e JSON-LD `Book`.
+
+Fontes consultadas em 27/10/2026:
+
+- [Catálogo oficial da Ases da Literatura](https://asesdaliteratura.com/catalogo/livros/o-dr-bicicletinha-e-a-magia-dos-sorrisos/): título, autor, selo Asinha, ISBN 9786552287274, publicação em 15/01/2026, 60 páginas e sinopse.
+- [Um Livro](https://loja.umlivro.com.br/o-dr--bicicletinha-e-a-magia-dos-sorrisos-7786468/p): 1ª edição, capa comum e idioma português.
+- [Amazon](https://www.amazon.com.br/dr-bicicletinha-magia-dos-sorrisos/dp/6552287275): identificador ISBN-10 6552287275, correspondente ao ISBN-13 desta edição.
+- [Capa oficial](https://asesdaliteratura.com/catalogo/wp-content/uploads/2026/03/CapaFrente_9786552287274-1.webp), salva em `public/books/dr-bicicletinha.webp`. Preservar a arte e as proporções.
+- [Perfil do autor no Clube de Autores](https://clubedeautores.com.br/livros/autores/patrick-fonseca): atuação como doutor palhaço na ONG Presente de Alegria e inspiração para a escrita infantil.
+
+Não confundir com a edição independente de 2025, ISBN 9786598688448.
+Para regenerar os dois cards sociais de 1200 × 630 a partir da capa: `npm run book:generate`.
+Os arquivos gerados em `public/social/book-*.png` são versionados.
+
 <img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c. branco sobre grafite" />
 
 [![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)

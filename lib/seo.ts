@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { locales, translations, type Locale } from '@/lib/i18n';
+import { bookTranslations, locales, translations, type Locale } from '@/lib/i18n';
+import { book } from '@/lib/book';
 import { site } from '@/lib/site';
 
 export const languageAlternates = {
@@ -7,6 +8,56 @@ export const languageAlternates = {
   'pt-BR': `${site.url}/pt-br/`,
   'x-default': `${site.url}/`,
 };
+
+export const bookLanguageAlternates = {
+  en: `${site.url}${book.paths.en}`,
+  'pt-BR': `${site.url}${book.paths['pt-br']}`,
+  'x-default': `${site.url}${book.paths['pt-br']}`,
+};
+
+export function bookMetadata(locale: Locale): Metadata {
+  const copy = bookTranslations[locale];
+  const base = pageMetadata(locale);
+  const image = { url: `/social/book-${locale}.png`, width: 1200, height: 630, alt: copy.coverAlt };
+  return {
+    ...base,
+    title: copy.pageTitle,
+    description: copy.description,
+    alternates: { canonical: book.paths[locale], languages: bookLanguageAlternates },
+    openGraph: {
+      type: 'book', url: book.paths[locale], siteName: site.name,
+      title: copy.pageTitle, description: copy.description, locale: translations[locale].ogLocale,
+      alternateLocale: [translations[locale === 'en' ? 'pt-br' : 'en'].ogLocale],
+      authors: [book.authorFullName], isbn: book.isbn, releaseDate: book.published, images: [image],
+    },
+    twitter: { card: 'summary_large_image', title: copy.pageTitle, description: copy.description, images: [image] },
+  };
+}
+
+export function bookStructuredData(locale: Locale) {
+  const copy = bookTranslations[locale];
+  const bookId = `${site.url}${book.paths['pt-br']}#book`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage', '@id': `${site.url}${book.paths[locale]}#webpage`,
+        url: `${site.url}${book.paths[locale]}`, name: copy.pageTitle,
+        description: copy.description, inLanguage: translations[locale].htmlLang,
+        isPartOf: { '@id': `${site.url}/#website` }, mainEntity: { '@id': bookId },
+      },
+      {
+        '@type': 'Book', '@id': bookId, name: book.title, isbn: book.isbn,
+        url: `${site.url}${book.paths['pt-br']}`, image: `${site.url}${book.cover}`,
+        author: { '@type': 'Person', name: book.authorFullName, alternateName: book.author },
+        publisher: { '@type': 'Organization', name: book.publisher, url: 'https://asesdaliteratura.com/' },
+        datePublished: book.published, numberOfPages: book.pages, bookEdition: '1',
+        inLanguage: 'pt-BR', bookFormat: 'https://schema.org/Paperback', genre: 'Literatura infantil',
+        description: bookTranslations['pt-br'].synopsisParagraphs.join(' '), sameAs: book.publisherUrl,
+      },
+    ],
+  };
+}
 
 export function pageMetadata(locale: Locale): Metadata {
   const copy = translations[locale];
