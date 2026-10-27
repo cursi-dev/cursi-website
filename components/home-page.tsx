@@ -5,6 +5,7 @@ import { translations, type Locale } from '@/lib/i18n';
 import { structuredData } from '@/lib/seo';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { site } from '@/lib/site';
+import { book } from '@/lib/book';
 
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = translations[locale];
@@ -19,6 +20,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <nav aria-label={copy.navigation} className="nav-links">
             <a href="#apps">{copy.apps}</a>
             <a href="#studio">{copy.studio}</a>
+            <a href={book.paths[locale]}>{copy.book}</a>
           </nav>
           <div className="header-preferences">
             <LanguageSwitch locale={locale} />

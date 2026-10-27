@@ -14,13 +14,13 @@ export function LanguageRedirect() {
   return null;
 }
 
-export function LanguageSwitch({ locale }: { locale: Locale }) {
+export function LanguageSwitch({ locale, href }: { locale: Locale; href?: string }) {
   const nextLocale = locale === 'en' ? 'pt-br' : 'en';
   function saveLanguage() {
     try { localStorage.setItem(languageKey, nextLocale); } catch { /* The link works without storage. */ }
   }
   return (
-    <a className="language-switch" href={`/${nextLocale}/`} hrefLang={translations[nextLocale].htmlLang} lang={translations[nextLocale].htmlLang} onClick={saveLanguage}>
+    <a className="language-switch" href={href ?? `/${nextLocale}/`} hrefLang={translations[nextLocale].htmlLang} lang={translations[nextLocale].htmlLang} onClick={saveLanguage}>
       {nextLocale === 'en' ? 'English' : 'Português'}
     </a>
   );

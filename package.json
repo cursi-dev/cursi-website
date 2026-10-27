@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "serve out -l 3000",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "brand:generate": "node --experimental-strip-types scripts/generate-brand-assets.mjs"
+    "brand:generate": "node --experimental-strip-types scripts/generate-brand-assets.mjs",
+    "book:generate": "node --experimental-strip-types scripts/generate-book-assets.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

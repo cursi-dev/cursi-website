@@ -60,6 +60,14 @@ all other content uses normal document order. No scroll interception.
 
 ## Asset sources
 
+Book pages reuse the same shell, Manrope, semantic theme tokens, Phosphor icons and
+44px controls. A split hero pairs the title and purchase anchor with the full,
+uncropped official cover; below 768px, the introduction precedes the cover.
+Synopsis and author copy sit beside a semantic edition list on desktop, stacking
+on mobile. Four bookstore links form a two-column list, then one column on mobile.
+Booklover is a separate comparison link. Keep the artwork colorful in both themes.
+Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
+
 `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are optimized 512px versions
 of the official website icons. Source URLs are documented in README.md.
 

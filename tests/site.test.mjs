@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { preferredLocale, translations } from '../lib/i18n.ts';
+import { book } from '../lib/book.ts';
+import { bookTranslations } from '../lib/i18n.ts';
 
 const output = (path) => readFile(new URL(`../out/${path}`, import.meta.url), 'utf8');
 
@@ -76,3 +78,43 @@ test('entry is a usable fallback with canonical and alternate language links', a
   assert.ok(html.includes('href="/pt-br/"'));
   assert.ok(html.includes('rel="canonical" href="https://cursi.dev/en/"'));
 });
+
+for (const locale of ['en', 'pt-br']) {
+  test(`${locale}: book exports a complete, discoverable page for the correct edition`, async () => {
+    const path = book.paths[locale];
+    const html = await output(`${path.slice(1)}index.html`);
+    assert.ok(html.includes(`<html lang="${translations[locale].htmlLang}"`));
+    assert.ok(html.includes(`<title>${bookTranslations[locale].pageTitle}</title>`));
+    assert.ok(html.includes(`rel="canonical" href="https://cursi.dev${path}"`));
+    assert.ok(html.includes('hrefLang="pt-BR" href="https://cursi.dev/livro/"'));
+    assert.ok(html.includes('hrefLang="en" href="https://cursi.dev/en/book/"'));
+    const otherPath = book.paths[locale === 'en' ? 'pt-br' : 'en'];
+    assert.ok(html.includes(`class="language-switch" href="${otherPath}"`));
+    for (const anchor of ['comprar', 'sinopse']) {
+      assert.ok(html.includes(`href="#${anchor}"`));
+      assert.ok(html.includes(`id="${anchor}"`));
+    }
+    for (const url of [...book.stores.map((store) => store.url), book.publisherUrl, book.comparisonUrl]) {
+      assert.ok(html.includes(`href="${url}"`));
+    }
+    assert.ok(html.includes(`src="${book.cover}"`));
+    assert.ok(html.includes('property="og:type" content="book"'));
+    assert.ok(html.includes(`content="https://cursi.dev/social/book-${locale}.png"`));
+    const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+    assert.ok(json);
+    const graph = JSON.parse(json[1])['@graph'];
+    const edition = graph.find((node) => node['@type'] === 'Book');
+    assert.equal(edition.isbn, '9786552287274');
+    assert.equal(edition.datePublished, '2026-01-15');
+    assert.equal(edition.numberOfPages, 60);
+    assert.equal(edition.inLanguage, 'pt-BR');
+    assert.equal(edition.author.name, book.authorFullName);
+    assert.equal(edition.publisher.name, 'Ases da Literatura');
+    assert.ok(!('offers' in edition) && !('aggregateRating' in edition));
+    const image = await readFile(new URL(`../out/social/book-${locale}.png`, import.meta.url));
+    assert.equal(image.readUInt32BE(16), 1200);
+    assert.equal(image.readUInt32BE(20), 630);
+    assert.ok((await output(`${locale}/index.html`)).includes(`href="${path}"`));
+    assert.ok((await output('sitemap.xml')).includes(`<loc>https://cursi.dev${path}</loc>`));
+  });
+}

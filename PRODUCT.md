@@ -14,6 +14,10 @@ Visitors need to identify the studio, understand each app and reach its official
 A small studio landing page presenting Lasso RI and Luneta, with direct links to
 https://lassori.app and https://helloluneta.app.
 
+The book pages at /livro/ (Portuguese) and /en/book/ (English) also present Patrick
+Fonseca's children's book with its official cover, synopsis, edition details and
+external purchase links. The advertised Ases da Literatura edition is in Portuguese.
+
 ## Brand Personality
 
 Independent, clear and considered. Keep the monochrome studio identity and provide equivalent English and Brazilian
