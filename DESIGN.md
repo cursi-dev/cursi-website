@@ -1,0 +1,71 @@
+# cursi. design system
+
+## Visual direction
+
+Refine the existing monochrome studio identity. Real, colorful app icons distinguish
+products. Keep equivalent English and Brazilian Portuguese copy, preserving `#top`, `#apps`, `#studio` and `#lasso-ri` anchors.
+Design variance 5/10, motion intensity 3/10, visual density 3/10.
+
+## Color and themes
+
+Use semantic CSS variables in `app/globals.css`, never component-specific color overrides.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Background | `#fafafa` | `#141414` |
+| Foreground | `#202020` | `#f4f4f4` |
+| Muted text | `#606060` | `#ababab` |
+| Line | `#dedede` | `#363636` |
+| App surface | `#f0f0f0` | `#1e1e1e` |
+| Selected control | `#e4e4e4` | `#383838` |
+
+The entire page follows one theme. System preference is the default; manual overrides
+use `data-theme` and `localStorage`. Official app artwork retains its own palette in both themes.
+
+## Typography
+
+Manrope variable from Google Fonts, self-hosted by `next/font/google` with `display: swap`.
+One family, different weights, with Arial/Helvetica fallbacks.
+
+- Small labels and links: 14px.
+- Body: 16px, line height 1.6; app copy limited to 42ch.
+- App titles: 24px, weight 650, line height 1.25.
+- Section headings: fluid 32–48px; studio heading 32–60px.
+- Hero description: fluid 28–44px.
+- Wordmark: fluid 72–96px, weight 750; tracking no tighter than -0.04em.
+
+## Layout and spacing
+
+Content shell max-width 1248px, with fluid 24–64px gutters. Use shared `--space-*`
+tokens in multiples of 4px. Desktop section spacing is 64–80px; mobile spacing 48px.
+Two equally sized app columns with a 32px gap become one column below 768px.
+Below 768px, language and appearance controls occupy a second header row so all targets remain usable.
+
+## Components
+
+- App artwork: 280px high desktop, 240px mobile, 12px corner radius, one border, no shadow.
+- App icons: 176px desktop, 144px mobile, 16px corner radius, reserved square dimensions.
+- App content: category, 24px title, short description, explicit domain link.
+- The entire app entry is one anchor. Avoid nested links or multiple tab stops for the same destination.
+- Interactive controls and circular arrows: 44px; appearance group uses a pill outline.
+- Icons: Phosphor regular, 20px directional icons, 16px theme controls.
+
+## Motion and accessibility
+
+Motion intensity 3: one short wordmark entrance and restrained pointer hover feedback.
+Gate transforms behind `prefers-reduced-motion: no-preference`; hover transforms also
+require a fine pointer. Content is visible without JavaScript or animations.
+Keyboard focus has a 2px foreground outline, offset 6px. Skip link sits at layer 10;
+all other content uses normal document order. No scroll interception.
+
+## Asset sources
+
+`public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are optimized 512px versions
+of the official website icons. Source URLs are documented in README.md.
+
+## Localization
+
+Keep both translations in lib/i18n.ts. Use complete translated sentences and translate
+accessible labels too. Language links show the destination language in its own language.
+Test the longer Portuguese headings and footer at 320px. The HTML lang is set statically
+by each root layout, not changed after hydration.

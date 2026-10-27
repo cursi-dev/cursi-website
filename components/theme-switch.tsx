@@ -1,5 +1,6 @@
 'use client';
 
+import { translations, type Locale } from '@/lib/i18n';
 import { useSyncExternalStore } from 'react';
 import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react';
 
@@ -28,12 +29,13 @@ function getTheme(): Theme {
 }
 const getServerTheme = (): Theme => 'system';
 
-export function ThemeSwitch() {
+export function ThemeSwitch({ locale }: { locale: Locale }) {
+  const copy = translations[locale];
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
   const options = [
-    { value: 'light', label: 'Light appearance', icon: SunIcon },
-    { value: 'system', label: 'System appearance', icon: DesktopIcon },
-    { value: 'dark', label: 'Dark appearance', icon: MoonIcon },
+    { value: 'light', label: copy.themes.light, icon: SunIcon },
+    { value: 'system', label: copy.themes.system, icon: DesktopIcon },
+    { value: 'dark', label: copy.themes.dark, icon: MoonIcon },
   ] as const;
 
   function selectTheme(next: Theme) {
@@ -44,7 +46,7 @@ export function ThemeSwitch() {
   }
 
   return (
-    <div className="theme-switch" role="group" aria-label="Appearance">
+    <div className="theme-switch" role="group" aria-label={copy.appearance}>
       {options.map(({ value, label, icon: Icon }) => (
         <button key={value} type="button" aria-label={label} title={label}
           aria-pressed={theme === value} onClick={() => selectTheme(value)}>

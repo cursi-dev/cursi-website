@@ -1,0 +1,44 @@
+# Product
+
+## Register
+
+brand
+
+## Users
+
+People discovering cursi. and its independent apps for the Apple ecosystem.
+Visitors need to identify the studio, understand each app and reach its official website.
+
+## Product Purpose
+
+A small studio landing page presenting Lasso RI and Luneta, with direct links to
+https://lassori.app and https://helloluneta.app.
+
+## Brand Personality
+
+Independent, clear and considered. Keep the monochrome studio identity and provide equivalent English and Brazilian
+Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
+
+## Anti-references
+
+Oversized objects, inconsistent app panels, placeholder product links and invented
+product availability. Avoid decorative complexity that competes with the apps.
+
+## Design Principles
+
+- Give both apps equal prominence and a predictable path to their websites.
+- Keep the studio identity recognizable while improving proportions and readability.
+- Use shared tokens for recurring sizes, spacing and interaction states.
+- Describe only capabilities confirmed by the official app websites.
+
+## Accessibility & Inclusion
+
+Maintain semantic landmarks, visible keyboard focus, a skip link, readable contrast,
+44px interaction targets and reduced-motion support. Preserve system, light and dark themes.
+
+## Languages and discovery
+
+Generate /en/ and /pt-br/ as complete static documents. Detect browser language only
+at the neutral entry; explicit URLs take precedence. Remember manual language selection.
+Use canonical URLs, reciprocal hreflang, sitemap, robots, translated social metadata
+and factual structured data. Never invent offers, reviews or app availability.

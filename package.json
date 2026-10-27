@@ -6,7 +6,8 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "preview": "serve out -l 3000"
+    "preview": "serve out -l 3000",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -19,7 +20,6 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "geist": "1.8.2",
     "serve": "^14.2.4",
     "tailwindcss": "4.3.3",
     "typescript": "^5.9.0"
