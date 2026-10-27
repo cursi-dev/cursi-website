@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowDownRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
+import { ArrowDownRightIcon, ArrowUpRightIcon, EnvelopeSimpleIcon } from '@phosphor-icons/react/ssr';
 import { LanguageSwitch } from '@/components/language-switch';
 import { translations, type Locale } from '@/lib/i18n';
 import { structuredData } from '@/lib/seo';
@@ -8,6 +8,7 @@ import { site } from '@/lib/site';
 
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = translations[locale];
+  const contactHref = `mailto:${site.email}?subject=${encodeURIComponent(copy.contactSubject)}&body=${encodeURIComponent(copy.contactBody)}`;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)).replace(/</g, '\\u003c') }} />
@@ -69,6 +70,20 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="studio-bottom">
               <p>{copy.studioDescription}</p>
               <p className="next-copy">{copy.next}<ArrowUpRightIcon size={24} aria-hidden="true" /></p>
+            </div>
+          </section>
+          <section id="contact" className="contact-section" aria-labelledby="contact-title">
+            <div className="contact-copy">
+              <h2 id="contact-title">{copy.contactTitle}<span className="heading-period">.</span></h2>
+              <p className="contact-description">{copy.contactDescription}</p>
+            </div>
+            <div className="contact-actions">
+              <a className="contact-button" href={contactHref} aria-describedby="contact-email contact-hint">
+                <EnvelopeSimpleIcon size={20} aria-hidden="true" />
+                {copy.contactAction}
+              </a>
+              <p id="contact-email" className="contact-email">{site.email}</p>
+              <p id="contact-hint" className="contact-hint">{copy.contactHint}</p>
             </div>
           </section>
         </main>

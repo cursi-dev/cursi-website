@@ -2,6 +2,7 @@
 export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',
+  email: 'team@cursi.dev',
   apps: [
     {
       id: 'lasso-ri',

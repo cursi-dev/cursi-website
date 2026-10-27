@@ -29,12 +29,13 @@ ou `/en/` para os demais idiomas. Uma escolha manual anterior tem prioridade. As
 explícitas sempre respeitam o idioma pedido, sem redirecionar novamente. O cabeçalho
 oferece um link para trocar de idioma; ele funciona mesmo sem JavaScript.
 
-Cada versão tem quatro partes:
+Cada versão tem cinco partes:
 
 1. **Cabeçalho:** marca cursi., navegação para Apps e Estúdio, troca de idioma e aparência.
 2. **Apresentação (`#top`):** proposta do estúdio e atalho para os apps.
 3. **Apps (`#apps`):** ícone oficial, categoria, descrição e link para cada site. Toda a área do app é clicável.
-4. **Estúdio (`#studio`) e rodapé:** apresentação, assinatura e retorno ao topo.
+4. **Estúdio (`#studio`):** apresentação do estúdio independente.
+5. **Contato (`#contact`) e rodapé:** convite para conversar, e-mail da equipe, assinatura e retorno ao topo. O botão abre uma mensagem para `team@cursi.dev`, com assunto e corpo no idioma da página. A pessoa revisa e envia pelo próprio aplicativo de e-mail.
 
 ```text
 .
@@ -99,6 +100,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 - **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As duas imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
 - **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
+- **Contato:** `site.email` em `lib/site.ts` define o destinatário. Os textos `contactSubject` e `contactBody` em `lib/i18n.ts` definem o e-mail preenchido por idioma. O link `mailto:` é gerado no HTML estático e funciona sem JavaScript.
 - **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, incluindo textos, rótulos de acessibilidade, títulos e descrições de busca.
 - **SEO:** `lib/seo.ts` usa `site.url` para URLs canônicas, alternâncias de idioma, Open Graph, Twitter e dados estruturados. As imagens sociais ficam em `public/social/`.
 
