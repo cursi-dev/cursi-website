@@ -69,3 +69,14 @@ Keep both translations in lib/i18n.ts. Use complete translated sentences and tra
 accessible labels too. Language links show the destination language in its own language.
 Test the longer Portuguese headings and footer at 320px. The HTML lang is set statically
 by each root layout, not changed after hydration.
+
+## Brand symbol
+
+The approved compact mark is a white c. on a charcoal square. Its source is
+public/brand/cursi-icon.png (1024px). Preserve the exact artwork and its safe margins;
+do not approximate it using a font glyph. The existing cursi. page wordmark remains typography.
+
+Run npm run brand:generate after replacing the source. It exports the ICO, 16–512px
+PNG icons and 1200 × 630px EN/PT-BR social covers. Covers use the approved symbol,
+studio name and translated tagline. The manifest, page metadata and Organization.logo
+all reference this asset family.

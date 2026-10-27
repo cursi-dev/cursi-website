@@ -10,7 +10,7 @@ export const languageAlternates = {
 
 export function pageMetadata(locale: Locale): Metadata {
   const copy = translations[locale];
-  const image = { url: `/social/cover-${locale}.png`, width: 1200, height: 630, alt: copy.tagline };
+  const image = { url: `/social/cover-${locale}.png`, width: 1200, height: 630, alt: `${site.name} ${copy.tagline}` };
   return {
     metadataBase: new URL(site.url),
     title: copy.title,
@@ -18,7 +18,16 @@ export function pageMetadata(locale: Locale): Metadata {
     applicationName: site.name,
     alternates: { canonical: `/${locale}/`, languages: languageAlternates },
     robots: { index: true, follow: true },
-    icons: { icon: '/icon.svg' },
+    manifest: '/manifest.webmanifest',
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+        { url: '/icons/icon-32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/icons/icon-96.png', sizes: '96x96', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    },
     openGraph: {
       type: 'website', url: `/${locale}/`, siteName: site.name,
       title: copy.title, description: copy.description,
@@ -35,7 +44,11 @@ export function structuredData(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': organization, name: site.name, url: site.url, description: copy.studioDescription },
+      {
+        '@type': 'Organization', '@id': organization, name: site.name, url: site.url,
+        description: copy.studioDescription, email: site.email,
+        logo: { '@type': 'ImageObject', '@id': `${site.url}/#logo`, url: `${site.url}${site.logo}`, contentUrl: `${site.url}${site.logo}`, width: 512, height: 512 },
+      },
       { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: ['en', 'pt-BR'], publisher: { '@id': organization } },
       {
         '@type': 'CollectionPage', '@id': `${site.url}/${locale}/#webpage`, url: `${site.url}/${locale}/`,
