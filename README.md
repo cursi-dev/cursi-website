@@ -36,6 +36,11 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 Site do estúdio independente **cursi.**, que cria apps para o ecossistema Apple.
 Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
 
+Para preparar mudanças e executar as verificações, consulte
+[CONTRIBUTING.md](CONTRIBUTING.md). Para reportar um problema de segurança,
+consulte [SECURITY.md](SECURITY.md). O repositório ainda não declara uma licença
+de uso; sua definição depende do titular.
+
 ## Apps
 
 | App | Proposta | Site oficial |
