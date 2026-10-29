@@ -1,5 +1,22 @@
 # cursi.
 
+<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c. branco sobre grafite" />
+
+[![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Google Fonts](https://img.shields.io/badge/Google_Fonts-Manrope-202020?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/specimen/Manrope)
+
+Site do estúdio independente **cursi.**, que cria apps para o ecossistema Apple.
+Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
+
+Para preparar mudanças e executar as verificações, consulte
+[CONTRIBUTING.md](CONTRIBUTING.md). Para reportar um problema de segurança,
+consulte [SECURITY.md](SECURITY.md). O código é proprietário; veja a
+[licença](LICENSE) e as condições aplicáveis a componentes e materiais de terceiros.
+
 ## Livro
 
 `/livro/` apresenta **O Dr. Bicicletinha e a magia dos sorrisos**, de Patrick F. C.
@@ -23,23 +40,6 @@ Fontes consultadas em 27/10/2026:
 Não confundir com a edição independente de 2025, ISBN 9786598688448.
 Para regenerar os dois cards sociais de 1200 × 630 a partir da capa: `npm run book:generate`.
 Os arquivos gerados em `public/social/book-*.png` são versionados.
-
-<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c. branco sobre grafite" />
-
-[![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
-[![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Google Fonts](https://img.shields.io/badge/Google_Fonts-Manrope-202020?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/specimen/Manrope)
-
-Site do estúdio independente **cursi.**, que cria apps para o ecossistema Apple.
-Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
-
-Para preparar mudanças e executar as verificações, consulte
-[CONTRIBUTING.md](CONTRIBUTING.md). Para reportar um problema de segurança,
-consulte [SECURITY.md](SECURITY.md). O repositório ainda não declara uma licença
-de uso; sua definição depende do titular.
 
 ## Apps
 
