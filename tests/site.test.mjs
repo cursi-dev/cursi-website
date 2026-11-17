@@ -51,9 +51,20 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
     assert.equal(apps.length, 3);
-    assert.deepEqual(apps.map((app) => app.item.url), ['https://lassori.app', 'https://helloluneta.app', 'https://uselinha.com']);
+    assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app']);
     assert.ok(html.includes('id="linha-title">linha.</h3>'));
     assert.ok(html.includes('src="/apps/linha.webp"'));
+    const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
+    assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta']);
+    const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'appleTV', 'ipad', 'mac'], ['iphone', 'ipad']];
+    entries.forEach((entry, index) => {
+      assert.ok(entry[2].includes(copy.inDevelopment));
+      assert.deepEqual([...entry[2].matchAll(/data-platform="([^"]+)"/g)].map((match) => match[1]), expectedPlatforms[index]);
+    });
+    const roadmap = html.match(/<section id="roadmap"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert.ok(roadmap, 'The release roadmap must be present without JavaScript');
+    for (const date of Object.values(copy.releaseWindows)) assert.ok(roadmap.includes(date));
+    assert.ok(roadmap.includes(copy.roadmapNote));
     assert.ok(apps.every((app) => !('offers' in app.item) && !('aggregateRating' in app.item)));
     assert.ok(!html.includes('Link coming soon'));
   });

@@ -1,11 +1,13 @@
 import Image from 'next/image';
-import { ArrowDownRightIcon, ArrowUpRightIcon, EnvelopeSimpleIcon } from '@phosphor-icons/react/ssr';
+import { AndroidLogoIcon, ArrowDownRightIcon, ArrowUpRightIcon, DesktopIcon, DeviceMobileIcon, DeviceTabletIcon, EnvelopeSimpleIcon, GlobeSimpleIcon, TelevisionIcon } from '@phosphor-icons/react/ssr';
 import { LanguageSwitch } from '@/components/language-switch';
 import { translations, type Locale } from '@/lib/i18n';
 import { structuredData } from '@/lib/seo';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { site } from '@/lib/site';
 import { book } from '@/lib/book';
+
+const platformIcons = { iphone: DeviceMobileIcon, ipad: DeviceTabletIcon, mac: DesktopIcon, appleTV: TelevisionIcon, web: GlobeSimpleIcon, android: AndroidLogoIcon };
 
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = translations[locale];
@@ -51,6 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <Image className="app-icon" src={app.icon} alt={`${app.name}: ${copy.appIcon}`} width={512} height={512} sizes="(max-width: 767px) 144px, 176px" />
                     </div>
                     <div className="app-details">
+                      <span className="development-badge"><span aria-hidden="true" className="status-dot" />{copy.inDevelopment}</span>
                       <div className="app-heading">
                         <div>
                           <p className="app-category">{copy.products[app.id].category}</p>
@@ -59,12 +62,35 @@ export function HomePage({ locale }: { locale: Locale }) {
                         <span className="app-arrow" aria-hidden="true"><ArrowUpRightIcon size={20} /></span>
                       </div>
                       <p className="app-description">{copy.products[app.id].description}</p>
+                      <ul role="list" className="platform-list" aria-label={`${copy.platformsLabel}: ${app.platforms.map((platform) => copy.platforms[platform]).join(', ')}`}>
+                        {app.platforms.map((platform) => {
+                          const Icon = platformIcons[platform];
+                          return <li key={platform} className="platform-badge" data-platform={platform}><Icon size={14} aria-hidden="true" />{copy.platforms[platform]}</li>;
+                        })}
+                      </ul>
                       <span id={`${app.id}-link`} className="app-link">{`${copy.visit} ${app.domain}`}<span className="sr-only"> {copy.newTab}</span></span>
                     </div>
                   </a>
                 </article>
               ))}
             </div>
+          </section>
+          <section id="roadmap" className="roadmap-section" aria-labelledby="roadmap-title">
+            <div className="section-heading">
+              <h2 id="roadmap-title">{copy.roadmap}<span className="heading-period">.</span></h2>
+            </div>
+            <p className="roadmap-intro">{copy.roadmapIntro}</p>
+            <ol role="list" className="roadmap-timeline">
+              {site.apps.map((app) => (
+                <li key={app.id} className="roadmap-entry" data-product={app.id}>
+                  <span className="roadmap-marker" aria-hidden="true" />
+                  <p className="roadmap-date">{copy.releaseWindows[app.releaseWindow]}</p>
+                  <h3><a href={`#${app.id}`}>{app.name}</a></h3>
+                  <p className="roadmap-category">{copy.products[app.id].category}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="roadmap-note">{copy.roadmapNote}</p>
           </section>
           <section id="studio" className="studio-section" aria-labelledby="studio-title">
             <p className="studio-label">{copy.studioLabel}</p>
