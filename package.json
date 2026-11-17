@@ -24,7 +24,7 @@
     "@types/react-dom": "^19",
     "serve": "^14.2.8",
     "sharp": "0.35.5",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "typescript": "^7.0.2"
   },
   "overrides": {
