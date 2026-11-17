@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-People discovering cursi. and its independent apps for the Apple ecosystem.
+People discovering cursi. and its independent apps across Apple platforms, the web and Android.
 Visitors need to identify the studio, understand each app and reach its official website.
 
 ## Product Purpose

@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-Refine the existing monochrome studio identity. Real, colorful app icons distinguish
+Refine the existing monochrome studio identity. The studio positioning is platform-independent: “Apps independentes. Feitos com cuidado.” / “Independent apps. Thoughtfully made.” Individual platform targets belong on the app labels. Real, colorful app icons distinguish
 products. Keep equivalent English and Brazilian Portuguese copy, preserving `#top`, `#apps`, `#studio` and `#lasso-ri` anchors.
 Design variance 5/10, motion intensity 3/10, visual density 3/10.
 
@@ -47,6 +47,7 @@ Below 768px, language and appearance controls occupy a second header row so all 
 - App artwork: 280px high desktop, 240px mobile, 12px corner radius, one border, no shadow.
 - App icons: 176px desktop, 144px mobile, 16px corner radius, reserved square dimensions.
 - App content: development status, category, 24px title, short description, planned-platform labels and explicit domain link. Keep labels in the content flow, not over artwork. Platform labels are informational, not buttons or download links.
+- Desktop and tablet cards share content rows with CSS subgrid: status, heading, description, platforms and destination stay aligned even when translations wrap. Mobile flows naturally; never truncate copy or set a fixed text height. Roadmap dates, names and categories share rows too.
 - The entire app entry is one anchor. Avoid nested links or multiple tab stops for the same destination.
 - Interactive controls and circular arrows: 44px; appearance group uses a pill outline.
 - Icons: Phosphor regular, 20px directional icons, 16px theme controls.
@@ -56,6 +57,7 @@ Below 768px, language and appearance controls occupy a second header row so all 
 Motion intensity 3: one short wordmark entrance and restrained pointer hover feedback.
 Gate transforms behind `prefers-reduced-motion: no-preference`; hover transforms also
 require a fine pointer. Content is visible without JavaScript or animations.
+Meng To’s Animation Systems guidance informs shared 180ms feedback / 240ms emphasis tokens and small transform-only hover motion. Arrow contrast and underlines also respond to keyboard focus. No scroll observers, continuous loops or new motion dependencies.
 Keyboard focus has a 2px foreground outline, offset 6px. Skip link sits at layer 10;
 all other content uses normal document order. No scroll interception.
 
