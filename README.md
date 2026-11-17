@@ -58,10 +58,10 @@ O **linha.** está **Em QA**, com a web disponível e os apps para iPhone e Andr
 | App | Plataformas | Etapa ou lançamento previsto |
 | --- | --- | --- |
 | linha. | iPhone, Web, Android | Em QA |
-| Lasso RI | iPhone, Web, Android | 1º semestre de 2027 |
+| Lasso RI | iPhone, Web, Android e integração MCP | 1º semestre de 2027 |
 | Luneta | iPhone, iPad | 2º semestre de 2027 |
 
-O roadmap apresenta etapas atuais e previsões, sem confirmar publicação nas lojas. Status e plataformas usam etiquetas de texto e ícones Phosphor; cor é complementar. O cronograma usa linha horizontal no desktop e vertical no celular.
+O roadmap apresenta etapas atuais e previsões, sem confirmar publicação nas lojas. Status, plataformas e integrações usam etiquetas de texto e ícones Phosphor; cor é complementar. O MCP do Lasso RI aparece em violeta, com ícone de conexão, como integração Model Context Protocol. O cronograma usa linha horizontal no desktop e vertical no celular.
 
 Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
 
@@ -144,7 +144,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 
 ## Editar conteúdo e aparência
 
-- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `platforms`, `status` e `releaseWindow`. A ordem do array define cards, roadmap e dados estruturados; etapas e janelas traduzidas ficam em `lib/i18n.ts`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
+- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para integrações como MCP. A ordem do array define cards, roadmap e dados estruturados; etapas e janelas traduzidas ficam em `lib/i18n.ts`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
 - **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
 - **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.

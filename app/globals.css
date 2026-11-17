@@ -22,6 +22,9 @@
   --android-ink: #326c37;
   --android-fill: #eaf4e5;
   --android-line: #c8dfbb;
+  --mcp-ink: #7139a0;
+  --mcp-fill: #f3eafa;
+  --mcp-line: #dec9ef;
   --linha-accent: #344dc1;
   --lasso-accent: #85500b;
   --luneta-accent: #7939a7;
@@ -68,6 +71,9 @@
   --android-ink: #b1daa0;
   --android-fill: #253121;
   --android-line: #425b36;
+  --mcp-ink: #d9b5f4;
+  --mcp-fill: #30213d;
+  --mcp-line: #58406b;
   --linha-accent: #b2c5ff;
   --lasso-accent: #f2c582;
   --luneta-accent: #d9b2f7;
@@ -93,6 +99,9 @@
     --android-ink: #b1daa0;
     --android-fill: #253121;
     --android-line: #425b36;
+    --mcp-ink: #d9b5f4;
+    --mcp-fill: #30213d;
+    --mcp-line: #58406b;
     --linha-accent: #b2c5ff;
     --lasso-accent: #f2c582;
     --luneta-accent: #d9b2f7;
@@ -151,6 +160,7 @@ h2 { font-size: var(--text-section); font-weight: 550; line-height: 1.15; letter
 .platform-badge svg { flex-shrink: 0; }
 .platform-badge[data-platform='web'] { color: var(--web-ink); background: var(--web-fill); border-color: var(--web-line); }
 .platform-badge[data-platform='android'] { color: var(--android-ink); background: var(--android-fill); border-color: var(--android-line); }
+.platform-badge[data-integration='mcp'] { color: var(--mcp-ink); background: var(--mcp-fill); border-color: var(--mcp-line); }
 .app-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .app-category { margin-bottom: var(--space-1); color: var(--muted); font-size: var(--text-small); }
 h3 { font-size: var(--text-title); line-height: 1.25; letter-spacing: -.025em; font-weight: 650; }

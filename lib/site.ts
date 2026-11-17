@@ -22,6 +22,7 @@ export const site = {
       domain: 'lassori.app',
       icon: '/apps/lasso-ri.webp',
       platforms: ['iphone', 'web', 'android'],
+      integrations: ['mcp'],
       status: 'development',
       releaseWindow: 'h12027',
     },

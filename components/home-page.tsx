@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AndroidLogoIcon, ArrowDownRightIcon, ArrowUpRightIcon, DesktopIcon, DeviceMobileIcon, DeviceTabletIcon, EnvelopeSimpleIcon, GlobeSimpleIcon, TelevisionIcon } from '@phosphor-icons/react/ssr';
+import { AndroidLogoIcon, ArrowDownRightIcon, ArrowUpRightIcon, DesktopIcon, DeviceMobileIcon, DeviceTabletIcon, EnvelopeSimpleIcon, GlobeSimpleIcon, PlugsConnectedIcon, TelevisionIcon } from '@phosphor-icons/react/ssr';
 import { LanguageSwitch } from '@/components/language-switch';
 import { translations, type Locale } from '@/lib/i18n';
 import { structuredData } from '@/lib/seo';
@@ -62,11 +62,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                         <span className="app-arrow" aria-hidden="true"><ArrowUpRightIcon size={20} /></span>
                       </div>
                       <p className="app-description">{copy.products[app.id].description}</p>
-                      <ul role="list" className="platform-list" aria-label={`${copy.platformsLabel}: ${app.platforms.map((platform) => copy.platforms[platform]).join(', ')}`}>
+                      <ul role="list" className="platform-list" aria-label={`${copy.platformsLabel}: ${[...app.platforms.map((platform) => copy.platforms[platform]), ...('integrations' in app ? app.integrations.map((integration) => copy.integrations[integration]) : [])].join(', ')}`}>
                         {app.platforms.map((platform) => {
                           const Icon = platformIcons[platform];
                           return <li key={platform} className="platform-badge" data-platform={platform}><Icon size={14} aria-hidden="true" />{copy.platforms[platform]}</li>;
                         })}
+                        {'integrations' in app && app.integrations.map((integration) => (
+                          <li key={integration} className="platform-badge" data-integration={integration} title="Model Context Protocol"><PlugsConnectedIcon size={14} aria-hidden="true" />{copy.integrations[integration]}</li>
+                        ))}
                       </ul>
                       <span id={`${app.id}-link`} className="app-link">{`${copy.visit} ${app.domain}`}<span className="sr-only"> {copy.newTab}</span></span>
                     </div>
