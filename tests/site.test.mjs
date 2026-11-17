@@ -60,11 +60,13 @@ for (const locale of ['en', 'pt-br']) {
     const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
     assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta']);
     const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad']];
+    const expectedIntegrations = [[], ['mcp'], []];
     const expectedStatuses = ['qa', 'development', 'development'];
     entries.forEach((entry, index) => {
       assert.ok(entry[2].includes(`data-status="${expectedStatuses[index]}"`));
       assert.ok(entry[2].includes(copy.statuses[expectedStatuses[index]]));
       assert.deepEqual([...entry[2].matchAll(/data-platform="([^"]+)"/g)].map((match) => match[1]), expectedPlatforms[index]);
+      assert.deepEqual([...entry[2].matchAll(/data-integration="([^"]+)"/g)].map((match) => match[1]), expectedIntegrations[index]);
     });
     const roadmap = html.match(/<section id="roadmap"[^>]*>(.*?)<\/section>/s)?.[1];
     assert.ok(roadmap, 'The release roadmap must be present without JavaScript');

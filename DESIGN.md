@@ -20,7 +20,7 @@ Use semantic CSS variables in `app/globals.css`, never component-specific color 
 | Selected control | `#e4e4e4` | `#383838` |
 
 The entire page follows one theme. System preference is the default; manual overrides
-use `data-theme` and `localStorage`. Official app artwork retains its own palette in both themes. Status and platform labels add restrained semantic color: amber for development, blue for QA and Apple devices, teal for Web and green for Android. Shared ink/fill/border tokens have light and dark values; text and icons convey meaning independently of color.
+use `data-theme` and `localStorage`. Official app artwork retains its own palette in both themes. Status, platform and integration labels add restrained semantic color: amber for development, blue for QA and Apple devices, teal for Web, green for Android and violet for MCP. Shared ink/fill/border tokens have light and dark values; text and icons convey meaning independently of color. MCP uses a connection icon alongside the platform labels and remains integration metadata, not an operating system.
 
 ## Typography
 
