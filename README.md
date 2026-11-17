@@ -9,7 +9,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Google Fonts](https://img.shields.io/badge/Google_Fonts-Manrope-202020?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/specimen/Manrope)
 
-Site do estúdio independente **cursi.**, que cria apps para o ecossistema Apple.
+Site do estúdio independente **cursi.**, que cria apps para o dia a dia, com atenção a cada plataforma: Apple, web e Android.
 Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
 
 Para preparar mudanças e executar as verificações, consulte

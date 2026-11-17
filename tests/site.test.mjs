@@ -26,6 +26,8 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes(`<title>${copy.title}</title>`));
     assert.ok(html.includes(copy.ourApps));
     assert.ok(html.includes(copy.studioTitle));
+    assert.ok(html.includes(copy.tagline));
+    assert.ok(!/Apple ecosystem|ecossistema Apple/.test(html));
     assert.ok(html.includes(`rel="canonical" href="https://cursi.dev/${locale}/"`));
     for (const language of ['en', 'pt-BR', 'x-default']) {
       assert.ok(html.includes(`hrefLang="${language}"`));
@@ -46,6 +48,7 @@ for (const locale of ['en', 'pt-br']) {
     const graph = JSON.parse(json[1])['@graph'];
     assert.equal(graph.find((node) => node['@type'] === 'CollectionPage').inLanguage, copy.htmlLang);
     const organization = graph.find((node) => node['@type'] === 'Organization');
+    assert.equal(organization.description, copy.studioDescription);
     assert.equal(organization.logo.url, 'https://cursi.dev/icons/icon-512.png');
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
@@ -87,7 +90,7 @@ test('crawlers can discover both canonical languages and the sitemap', async () 
 
 test('entry is a usable fallback with canonical and alternate language links', async () => {
   const html = await output('index.html');
-  assert.ok(html.includes('Independent apps for the Apple ecosystem.'));
+  assert.ok(html.includes('Independent apps. Thoughtfully made.'));
   assert.ok(html.includes('href="/pt-br/"'));
   assert.ok(html.includes('rel="canonical" href="https://cursi.dev/en/"'));
 });
