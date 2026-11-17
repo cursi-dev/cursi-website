@@ -11,8 +11,9 @@ Visitors need to identify the studio, understand each app and reach its official
 
 ## Product Purpose
 
-A small studio landing page presenting Lasso RI and Luneta, with direct links to
-https://lassori.app and https://helloluneta.app.
+A small studio landing page presenting Lasso RI, Luneta and linha., with direct links to
+https://lassori.app, https://helloluneta.app and https://uselinha.com.
+linha. is a simple weekly planner; its card links to the web product, without claiming store availability.
 
 The book pages at /livro/ (Portuguese) and /en/book/ (English) also present Patrick
 Fonseca's children's book with its official cover, synopsis, edition details and
@@ -30,7 +31,7 @@ product availability. Avoid decorative complexity that competes with the apps.
 
 ## Design Principles
 
-- Give both apps equal prominence and a predictable path to their websites.
+- Give all apps equal prominence and a predictable path to their websites.
 - Keep the studio identity recognizable while improving proportions and readability.
 - Use shared tokens for recurring sizes, spacing and interaction states.
 - Describe only capabilities confirmed by the official app websites.

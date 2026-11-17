@@ -19,5 +19,12 @@ export const site = {
       domain: 'helloluneta.app',
       icon: '/apps/luneta.webp',
     },
+    {
+      id: 'linha',
+      name: 'linha.',
+      url: 'https://uselinha.com',
+      domain: 'uselinha.com',
+      icon: '/apps/linha.webp',
+    },
   ],
 } as const;

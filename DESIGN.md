@@ -38,7 +38,8 @@ One family, different weights, with Arial/Helvetica fallbacks.
 
 Content shell max-width 1248px, with fluid 24–64px gutters. Use shared `--space-*`
 tokens in multiples of 4px. Desktop section spacing is 64–80px; mobile spacing 48px.
-Two equally sized app columns with a 32px gap become one column below 768px.
+Three equally sized app columns at 1100px and above use a 32px gap;
+two columns at intermediate widths become one column below 768px.
 Below 768px, language and appearance controls occupy a second header row so all targets remain usable.
 
 ## Components
@@ -68,8 +69,9 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-`public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are optimized 512px versions
-of the official website icons. Source URLs are documented in README.md.
+`public/apps/lasso-ri.webp`, `public/apps/luneta.webp` and `public/apps/linha.webp`
+are optimized 512px versions of the official product icons. Source URLs are
+documented in README.md. Preserve the approved Risco artwork for linha.
 
 ## Localization
 

@@ -16,9 +16,9 @@ export const translations = {
     htmlLang: 'en',
     ogLocale: 'en_US',
     title: 'cursi. | Independent apps for the Apple ecosystem',
-    description: 'Meet cursi., an independent app studio for the Apple ecosystem. Discover Lasso RI for investor relations and Luneta for emotions in the family.',
+    description: 'Discover cursi.’s independent apps: Lasso RI for investor relations, Luneta for emotions in the family and linha. for simple daily planning.',
     tagline: 'Independent apps for the Apple ecosystem.',
-    lineup: "Lasso RI · Luneta · and what's next.",
+    lineup: 'Lasso RI · Luneta · linha.',
     skip: 'Skip to content',
     home: 'cursi. home',
     navigation: 'Main navigation',
@@ -49,15 +49,16 @@ export const translations = {
     products: {
       'lasso-ri': { category: 'Investor relations', description: 'Company announcements, documents and events, organized in one place.' },
       luneta: { category: 'Emotions in the family', description: 'A gentle space for children and families to explore emotions together.' },
+      linha: { category: 'Personal planning', description: 'Your days, in one simple line. A weekly planner for tasks and lists, with room for the rest of life.' },
     },
   },
   'pt-br': {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
     title: 'cursi. | Apps independentes para o ecossistema Apple',
-    description: 'Conheça a cursi., estúdio independente de apps para o ecossistema Apple. Descubra o Lasso RI, para relações com investidores, e o Luneta, para emoções em família.',
+    description: 'Conheça os apps independentes da cursi.: Lasso RI para relações com investidores, Luneta para emoções em família e linha. para planejar seus dias com simplicidade.',
     tagline: 'Apps independentes para o ecossistema Apple.',
-    lineup: 'Lasso RI · Luneta · e o que vem a seguir.',
+    lineup: 'Lasso RI · Luneta · linha.',
     skip: 'Pular para o conteúdo',
     home: 'cursi. Início',
     navigation: 'Navegação principal',
@@ -88,6 +89,7 @@ export const translations = {
     products: {
       'lasso-ri': { category: 'Relações com investidores', description: 'Comunicados, documentos e eventos das empresas, organizados em um só lugar.' },
       luneta: { category: 'Emoções em família', description: 'Um espaço acolhedor para crianças e famílias explorarem as emoções juntas.' },
+      linha: { category: 'Planejamento pessoal', description: 'Seus dias, em uma linha simples. Um planner semanal para tarefas e listas, com espaço para o resto da vida.' },
     },
   },
 } as const;
