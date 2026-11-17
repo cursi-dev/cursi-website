@@ -45,13 +45,23 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 
 | App | Proposta | Site oficial |
 | --- | --- | --- |
+| <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do linha." /> **linha.** | Planejar os dias, tarefas e listas com simplicidade. | [uselinha.com](https://uselinha.com) |
 | <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | Organizar comunicados, documentos e eventos de relações com investidores. | [lassori.app](https://lassori.app) |
 | <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Ajudar crianças e famílias a reconhecer e conversar sobre emoções. | [helloluneta.app](https://helloluneta.app) |
-| <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do linha." /> **linha.** | Planejar os dias, tarefas e listas com simplicidade. | [uselinha.com](https://uselinha.com) |
 
+[![linha.](https://img.shields.io/badge/linha.-uselinha.com-202020?style=flat-square)](https://uselinha.com)
 [![Lasso RI](https://img.shields.io/badge/Lasso_RI-lassori.app-202020?style=flat-square)](https://lassori.app)
 [![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
-[![linha.](https://img.shields.io/badge/linha.-uselinha.com-202020?style=flat-square)](https://uselinha.com)
+
+Todos os apps estão identificados como **Em desenvolvimento**. Plataformas e previsões foram definidas pelo fundador em 16/11/2026:
+
+| App | Plataformas previstas | Lançamento previsto |
+| --- | --- | --- |
+| linha. | iPhone, Web, Android | Dezembro de 2026 |
+| Lasso RI | iPhone, Apple TV, iPad, Mac | 1º semestre de 2027 |
+| Luneta | iPhone, iPad | 2º semestre de 2027 |
+
+O roadmap é uma previsão, não confirmação de publicação nas lojas. Status e plataformas usam etiquetas de texto e ícones Phosphor; cor é complementar. O cronograma usa linha horizontal no desktop e vertical no celular.
 
 Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
 
@@ -62,13 +72,14 @@ ou `/en/` para os demais idiomas. Uma escolha manual anterior tem prioridade. As
 explícitas sempre respeitam o idioma pedido, sem redirecionar novamente. O cabeçalho
 oferece um link para trocar de idioma; ele funciona mesmo sem JavaScript.
 
-Cada versão tem cinco partes:
+Cada versão tem seis partes:
 
 1. **Cabeçalho:** marca cursi., navegação para Apps e Estúdio, troca de idioma e aparência.
 2. **Apresentação (`#top`):** proposta do estúdio e atalho para os apps.
 3. **Apps (`#apps`):** ícone oficial, categoria, descrição e link para cada site. Toda a área do app é clicável.
-4. **Estúdio (`#studio`):** apresentação do estúdio independente.
-5. **Contato (`#contact`) e rodapé:** convite para conversar, e-mail da equipe, assinatura e retorno ao topo. O botão abre uma mensagem para `team@cursi.dev`, com assunto e corpo no idioma da página. A pessoa revisa e envia pelo próprio aplicativo de e-mail.
+4. **Roadmap (`#roadmap`):** previsões por produto, na mesma ordem dos apps.
+5. **Estúdio (`#studio`):** apresentação do estúdio independente.
+6. **Contato (`#contact`) e rodapé:** convite para conversar, e-mail da equipe, assinatura e retorno ao topo. O botão abre uma mensagem para `team@cursi.dev`, com assunto e corpo no idioma da página. A pessoa revisa e envia pelo próprio aplicativo de e-mail.
 
 ```text
 .
@@ -133,7 +144,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 
 ## Editar conteúdo e aparência
 
-- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain` e `icon`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
+- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `platforms` e `releaseWindow`. A ordem do array define cards, roadmap e dados estruturados; datas traduzidas ficam em `lib/i18n.ts`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
 - **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
 - **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
