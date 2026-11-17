@@ -47,9 +47,11 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 | --- | --- | --- |
 | <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | Organizar comunicados, documentos e eventos de relações com investidores. | [lassori.app](https://lassori.app) |
 | <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Ajudar crianças e famílias a reconhecer e conversar sobre emoções. | [helloluneta.app](https://helloluneta.app) |
+| <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do linha." /> **linha.** | Planejar os dias, tarefas e listas com simplicidade. | [uselinha.com](https://uselinha.com) |
 
 [![Lasso RI](https://img.shields.io/badge/Lasso_RI-lassori.app-202020?style=flat-square)](https://lassori.app)
 [![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
+[![linha.](https://img.shields.io/badge/linha.-uselinha.com-202020?style=flat-square)](https://uselinha.com)
 
 Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
 
@@ -132,7 +134,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 ## Editar conteúdo e aparência
 
 - **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain` e `icon`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As duas imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
+- **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
 - **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
 - **Contato:** `site.email` em `lib/site.ts` define o destinatário. Os textos `contactSubject` e `contactBody` em `lib/i18n.ts` definem o e-mail preenchido por idioma. O link `mailto:` é gerado no HTML estático e funciona sem JavaScript.
@@ -146,6 +148,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 
 - Lasso RI: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
+- linha.: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
 
 As cores e o desenho dos ícones foram preservados. Eles identificam os produtos; não são capturas de tela.
 
@@ -190,7 +193,7 @@ ficam apenas neste README.
 - A raiz mantém conteúdo de fallback e canonical para `/en/`, evitando uma terceira cópia canônica.
 - [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
-- JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os dois apps. Não inventa preços, avaliações nem disponibilidade.
+- JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
 - Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo c. aprovado e texto traduzido.
 - Favicon ICO, PNG de 96 px para superfícies de busca, Apple Touch Icon de 180 px e manifest com ícones de 192/512 px usam o mesmo símbolo.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
@@ -215,7 +218,7 @@ npm test
 
 Na revisão visual, confira `320`, `390`, `768` e `1280` px, ambos os idiomas,
 os três modos de aparência, persistência após recarregar, foco por teclado e links
-dos dois produtos. Métricas locais variam com dispositivo, rede e hospedagem.
+dos três produtos. Métricas locais variam com dispositivo, rede e hospedagem.
 
 ## Referências
 

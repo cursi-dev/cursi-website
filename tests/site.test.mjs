@@ -30,7 +30,7 @@ for (const locale of ['en', 'pt-br']) {
     for (const language of ['en', 'pt-BR', 'x-default']) {
       assert.ok(html.includes(`hrefLang="${language}"`));
     }
-    for (const url of ['https://lassori.app', 'https://helloluneta.app']) {
+    for (const url of ['https://lassori.app', 'https://helloluneta.app', 'https://uselinha.com']) {
       assert.ok(html.includes(`href="${url}"`));
     }
     assert.ok(html.includes('name="robots" content="index, follow"'));
@@ -50,8 +50,10 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
-    assert.equal(apps.length, 2);
-    assert.deepEqual(apps.map((app) => app.item.url), ['https://lassori.app', 'https://helloluneta.app']);
+    assert.equal(apps.length, 3);
+    assert.deepEqual(apps.map((app) => app.item.url), ['https://lassori.app', 'https://helloluneta.app', 'https://uselinha.com']);
+    assert.ok(html.includes('id="linha-title">linha.</h3>'));
+    assert.ok(html.includes('src="/apps/linha.webp"'));
     assert.ok(apps.every((app) => !('offers' in app.item) && !('aggregateRating' in app.item)));
     assert.ok(!html.includes('Link coming soon'));
   });
