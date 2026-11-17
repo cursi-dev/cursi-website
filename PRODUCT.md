@@ -50,4 +50,4 @@ and factual structured data. Never invent offers, reviews or app availability.
 
 ## Development and release roadmap
 
-All three products display In development. Planned platforms: linha. on iPhone, Web and Android; Lasso RI on iPhone, Apple TV, iPad and Mac; Luneta on iPhone and iPad. The founder defined the release windows on November 16, 2026: linha. in December 2026, Lasso RI in the first half of 2027, Luneta in the second half of 2027. Present these as estimates that can change, not store availability or guaranteed delivery dates.
+The founder updated platforms and stages on November 17, 2026: linha. and Lasso RI list iPhone, Web and Android; Luneta lists iPhone and iPad. linha. displays In QA in its card and roadmap, with the web available and mobile apps in testing. Lasso RI and Luneta remain In development, with estimated releases in the first and second halves of 2027 respectively. Platform labels describe the product platforms and link to the official website, not store downloads. Present release windows as estimates that can change, not store availability or guaranteed delivery dates.

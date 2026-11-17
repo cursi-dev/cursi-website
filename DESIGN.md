@@ -20,7 +20,7 @@ Use semantic CSS variables in `app/globals.css`, never component-specific color 
 | Selected control | `#e4e4e4` | `#383838` |
 
 The entire page follows one theme. System preference is the default; manual overrides
-use `data-theme` and `localStorage`. Official app artwork retains its own palette in both themes. Status and planned-platform labels add restrained semantic color: amber for development, blue for Apple devices, teal for Web and green for Android. Shared ink/fill/border tokens have light and dark values; text and icons convey meaning independently of color.
+use `data-theme` and `localStorage`. Official app artwork retains its own palette in both themes. Status and platform labels add restrained semantic color: amber for development, blue for QA and Apple devices, teal for Web and green for Android. Shared ink/fill/border tokens have light and dark values; text and icons convey meaning independently of color.
 
 ## Typography
 
@@ -46,7 +46,7 @@ Below 768px, language and appearance controls occupy a second header row so all 
 
 - App artwork: 280px high desktop, 240px mobile, 12px corner radius, one border, no shadow.
 - App icons: 176px desktop, 144px mobile, 16px corner radius, reserved square dimensions.
-- App content: development status, category, 24px title, short description, planned-platform labels and explicit domain link. Keep labels in the content flow, not over artwork. Platform labels are informational, not buttons or download links.
+- App content: product stage (QA or development), category, 24px title, short description, platform labels and explicit domain link. Keep labels in the content flow, not over artwork. Platform labels are informational, not buttons or download links.
 - Desktop and tablet cards share content rows with CSS subgrid: status, heading, description, platforms and destination stay aligned even when translations wrap. Mobile flows naturally; never truncate copy or set a fixed text height. Roadmap dates, names and categories share rows too.
 - The entire app entry is one anchor. Avoid nested links or multiple tab stops for the same destination.
 - Interactive controls and circular arrows: 44px; appearance group uses a pill outline.
@@ -95,4 +95,4 @@ all reference this asset family.
 
 ## Product order and roadmap
 
-Use linha., Lasso RI, Luneta in the app grid, hero lineup, structured data and roadmap. The roadmap is an unboxed three-stop line at desktop and a vertical sequence on mobile, with blue/amber/plum milestone accents. Dates are founder-supplied release windows, visibly identified as estimates; no invented day, percentage or progress animation. Preserve the page theme, readable contrast and keyboard links back to each app.
+Use linha., Lasso RI, Luneta in the app grid, hero lineup, structured data and roadmap. The roadmap is an unboxed three-stop line at desktop and a vertical sequence on mobile, with blue/amber/plum milestone accents. Milestones show a current stage (linha. in QA) or a founder-supplied estimated release window; no invented day, percentage or progress animation. Preserve the page theme, readable contrast and keyboard links back to each app.

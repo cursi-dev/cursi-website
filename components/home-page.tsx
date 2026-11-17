@@ -53,7 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <Image className="app-icon" src={app.icon} alt={`${app.name}: ${copy.appIcon}`} width={512} height={512} sizes="(max-width: 767px) 144px, 176px" />
                     </div>
                     <div className="app-details">
-                      <span className="development-badge"><span aria-hidden="true" className="status-dot" />{copy.inDevelopment}</span>
+                      <span className="development-badge" data-status={app.status}><span aria-hidden="true" className="status-dot" />{copy.statuses[app.status]}</span>
                       <div className="app-heading">
                         <div>
                           <p className="app-category">{copy.products[app.id].category}</p>

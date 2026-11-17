@@ -1,4 +1,4 @@
-/** Official product artwork; platform targets and release windows supplied by the founder. */
+/** Official product artwork; platforms and roadmap milestones supplied by the founder. */
 export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',
@@ -12,7 +12,8 @@ export const site = {
       domain: 'uselinha.com',
       icon: '/apps/linha.webp',
       platforms: ['iphone', 'web', 'android'],
-      releaseWindow: 'dec2026',
+      status: 'qa',
+      releaseWindow: 'qa',
     },
     {
       id: 'lasso-ri',
@@ -20,7 +21,8 @@ export const site = {
       url: 'https://lassori.app',
       domain: 'lassori.app',
       icon: '/apps/lasso-ri.webp',
-      platforms: ['iphone', 'appleTV', 'ipad', 'mac'],
+      platforms: ['iphone', 'web', 'android'],
+      status: 'development',
       releaseWindow: 'h12027',
     },
     {
@@ -30,6 +32,7 @@ export const site = {
       domain: 'helloluneta.app',
       icon: '/apps/luneta.webp',
       platforms: ['iphone', 'ipad'],
+      status: 'development',
       releaseWindow: 'h22027',
     },
   ],
