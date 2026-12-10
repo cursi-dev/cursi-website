@@ -80,7 +80,7 @@ by each root layout, not changed after hydration.
 
 ## Brand symbol
 
-Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico` and the 16–96px PNG favicons with the tile’s 24% corner radius and transparent corners. The 180px Apple icon, the 192 and 512px PWA icons, and the 1024px `cursi-icon.png` stay full-bleed squares, because those platforms mask the icon. The same command writes the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family. The page wordmark is the SVG, not a font glyph.
+Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico` and the 16–96px PNG favicons with the tile’s 24% corner radius and transparent corners. The 180px Apple icon, the 192 and 512px PWA icons, and the 1024px `cursi-icon.png` stay full-bleed squares, because those platforms mask the icon. The same command writes the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family through content-hashed `/media/` URLs. `/favicon.ico` and the Apple touch icon keep their stable paths. The page wordmark is the SVG, not a font glyph.
 
 ## Product order
 

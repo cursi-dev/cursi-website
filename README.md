@@ -115,7 +115,7 @@ Cada versão tem estas partes:
 │   ├── icons/                  # PNG 16–512 e Apple touch, gerados do favicon SVG
 │   ├── fonts/Allo-OFL.txt
 │   ├── social/                 # Capas 1200×630 do estúdio e do livro
-│   ├── _headers                # Segurança e cache de 30 dias para apps, icons e brand
+│   ├── _headers                # Segurança; cache longo só em /media (nomes com hash)
 │   └── favicon.ico
 ├── scripts/
 │   ├── generate-brand-assets.mjs
@@ -152,12 +152,12 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 ## Editar conteúdo e aparência
 
 - **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa `*-216.webp`. As vitrines usam `*-screen.webp`. linha. e Lasso RI também têm `*-screen-dark.webp` dentro do mesmo frame de iPhone. A tela do Luneta tem o fundo claro removido.
+- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa as cópias com hash em `/media/` (`*-216`, `*-screen` e, para linha. e Lasso RI, `*-screen-dark`). A tela do Luneta tem o fundo claro removido. Não renomeie os arquivos estáveis à mão: rode `npm run assets:hash` depois de trocar um binário.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
 - **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O wordmark é o SVG do símbolo A.
 - **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
 - **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, inclusive rótulos de acessibilidade, títulos e descrições.
-- **Logo e favicons:** o símbolo A está em `public/brand/cursi-favicon.svg` e nos wordmarks, lockups e símbolos `*-light`, `*-dark` e `*-mono`. `npm run brand:generate` grava o ICO, os PNGs, o ícone Apple, `cursi-icon.png` e as capas `public/social/cover-*.png`. `site.logo` aponta para `/icons/icon-512.png`.
+- **Logo e favicons:** o símbolo A está em `public/brand/cursi-favicon.svg` e nos wordmarks, lockups e símbolos `*-light`, `*-dark` e `*-mono`. `npm run brand:generate` grava o ICO, os PNGs, o ícone Apple, `cursi-icon.png` e as capas `public/social/cover-*.png`, e em seguida atualiza os hashes. `site.logo` aponta para a cópia com hash de `icon-512.png`. `/favicon.ico` permanece nesse caminho.
 - **SEO:** `lib/seo.ts` monta canonical, hreflang, Open Graph, Twitter e JSON-LD. As imagens sociais têm 1200×630.
 
 ### Origem dos ícones
@@ -188,7 +188,7 @@ Use `out/` como saída. A exportação estática dispensa Workers, OpenNext, fun
 ### Outra hospedagem estática
 
 Execute `npm ci` e `npm run build` e publique o conteúdo de `out/` na raiz do domínio.
-O Cloudflare Pages lê `public/_headers`, copiado para a saída. `/_next/static` fica imutável por um ano. `/apps`, `/icons` e `/brand` ficam em cache público por 30 dias (`max-age=2592000`).
+O Cloudflare Pages lê `public/_headers`, copiado para a saída. `/_next/static` e `/media` ficam imutáveis por um ano. `npm run assets:hash` (também no `prebuild`) copia as telas, ícones, wordmarks e capas para `public/media/<nome>.<hash>.<ext>` e grava `lib/generated/assets.mjs`. A página, o manifest e as metatags apontam para esses nomes, então uma troca de arquivo vira uma URL nova. `/favicon.ico`, o ícone da Apple e os caminhos estáveis em `/apps`, `/icons`, `/brand`, `/social` e `/books` ficam com `max-age=300` e `must-revalidate`.
 
 Para um subdiretório, configure `basePath` em `next.config.ts` e revise caminhos absolutos
 para ícones, favicon e metadados antes de compilar.
