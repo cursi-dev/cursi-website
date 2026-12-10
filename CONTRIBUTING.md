@@ -22,8 +22,8 @@ npm test
 git diff --check
 ```
 
-O teste depende dos arquivos estáticos produzidos pelo build. A primeira
-compilação precisa de acesso ao Google Fonts. Consulte o [README](README.md)
+O teste depende dos arquivos estáticos produzidos pelo build. A fonte Allo
+está no repositório, então a compilação não baixa fontes externas. Consulte o [README](README.md)
 para a revisão de idiomas, acessibilidade e aparência.
 
 ## Mudanças e revisão

@@ -7,10 +7,13 @@ import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react';
 type Theme = 'system' | 'light' | 'dark';
 const key = 'cursi-theme';
 const eventName = 'cursi-theme-change';
+const order = ['system', 'light', 'dark'] as const;
 let memoryTheme: Theme = 'system';
 const subscribe = (callback: () => void) => {
   const onStorage = () => {
-    document.documentElement.dataset.theme = getTheme();
+    const theme = getTheme();
+    if (theme === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
     callback();
   };
   window.addEventListener('storage', onStorage);
@@ -32,27 +35,20 @@ const getServerTheme = (): Theme => 'system';
 export function ThemeSwitch({ locale }: { locale: Locale }) {
   const copy = translations[locale];
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
-  const options = [
-    { value: 'light', label: copy.themes.light, icon: SunIcon },
-    { value: 'system', label: copy.themes.system, icon: DesktopIcon },
-    { value: 'dark', label: copy.themes.dark, icon: MoonIcon },
-  ] as const;
+  const next = order[(order.indexOf(theme) + 1) % order.length];
+  const Icon = theme === 'light' ? SunIcon : theme === 'dark' ? MoonIcon : DesktopIcon;
 
-  function selectTheme(next: Theme) {
-    memoryTheme = next;
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(key, next); } catch { /* Optional persistence. */ }
+  function selectTheme(value: Theme) {
+    memoryTheme = value;
+    if (value === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = value;
+    try { localStorage.setItem(key, value); } catch { /* Optional persistence. */ }
     window.dispatchEvent(new Event(eventName));
   }
 
   return (
-    <div className="theme-switch" role="group" aria-label={copy.appearance}>
-      {options.map(({ value, label, icon: Icon }) => (
-        <button key={value} type="button" aria-label={label} title={label}
-          aria-pressed={theme === value} onClick={() => selectTheme(value)}>
-          <Icon size={16} weight="regular" aria-hidden="true" />
-        </button>
-      ))}
-    </div>
+    <button type="button" className="theme-toggle" aria-label={`${copy.appearance}: ${copy.themes[theme]}`} onClick={() => selectTheme(next)}>
+      <Icon size={18} weight="regular" aria-hidden="true" />
+    </button>
   );
 }
