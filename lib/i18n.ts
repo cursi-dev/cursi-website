@@ -44,7 +44,7 @@ export const translations = {
     screens: {
       linha: 'linha. on iPhone, showing the week and task list',
       'lasso-ri': 'Lasso RI on iPhone, showing the sample investor radar',
-      luneta: 'Luneta on iPhone',
+      luneta: 'Luneta Today screen on iPhone',
     },
     platformsLabel: 'Platforms and integrations',
     platforms: { iphone: 'iPhone', ipad: 'iPad', mac: 'Mac', appleTV: 'Apple TV', web: 'Web', android: 'Android' },
@@ -109,7 +109,7 @@ export const translations = {
     screens: {
       linha: 'linha. no iPhone, com a semana e a lista de tarefas',
       'lasso-ri': 'Lasso RI no iPhone, com o radar de exemplo',
-      luneta: 'Tela do Luneta no iPhone',
+      luneta: 'Tela Hoje do Luneta no iPhone',
     },
     platformsLabel: 'Plataformas e integrações',
     platforms: { iphone: 'iPhone', ipad: 'iPad', mac: 'Mac', appleTV: 'Apple TV', web: 'Web', android: 'Android' },

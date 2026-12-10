@@ -64,6 +64,8 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen-dark.webp']}"`));
     assert.ok(html.includes(`src="${hashedAssets['apps/lasso-ri-screen.webp']}"`));
     assert.ok(html.includes(`src="${hashedAssets['apps/lasso-ri-screen-dark.webp']}"`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/luneta-screen.webp']}"`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/luneta-screen-dark.webp']}"`));
     assert.ok(!html.includes('src="/apps/linha-screen.webp"'));
     assert.ok(html.includes('hero-accent'));
     assert.ok(html.includes('href="mailto:team@cursi.dev"'));
@@ -76,6 +78,7 @@ for (const locale of ['en', 'pt-br']) {
     for (const principle of copy.principles) assert.ok(html.includes(principle.title));
     const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
     assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta']);
+    assert.ok(entries.every((entry) => entry[2].includes('class="phone"')));
     const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad']];
     const expectedIntegrations = [[], ['mcp'], []];
     const expectedStatuses = ['qa', 'development', 'development'];
