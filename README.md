@@ -168,7 +168,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
 - linha.: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
 
-As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: a semana de exemplo do linha. (publicada em uselinha.com) e a Home do Lasso RI, cada uma no claro e no escuro, dentro do mesmo frame de iPhone; o Luneta fica sem o retângulo claro ao redor.
+As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: a semana do app nativo do linha. (iPhone, build 1.0.0) e a Home do Lasso RI, cada uma no claro e no escuro, dentro do mesmo frame de iPhone; o Luneta fica sem o retângulo claro ao redor.
 
 ## Publicação
 
@@ -213,7 +213,7 @@ ficam apenas neste README.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
 - Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo A e a frase traduzida.
-- Favicon ICO, PNG de 96 px, Apple Touch Icon de 180 px e o manifest (192 e 512) saem do mesmo `cursi-favicon.svg`.
+- Favicon ICO e os PNG de 16, 32, 48 e 96 px saem de `cursi-favicon.svg` com cantos arredondados e transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
 - A 404 não entra no sitemap e pede `noindex`.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.

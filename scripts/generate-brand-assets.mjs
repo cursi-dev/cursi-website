@@ -8,10 +8,14 @@ const asset = (path) => new URL(`../public/${path}`, import.meta.url);
 await Promise.all(['icons/', 'social/', 'brand/'].map((path) => mkdir(asset(path), { recursive: true })));
 
 const favicon = await readFile(asset('brand/cursi-favicon.svg'));
+// Browser tiles keep the SVG corner radius. Apple and the PWA icons are full-bleed squares:
+// those platforms mask the icon, and transparent corners would show as black.
+const squareSizes = new Set([180, 192, 512, 1024]);
+const sized = (size, square) => Buffer.from(favicon.toString().replace(/rx="[^"]*"/, square ? 'rx="0"' : 'rx="246"').replace('<svg ', `<svg width="${size}" height="${size}" `));
 const sizes = [16, 32, 48, 96, 180, 192, 512, 1024];
 for (const size of sizes) {
   const name = size === 180 ? 'icons/apple-touch-icon.png' : size === 1024 ? 'brand/cursi-icon.png' : `icons/icon-${size}.png`;
-  await sharp(favicon, { density: 384 }).resize(size, size).png().toFile(fileURLToPath(asset(name)));
+  await sharp(sized(size, squareSizes.has(size))).png().toFile(fileURLToPath(asset(name)));
 }
 
 const icoSizes = [16, 32, 48];
@@ -34,7 +38,7 @@ await writeFile(asset('favicon.ico'), Buffer.concat([header, ...images]));
 
 const escape = (text) => text.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]);
 const wordmark = await sharp(await readFile(asset('brand/cursi-wordmark-light.svg')), { density: 300 }).resize({ height: 108 }).png().toBuffer();
-const mark = await sharp(favicon, { density: 384 }).resize(220, 220).png().toBuffer();
+const mark = await sharp(sized(220, false)).png().toBuffer();
 for (const [locale, copy] of Object.entries(translations)) {
   const [first, second] = copy.tagline.split('. ');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">

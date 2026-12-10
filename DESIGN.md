@@ -67,7 +67,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Product screens are `linha-screen.webp`, `lasso-ri-screen.webp` and `luneta-screen.webp`, plus `linha-screen-dark.webp` and `lasso-ri-screen-dark.webp`. Luneta’s screen has a transparent surround. linha. screens start from the published week captures at uselinha.com (`/marketing/week-phone-light.webp` and `week-phone-dark.webp`, from patrickfcf/linha). Lasso RI screens are the team’s iPhone Home renders. Preserve the approved Risco artwork for linha.
+`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Product screens are `linha-screen.webp`, `lasso-ri-screen.webp` and `luneta-screen.webp`, plus `linha-screen-dark.webp` and `lasso-ri-screen-dark.webp`. Luneta’s screen has a transparent surround. linha. screens are the native iPhone Week captures (build 1.0.0, sample data). Lasso RI screens are the team’s iPhone Home renders. Preserve the approved Risco artwork for linha.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
@@ -80,7 +80,7 @@ by each root layout, not changed after hydration.
 
 ## Brand symbol
 
-Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico`, the 16–512px PNGs, the 180px Apple icon, the 1024px `cursi-icon.png` and the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family. The page wordmark is the SVG, not a font glyph.
+Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico` and the 16–96px PNG favicons with the tile’s 24% corner radius and transparent corners. The 180px Apple icon, the 192 and 512px PWA icons, and the 1024px `cursi-icon.png` stay full-bleed squares, because those platforms mask the icon. The same command writes the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family. The page wordmark is the SVG, not a font glyph.
 
 ## Product order
 
