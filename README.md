@@ -152,7 +152,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 ## Editar conteúdo e aparência
 
 - **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa `*-216.webp`. As vitrines usam `*-screen.webp`. A tela do Luneta tem o fundo claro removido.
+- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa `*-216.webp`. As vitrines usam `*-screen.webp`. linha. e Lasso RI também têm `*-screen-dark.webp` dentro do mesmo frame de iPhone. A tela do Luneta tem o fundo claro removido.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
 - **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O wordmark é o SVG do símbolo A.
 - **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
@@ -168,7 +168,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
 - linha.: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
 
-As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: o linha. num telefone inteiro, o radar do Lasso RI e o Luneta sem o retângulo claro ao redor.
+As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: a semana do app nativo do linha. (iPhone, build 1.0.0) e a Home do Lasso RI, cada uma no claro e no escuro, dentro do mesmo frame de iPhone; o Luneta fica sem o retângulo claro ao redor.
 
 ## Publicação
 
@@ -213,7 +213,7 @@ ficam apenas neste README.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
 - Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo A e a frase traduzida.
-- Favicon ICO, PNG de 96 px, Apple Touch Icon de 180 px e o manifest (192 e 512) saem do mesmo `cursi-favicon.svg`.
+- Favicon ICO e os PNG de 16, 32, 48 e 96 px saem de `cursi-favicon.svg` com cantos arredondados e transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
 - A 404 não entra no sitemap e pede `noindex`.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.

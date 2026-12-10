@@ -42,8 +42,8 @@ export const translations = {
     },
     ctas: { linha: 'Open linha. on the web', 'lasso-ri': 'Meet Lasso RI', luneta: 'Meet Luneta' },
     screens: {
-      linha: 'linha. on a phone, showing the week and task list',
-      'lasso-ri': 'Lasso RI radar demo',
+      linha: 'linha. on iPhone, showing the week and task list',
+      'lasso-ri': 'Lasso RI on iPhone, showing the sample investor radar',
       luneta: 'Luneta on iPhone',
     },
     platformsLabel: 'Platforms and integrations',
@@ -107,8 +107,8 @@ export const translations = {
     },
     ctas: { linha: 'Abrir o linha. na web', 'lasso-ri': 'Conhecer o Lasso RI', luneta: 'Conhecer o Luneta' },
     screens: {
-      linha: 'linha. no celular, com a semana e a lista de tarefas',
-      'lasso-ri': 'Demonstração do radar do Lasso RI',
+      linha: 'linha. no iPhone, com a semana e a lista de tarefas',
+      'lasso-ri': 'Lasso RI no iPhone, com o radar de exemplo',
       luneta: 'Tela do Luneta no iPhone',
     },
     platformsLabel: 'Plataformas e integrações',

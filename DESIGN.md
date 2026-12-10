@@ -36,14 +36,13 @@ Allo variable, SIL Open Font License, self-hosted with `next/font/local` from `f
 
 Content shell max-width 1248px, with fluid 20–64px gutters on the header, app cards, studio, contact and footer. The hero cancels that gutter on purpose: in the approved mockup the headline is wider than the logo, so “Apps independentes.” stays on one line. Do not put the gutter back on the hero. Below 768px the header stays one row: wordmark, language and the appearance control. App, studio and contact links move to their own row. Do not wrap language and appearance onto a second row.
 
-The last showcase meets the studio block, and the book band meets the contact block. That flush spacing is the mockup. Do not insert a section gap there. Footer links and the footer wordmark stay 44px tall even when the row looks compact.
+The last showcase keeps the same 28px gap as the cards above it before the dark studio block. The book band still meets the contact block. The contact block keeps clear space above the footer divider. Footer links and the footer wordmark stay 44px tall even when the row looks compact.
 
 ## Components
 
 - Hero lineup cards link to each showcase. Each showcase has one external call to action. There are no store links.
-- linha. shows a full phone frame. The screenshot fills the screen from the top. Do not fade the phone into the card.
+- linha. and Lasso RI share one front-facing iPhone frame. The frame is the bezel only. Each screen already includes the status bar and Dynamic Island, so the frame does not draw a second island. Light and dark captures swap with the page theme.
 - Luneta’s screen is transparent around the device so the panel color shows in both themes.
-- Lasso RI’s illustration stays on a light panel because the artwork itself is light.
 - Status and the release window live on the card. There is no separate roadmap grid.
 - Platform chips are text. MCP stays a chip, not an operating system.
 - Language and appearance controls are 44px pills. Calls to action are 52px.
@@ -68,7 +67,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Product screens are `linha-screen.webp`, `lasso-ri-screen.webp` and `luneta-screen.webp`. Luneta’s screen has a transparent surround. Source URLs are in README.md. Preserve the approved Risco artwork for linha.
+`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Product screens are `linha-screen.webp`, `lasso-ri-screen.webp` and `luneta-screen.webp`, plus `linha-screen-dark.webp` and `lasso-ri-screen-dark.webp`. Luneta’s screen has a transparent surround. linha. screens are the native iPhone Week captures (build 1.0.0, sample data). Lasso RI screens are the team’s iPhone Home renders. Preserve the approved Risco artwork for linha.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
@@ -81,7 +80,7 @@ by each root layout, not changed after hydration.
 
 ## Brand symbol
 
-Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico`, the 16–512px PNGs, the 180px Apple icon, the 1024px `cursi-icon.png` and the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family. The page wordmark is the SVG, not a font glyph.
+Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico` and the 16–96px PNG favicons with the tile’s 24% corner radius and transparent corners. The 180px Apple icon, the 192 and 512px PWA icons, and the 1024px `cursi-icon.png` stay full-bleed squares, because those platforms mask the icon. The same command writes the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family. The page wordmark is the SVG, not a font glyph.
 
 ## Product order
 
