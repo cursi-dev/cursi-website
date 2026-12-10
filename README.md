@@ -1,13 +1,13 @@
 # cursi.
 
-<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c. branco sobre grafite" />
+<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c com ponto ultramarino" />
 
 [![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Google Fonts](https://img.shields.io/badge/Google_Fonts-Manrope-202020?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/specimen/Manrope)
+[![Allo](https://img.shields.io/badge/type-Allo-3a50ca?style=flat-square)](https://joshpuckett.me)
 
 Site do estúdio independente **cursi.**, que cria apps para o dia a dia, com atenção a cada plataforma: Apple, web e Android.
 Construído com Next.js App Router, TypeScript e Tailwind CSS 4, com exportação estática.
@@ -20,7 +20,8 @@ consulte [SECURITY.md](SECURITY.md). O código é proprietário; veja a
 ## Livro
 
 `/livro/` apresenta **O Dr. Bicicletinha e a magia dos sorrisos**, de Patrick F. C.
-Fonseca, com versão em inglês em `/en/book/`. O link Livro/Book fica na navegação.
+Fonseca, com versão em inglês em `/en/book/`. O livro saiu da navegação principal
+e aparece na faixa abaixo do estúdio e no rodapé.
 As páginas são exportadas como HTML completo e preservam o idioma ao trocar de tema
 e a página do livro ao trocar de idioma. A edição anunciada é em português.
 
@@ -53,7 +54,7 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 [![Lasso RI](https://img.shields.io/badge/Lasso_RI-lassori.app-202020?style=flat-square)](https://lassori.app)
 [![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
 
-O **linha.** está **Em QA**, com a web disponível e os apps para iPhone e Android em testes. Lasso RI e Luneta permanecem **Em desenvolvimento**. Plataformas e etapas foram atualizadas pelo fundador em 17/11/2026:
+O **linha.** está **Em QA**, com a web disponível. Lasso RI e Luneta permanecem **Em desenvolvimento**. A etapa fica no card. Plataformas e etapas foram atualizadas pelo fundador em 17/11/2026:
 
 | App | Plataformas | Etapa ou lançamento previsto |
 | --- | --- | --- |
@@ -61,7 +62,7 @@ O **linha.** está **Em QA**, com a web disponível e os apps para iPhone e Andr
 | Lasso RI | iPhone, Web, Android e integração MCP | 1º semestre de 2027 |
 | Luneta | iPhone, iPad | 2º semestre de 2027 |
 
-O roadmap apresenta etapas atuais e previsões, sem confirmar publicação nas lojas. Status, plataformas e integrações usam etiquetas de texto e ícones Phosphor; cor é complementar. O MCP do Lasso RI aparece em violeta, com ícone de conexão, como integração Model Context Protocol. O cronograma usa linha horizontal no desktop e vertical no celular.
+As etapas são previsões, sem confirmar publicação nas lojas. Plataformas e a integração MCP são chips de texto. O MCP não é um sistema operacional.
 
 Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
 
@@ -72,51 +73,57 @@ ou `/en/` para os demais idiomas. Uma escolha manual anterior tem prioridade. As
 explícitas sempre respeitam o idioma pedido, sem redirecionar novamente. O cabeçalho
 oferece um link para trocar de idioma; ele funciona mesmo sem JavaScript.
 
-Cada versão tem seis partes:
+Cada versão tem estas partes:
 
-1. **Cabeçalho:** marca cursi., navegação para Apps e Estúdio, troca de idioma e aparência.
-2. **Apresentação (`#top`):** proposta do estúdio e atalho para os apps.
-3. **Apps (`#apps`):** ícone oficial, categoria, descrição e link para cada site. Toda a área do app é clicável.
-4. **Roadmap (`#roadmap`):** previsões por produto, na mesma ordem dos apps.
-5. **Estúdio (`#studio`):** apresentação do estúdio independente.
-6. **Contato (`#contact`) e rodapé:** convite para conversar, e-mail da equipe, assinatura e retorno ao topo. O botão abre uma mensagem para `team@cursi.dev`, com assunto e corpo no idioma da página. A pessoa revisa e envia pelo próprio aplicativo de e-mail.
+1. **Cabeçalho:** wordmark, Apps, Estúdio e Contato, idioma e aparência. No celular, idioma e aparência ficam na mesma linha do wordmark.
+2. **Apresentação (`#top`):** título em duas linhas, o que os apps fazem, dois convites e os três apps com etapa.
+3. **Apps (`#apps`):** vitrines alternadas, com tela do produto, etapa, plataformas e um link para o site. Não há lojas nem um roadmap separado.
+4. **Estúdio (`#studio`):** bloco escuro com três princípios, e a faixa do livro.
+5. **Contato (`#contact`) e rodapé:** convite, `mailto:team@cursi.dev` real no HTML, e links incluindo o livro. URLs sem página caem numa 404 bilíngue (`app/global-not-found.tsx`), com atalhos para `/pt-br/` e `/en/`.
 
 ```text
 .
 ├── app/
-│   ├── (entry)/
-│   │   ├── layout.tsx          # Documento da entrada neutra
-│   │   └── page.tsx            # Detecção de idioma e conteúdo de fallback
-│   ├── [locale]/
-│   │   ├── layout.tsx          # HTML com lang correto e idiomas permitidos
-│   │   └── page.tsx            # /en/ e /pt-br/, geradas estaticamente
-│   ├── globals.css             # Tokens, tipografia, temas e responsividade
-│   ├── manifest.ts             # Ícones e identidade para navegadores e dispositivos
-│   ├── robots.ts               # robots.txt e referência ao sitemap
-│   └── sitemap.ts              # URLs canônicas e alternâncias de idioma
+│   ├── (entry)/                # Entrada neutra e detecção de idioma
+│   ├── [locale]/               # /en/ e /pt-br/
+│   ├── global-not-found.tsx    # 404 bilíngue
+│   ├── globals.css             # Tokens, Allo, temas e o mockup aprovado
+│   ├── manifest.ts             # Ícones do símbolo A
+│   ├── robots.ts
+│   └── sitemap.ts
 ├── components/
-│   ├── home-page.tsx           # Composição compartilhada da landing page
-│   ├── language-switch.tsx     # Troca manual e detecção na entrada
-│   ├── site-document.tsx       # HTML, Manrope e tema antes do paint
-│   └── theme-switch.tsx        # Aparência clara, automática ou escura
+│   ├── home-page.tsx           # Herói, vitrines, estúdio, faixa do livro e contato
+│   ├── book-page.tsx
+│   ├── site-chrome.tsx         # Cabeçalho e rodapé
+│   ├── site-document.tsx       # HTML, Allo e tema antes do paint
+│   ├── wordmark.tsx            # Wordmark claro/escuro do símbolo A
+│   ├── contact-actions.tsx     # mailto real, com email_off
+│   ├── language-switch.tsx
+│   └── theme-switch.tsx        # Ciclo sistema, claro e escuro
+├── fonts/
+│   ├── AlloVariableFriendly.woff2
+│   └── Allo-OFL.txt
 ├── lib/
-│   ├── i18n.ts                 # Textos EN/PT-BR e seleção de idioma
-│   ├── seo.ts                  # Metadados e dados estruturados JSON-LD
-│   └── site.ts                 # Nome, domínio, apps, ícones e URLs oficiais
+│   ├── font.ts                 # next/font/local
+│   ├── i18n.ts
+│   ├── seo.ts
+│   ├── site.ts                 # Apps, telas e janelas de lançamento
+│   └── theme.ts
 ├── public/
-│   ├── apps/                   # Ícones oficiais WebP, 512 × 512
-│   ├── brand/cursi-icon.png    # Imagem original aprovada do símbolo c., 1024 × 1024
-│   ├── icons/                  # Derivações do símbolo, de 16 a 512 px
-│   ├── fonts/manrope-OFL.txt   # Licença da fonte
-│   ├── social/                 # Capas de compartilhamento EN/PT-BR, 1200 × 630
-│   ├── _headers                # Cabeçalhos e cache para hospedagem estática
-│   └── favicon.ico             # Favicon c. com 16, 32 e 48 px
-├── scripts/generate-brand-assets.mjs # Gera ícones e capas a partir do original
-├── tests/site.test.mjs          # Idiomas, HTML exportado, SEO e links
-├── DESIGN.md                   # Regras visuais e escala compartilhada
-├── PRODUCT.md                  # Propósito, público e princípios de UX
-├── next.config.ts              # Exportação estática para out/
-└── README.md
+│   ├── apps/                   # Ícones 512 e 216, e as telas dos três apps
+│   ├── brand/                  # SVGs do símbolo A, wordmarks, lockups e cursi-icon.png
+│   ├── icons/                  # PNG 16–512 e Apple touch, gerados do favicon SVG
+│   ├── fonts/Allo-OFL.txt
+│   ├── social/                 # Capas 1200×630 do estúdio e do livro
+│   ├── _headers                # Segurança e cache de 30 dias para apps, icons e brand
+│   └── favicon.ico
+├── scripts/
+│   ├── generate-brand-assets.mjs
+│   └── generate-book-assets.mjs
+├── tests/site.test.mjs
+├── DESIGN.md
+├── PRODUCT.md
+└── next.config.ts              # output: export e globalNotFound
 ```
 
 ## Rodar localmente
@@ -144,14 +151,14 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 
 ## Editar conteúdo e aparência
 
-- **Apps e links:** edite `lib/site.ts`. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para integrações como MCP. A ordem do array define cards, roadmap e dados estruturados; etapas e janelas traduzidas ficam em `lib/i18n.ts`. Categorias e descrições traduzidas ficam em `lib/i18n.ts`. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones:** coloque a arte oficial em `public/apps/` e atualize o campo `icon`. As imagens têm a mesma dimensão de exibição e espaço reservado para evitar saltos no layout.
-- **Estilo:** os tokens em `app/globals.css` controlam cores, escala de espaços, tamanhos de texto, raios e controles. Consulte `DESIGN.md` antes de criar variações.
-- **Tipografia:** Manrope variável, do [Google Fonts](https://fonts.google.com/specimen/Manrope), carregada por `next/font/google` em `components/site-document.tsx`. O Next.js baixa a fonte no build e a hospeda no próprio site; visitantes não fazem pedidos ao Google. A primeira compilação precisa de acesso ao Google Fonts.
-- **Contato:** `site.email` em `lib/site.ts` define o destinatário. Os textos `contactSubject` e `contactBody` em `lib/i18n.ts` definem o e-mail preenchido por idioma. O link `mailto:` é gerado no HTML estático e funciona sem JavaScript.
-- **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, incluindo textos, rótulos de acessibilidade, títulos e descrições de busca.
-- **Logo e favicons:** o original aprovado fica em `public/brand/cursi-icon.png`. Após substituí-lo, execute `npm run brand:generate` para atualizar o favicon ICO, PNGs, ícone Apple e capas sociais dos dois idiomas. O gerador usa Sharp e preserva o desenho original. `site.logo` referencia a versão de 512 px usada nos dados estruturados.
-- **SEO:** `lib/seo.ts` usa `site.url` para URLs canônicas, alternâncias de idioma, Open Graph, Twitter e dados estruturados. As imagens sociais ficam em `public/social/`.
+- **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
+- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa `*-216.webp`. As vitrines usam `*-screen.webp`. A tela do Luneta tem o fundo claro removido.
+- **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
+- **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O wordmark é o SVG do símbolo A.
+- **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
+- **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, inclusive rótulos de acessibilidade, títulos e descrições.
+- **Logo e favicons:** o símbolo A está em `public/brand/cursi-favicon.svg` e nos wordmarks, lockups e símbolos `*-light`, `*-dark` e `*-mono`. `npm run brand:generate` grava o ICO, os PNGs, o ícone Apple, `cursi-icon.png` e as capas `public/social/cover-*.png`. `site.logo` aponta para `/icons/icon-512.png`.
+- **SEO:** `lib/seo.ts` monta canonical, hreflang, Open Graph, Twitter e JSON-LD. As imagens sociais têm 1200×630.
 
 ### Origem dos ícones
 
@@ -161,7 +168,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
 - linha.: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
 
-As cores e o desenho dos ícones foram preservados. Eles identificam os produtos; não são capturas de tela.
+As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: o linha. num telefone inteiro, o radar do Lasso RI e o Luneta sem o retângulo claro ao redor.
 
 ## Publicação
 
@@ -181,7 +188,7 @@ Use `out/` como saída. A exportação estática dispensa Workers, OpenNext, fun
 ### Outra hospedagem estática
 
 Execute `npm ci` e `npm run build` e publique o conteúdo de `out/` na raiz do domínio.
-O Cloudflare Pages lê `public/_headers`, copiado para a saída, com cache longo apenas para assets com hash.
+O Cloudflare Pages lê `public/_headers`, copiado para a saída. `/_next/static` fica imutável por um ano. `/apps`, `/icons` e `/brand` ficam em cache público por 30 dias (`max-age=2592000`).
 
 Para um subdiretório, configure `basePath` em `next.config.ts` e revise caminhos absolutos
 para ícones, favicon e metadados antes de compilar.
@@ -205,8 +212,9 @@ ficam apenas neste README.
 - [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
-- Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo c. aprovado e texto traduzido.
-- Favicon ICO, PNG de 96 px para superfícies de busca, Apple Touch Icon de 180 px e manifest com ícones de 192/512 px usam o mesmo símbolo.
+- Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo A e a frase traduzida.
+- Favicon ICO, PNG de 96 px, Apple Touch Icon de 180 px e o manifest (192 e 512) saem do mesmo `cursi-favicon.svg`.
+- A 404 não entra no sitemap e pede `noindex`.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.
 

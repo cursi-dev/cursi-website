@@ -25,7 +25,7 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes(`<html lang="${copy.htmlLang}"`));
     assert.ok(html.includes(`<title>${copy.title}</title>`));
     assert.ok(html.includes(copy.ourApps));
-    assert.ok(html.includes(copy.studioTitle));
+    assert.ok(html.includes(copy.studioTitleLines[0]) && html.includes(copy.studioTitleLines[1]));
     assert.ok(html.includes(copy.tagline));
     assert.ok(!/Apple ecosystem|ecossistema Apple/.test(html));
     assert.ok(html.includes(`rel="canonical" href="https://cursi.dev/${locale}/"`));
@@ -56,23 +56,32 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(apps.length, 3);
     assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app']);
     assert.ok(html.includes('id="linha-title">linha.</h3>'));
-    assert.ok(html.includes('src="/apps/linha.webp"'));
+    assert.ok(html.includes('src="/apps/linha-216.webp"'));
+    assert.ok(html.includes('https://cursi.dev/apps/linha.webp'));
+    assert.ok(html.includes('src="/apps/linha-screen.webp"'));
+    assert.ok(html.includes('hero-accent'));
+    assert.ok(html.includes('href="mailto:team@cursi.dev"'));
+    assert.ok(html.includes('<!--email_off-->') && html.includes('<!--/email_off-->'));
+    assert.ok(!html.includes('e o que vem a seguir'));
+    assert.ok(!html.includes('and what’s next'));
+    const headerNav = html.match(/<nav[^>]*class="nav-links"[^>]*>(.*?)<\/nav>/s);
+    assert.ok(headerNav && !headerNav[1].includes(book.paths[locale]));
+    assert.ok(html.includes(`href="${book.paths[locale]}"`));
+    for (const principle of copy.principles) assert.ok(html.includes(principle.title));
     const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
     assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta']);
     const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad']];
     const expectedIntegrations = [[], ['mcp'], []];
     const expectedStatuses = ['qa', 'development', 'development'];
+    const statusLines = [copy.statusLine.linha, copy.statusLine['lasso-ri'], copy.statusLine.luneta];
     entries.forEach((entry, index) => {
       assert.ok(entry[2].includes(`data-status="${expectedStatuses[index]}"`));
       assert.ok(entry[2].includes(copy.statuses[expectedStatuses[index]]));
+      assert.ok(entry[2].includes(statusLines[index]));
       assert.deepEqual([...entry[2].matchAll(/data-platform="([^"]+)"/g)].map((match) => match[1]), expectedPlatforms[index]);
       assert.deepEqual([...entry[2].matchAll(/data-integration="([^"]+)"/g)].map((match) => match[1]), expectedIntegrations[index]);
     });
-    const roadmap = html.match(/<section id="roadmap"[^>]*>(.*?)<\/section>/s)?.[1];
-    assert.ok(roadmap, 'The release roadmap must be present without JavaScript');
-    assert.ok(roadmap.match(/data-product="linha"[^>]*>(.*?)<\/li>/s)?.[1].includes(copy.releaseWindows.qa));
-    for (const date of Object.values(copy.releaseWindows)) assert.ok(roadmap.includes(date));
-    assert.ok(roadmap.includes(copy.roadmapNote));
+    assert.ok(!html.includes('id="roadmap"'));
     assert.ok(apps.every((app) => !('offers' in app.item) && !('aggregateRating' in app.item)));
     assert.ok(!html.includes('Link coming soon'));
   });
@@ -91,6 +100,15 @@ test('crawlers can discover both canonical languages and the sitemap', async () 
     assert.equal(data.toString('hex', 0, 8), '89504e470d0a1a0a');
     assert.equal(`${data.readUInt32BE(16)}x${data.readUInt32BE(20)}`, icon.sizes);
   }
+});
+
+test('404 page is branded and offers both languages', async () => {
+  const html = await output('404.html');
+  assert.ok(html.includes('Página não encontrada'));
+  assert.ok(html.includes('Page not found'));
+  assert.ok(html.includes('href="/pt-br/"'));
+  assert.ok(html.includes('href="/en/"'));
+  assert.ok(html.includes('name="robots" content="noindex"'));
 });
 
 test('entry is a usable fallback with canonical and alternate language links', async () => {
@@ -136,6 +154,7 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(image.readUInt32BE(16), 1200);
     assert.equal(image.readUInt32BE(20), 630);
     assert.ok((await output(`${locale}/index.html`)).includes(`href="${path}"`));
+    assert.ok(!(await output(`${locale}/index.html`)).match(/<nav[^>]*class="nav-links"[^>]*>[\s\S]*?<\/nav>/)?.[0].includes(path));
     assert.ok((await output('sitemap.xml')).includes(`<loc>https://cursi.dev${path}</loc>`));
   });
 }
