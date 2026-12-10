@@ -41,7 +41,7 @@ The last showcase keeps the same 28px gap as the cards above it before the dark 
 ## Components
 
 - Hero lineup cards link to each showcase. Each showcase has one external call to action. There are no store links.
-- All three products share the same front-facing iPhone frame. The Luneta frame adds the Dynamic Island over the native captures. Light and dark captures swap with the page theme.
+- All three products share the same front-facing iPhone frame. The screen artwork includes the status bar and Dynamic Island. Light and dark artwork swaps with the page theme.
 - Status and the release window live on the card. There is no separate roadmap grid.
 - Platform chips are text. MCP stays a chip, not an operating system.
 - Language and appearance controls are 44px pills. Calls to action are 52px.
@@ -66,7 +66,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Each product screen has a `-screen.webp` and a `-screen-dark.webp` variant. linha. uses native iPhone Week captures (build 1.0.0, sample data). Lasso RI uses the team’s iPhone Home renders. Luneta uses native captures of the child’s Hoje screen in Brazilian Portuguese, using the app’s UI test fixtures on an iPhone simulator. Preserve the approved Risco artwork for linha.
+`public/apps/linha.webp`, `public/apps/lasso-ri.webp` and `public/apps/luneta.webp` are the 512px official icons. The page uses the 216px copies (`*-216.webp`). Each product screen has a `-screen.webp` and a `-screen-dark.webp` variant. linha. uses native iPhone Week captures (build 1.0.0, sample data). Lasso RI uses the team’s iPhone Home renders. Luneta uses the light and dark “Depois” designs for the child’s Hoje screen supplied by the founder, rendered from the screen area of `app-child.html` in Brazilian Portuguese. Preserve the approved Risco artwork for linha.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
