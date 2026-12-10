@@ -59,6 +59,9 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes('src="/apps/linha-216.webp"'));
     assert.ok(html.includes('https://cursi.dev/apps/linha.webp'));
     assert.ok(html.includes('src="/apps/linha-screen.webp"'));
+    assert.ok(html.includes('src="/apps/linha-screen-dark.webp"'));
+    assert.ok(html.includes('src="/apps/lasso-ri-screen.webp"'));
+    assert.ok(html.includes('src="/apps/lasso-ri-screen-dark.webp"'));
     assert.ok(html.includes('hero-accent'));
     assert.ok(html.includes('href="mailto:team@cursi.dev"'));
     assert.ok(html.includes('<!--email_off-->') && html.includes('<!--/email_off-->'));

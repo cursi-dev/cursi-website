@@ -76,11 +76,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                       </a>
                     </div>
                     <div className={`showcase-visual showcase-visual-${app.id}`}>
-                      {app.id === 'linha' ? (
+                      {'screenDark' in app ? (
                         <div className="phone">
-                          <div className="phone-screen">
-                            <Image fill className="phone-photo" src={app.screen} alt={copy.screens[app.id]} sizes="250px" />
-                          </div>
+                          <Image className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
+                          <Image className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
                         </div>
                       ) : (
                         <Image className="showcase-shot" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 90vw, 520px" />
