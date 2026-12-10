@@ -19,7 +19,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)).replace(/</g, '\\u003c') }} />
       <a href="#main" className="skip-link">{copy.skip}</a>
-      <div className="site-shell">
+      <div className="site-shell home-shell">
         <SiteHeader locale={locale} />
         <main id="main" tabIndex={-1}>
           <section id="top" className="hero" aria-labelledby="hero-title">
@@ -76,14 +76,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                       </a>
                     </div>
                     <div className={`showcase-visual showcase-visual-${app.id}`}>
-                      {'screenDark' in app ? (
-                        <div className="phone">
-                          <Image className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
-                          <Image className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
-                        </div>
-                      ) : (
-                        <Image className="showcase-shot" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 90vw, 520px" />
-                      )}
+                      <div className="phone">
+                        <Image className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
+                        <Image className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
+                      </div>
                     </div>
                   </article>
                 );

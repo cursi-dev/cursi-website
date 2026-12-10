@@ -16,6 +16,7 @@ const sources = [
   'apps/luneta.webp',
   'apps/luneta-216.webp',
   'apps/luneta-screen.webp',
+  'apps/luneta-screen-dark.webp',
   'books/dr-bicicletinha.webp',
   'brand/cursi-wordmark-dark.svg',
   'brand/cursi-wordmark-light.svg',
