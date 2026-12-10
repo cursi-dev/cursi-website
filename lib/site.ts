@@ -48,7 +48,7 @@ export const site = {
       screen: hashedAsset('apps/luneta-screen.webp'),
       screenDark: hashedAsset('apps/luneta-screen-dark.webp'),
       screenWidth: 786,
-      screenHeight: 1709,
+      screenHeight: 1704,
       platforms: ['iphone', 'ipad'],
       status: 'development',
       releaseWindow: 'h22027',
