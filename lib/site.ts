@@ -1,4 +1,4 @@
-/** Official product artwork; platforms and roadmap milestones supplied by the founder. */
+/** Official product artwork; platforms and release windows supplied by the founder. */
 export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',

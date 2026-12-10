@@ -12,3 +12,8 @@ prazos de resposta formalmente definidos.
 
 Não inclua chaves ou outros segredos no repositório. A hospedagem e as
 configurações de DNS são administradas separadamente do código do site.
+
+O endereço `team@cursi.dev` é público de propósito. O HTML traz um `mailto:` real,
+entre comentários `email_off`, para o Cloudflare não trocá-lo por um script.
+Mantenha a ofuscação de e-mail desligada em cursi.dev, ou preserve esses
+comentários. Não invente outro endereço de contato.

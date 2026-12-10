@@ -23,8 +23,12 @@ git diff --check
 ```
 
 O teste depende dos arquivos estáticos produzidos pelo build. A fonte Allo
-está no repositório, então a compilação não baixa fontes externas. Consulte o [README](README.md)
-para a revisão de idiomas, acessibilidade e aparência.
+está em `fonts/AlloVariableFriendly.woff2`, então a compilação não baixa fontes.
+Depois de trocar o símbolo, rode `npm run brand:generate`. Consulte o [README](README.md)
+para a revisão de idiomas, acessibilidade e aparência. O herói sem recuo lateral,
+o encontro do último app com o estúdio e o contato encostado na faixa do livro
+seguem o mockup aprovado; não reabra esses espaços. Os alvos do rodapé continuam
+com 44px.
 
 ## Mudanças e revisão
 
