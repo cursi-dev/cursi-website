@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
+import { ArrowDownIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 import { ContactActions } from '@/components/contact-actions';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { book } from '@/lib/book';
@@ -31,7 +31,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </h1>
               <p className="hero-lead">{copy.heroLead}</p>
               <div className="cta-row">
-                <a className="btn btn-primary" href="#apps">{copy.explore}<ArrowRightIcon size={18} aria-hidden="true" /></a>
+                <a className="btn btn-primary" href="#apps">{copy.explore}<ArrowDownIcon size={18} aria-hidden="true" /></a>
                 <a className="btn btn-secondary" href="#contact">{copy.talk}</a>
               </div>
             </div>
@@ -45,7 +45,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <span className="lineup-name">{app.name}</span>
                     <span className="badge" data-status={app.status}><span className="badge-dot" aria-hidden="true" />{copy.statusLine[app.id]}</span>
                   </span>
-                  <span className="lineup-go" aria-hidden="true"><ArrowRightIcon size={18} /></span>
+                  <span className="lineup-go" aria-hidden="true"><ArrowUpRightIcon size={18} /></span>
                 </a>
               ))}
             </div>
@@ -113,7 +113,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <span className="book-band-kicker">{copy.bookKicker}</span>
                 <span className="book-band-title" lang="pt-BR">{book.title}</span>
               </span>
-              <span className="btn btn-secondary">{copy.seeBook}<ArrowRightIcon size={18} aria-hidden="true" /></span>
+              <span className="btn btn-secondary">{copy.seeBook}<ArrowUpRightIcon size={18} aria-hidden="true" /></span>
             </a>
           </section>
           <section id="contact" className="contact-section" aria-labelledby="contact-title">
