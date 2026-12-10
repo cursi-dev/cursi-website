@@ -1,16 +1,23 @@
-/** Official product artwork; platforms and roadmap milestones supplied by the founder. */
+import { hashedAsset } from './generated/assets.mjs';
+
+/** Official product artwork; platforms and release windows supplied by the founder. */
 export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',
   email: 'team@cursi.dev',
-  logo: '/icons/icon-512.png',
+  logo: hashedAsset('icons/icon-512.png'),
   apps: [
     {
       id: 'linha',
       name: 'linha.',
       url: 'https://uselinha.com',
       domain: 'uselinha.com',
-      icon: '/apps/linha.webp',
+      icon: hashedAsset('apps/linha.webp'),
+      iconDisplay: hashedAsset('apps/linha-216.webp'),
+      screen: hashedAsset('apps/linha-screen.webp'),
+      screenDark: hashedAsset('apps/linha-screen-dark.webp'),
+      screenWidth: 786,
+      screenHeight: 1704,
       platforms: ['iphone', 'web', 'android'],
       status: 'qa',
       releaseWindow: 'qa',
@@ -20,7 +27,12 @@ export const site = {
       name: 'Lasso RI',
       url: 'https://lassori.app',
       domain: 'lassori.app',
-      icon: '/apps/lasso-ri.webp',
+      icon: hashedAsset('apps/lasso-ri.webp'),
+      iconDisplay: hashedAsset('apps/lasso-ri-216.webp'),
+      screen: hashedAsset('apps/lasso-ri-screen.webp'),
+      screenDark: hashedAsset('apps/lasso-ri-screen-dark.webp'),
+      screenWidth: 786,
+      screenHeight: 1704,
       platforms: ['iphone', 'web', 'android'],
       integrations: ['mcp'],
       status: 'development',
@@ -31,7 +43,11 @@ export const site = {
       name: 'Luneta',
       url: 'https://helloluneta.app',
       domain: 'helloluneta.app',
-      icon: '/apps/luneta.webp',
+      icon: hashedAsset('apps/luneta.webp'),
+      iconDisplay: hashedAsset('apps/luneta-216.webp'),
+      screen: hashedAsset('apps/luneta-screen.webp'),
+      screenWidth: 610,
+      screenHeight: 790,
       platforms: ['iphone', 'ipad'],
       status: 'development',
       releaseWindow: 'h22027',

@@ -4,7 +4,7 @@ import { book } from '../lib/book.ts';
 import { bookTranslations } from '../lib/i18n.ts';
 
 const asset = (path) => fileURLToPath(new URL(`../public/${path}`, import.meta.url));
-const cover = await sharp(asset(book.cover.slice(1))).resize({ height: 502 }).png().toBuffer();
+const cover = await sharp(asset('books/dr-bicicletinha.webp')).resize({ height: 502 }).png().toBuffer();
 const escape = (text) => text.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]);
 
 for (const [locale, copy] of Object.entries(bookTranslations)) {
@@ -23,3 +23,6 @@ for (const [locale, copy] of Object.entries(bookTranslations)) {
   await sharp(Buffer.from(svg)).composite([{ input: cover, left: 786, top: 64 }]).png().toFile(asset(`social/book-${locale}.png`));
 }
 console.log('Generated EN/PT-BR book social covers from the official book artwork.');
+const { spawnSync } = await import('node:child_process');
+const hashed = spawnSync(process.execPath, [fileURLToPath(new URL('./hash-public-assets.mjs', import.meta.url))], { stdio: 'inherit' });
+if (hashed.status) process.exit(hashed.status ?? 1);

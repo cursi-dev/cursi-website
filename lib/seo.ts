@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hashedAsset } from './generated/assets.mjs';
 import { bookTranslations, locales, translations, type Locale } from '@/lib/i18n';
 import { book } from '@/lib/book';
 import { site } from '@/lib/site';
@@ -18,7 +19,7 @@ export const bookLanguageAlternates = {
 export function bookMetadata(locale: Locale): Metadata {
   const copy = bookTranslations[locale];
   const base = pageMetadata(locale);
-  const image = { url: `/social/book-${locale}.png`, width: 1200, height: 630, alt: copy.coverAlt };
+  const image = { url: hashedAsset(locale === 'en' ? 'social/book-en.png' : 'social/book-pt-br.png'), width: 1200, height: 630, alt: copy.coverAlt };
   return {
     ...base,
     title: copy.pageTitle,
@@ -61,7 +62,7 @@ export function bookStructuredData(locale: Locale) {
 
 export function pageMetadata(locale: Locale): Metadata {
   const copy = translations[locale];
-  const image = { url: `/social/cover-${locale}.png`, width: 1200, height: 630, alt: `${site.name} ${copy.tagline}` };
+  const image = { url: hashedAsset(locale === 'en' ? 'social/cover-en.png' : 'social/cover-pt-br.png'), width: 1200, height: 630, alt: `${site.name} ${copy.tagline}` };
   return {
     metadataBase: new URL(site.url),
     title: copy.title,
@@ -73,8 +74,8 @@ export function pageMetadata(locale: Locale): Metadata {
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
-        { url: '/icons/icon-32.png', sizes: '32x32', type: 'image/png' },
-        { url: '/icons/icon-96.png', sizes: '96x96', type: 'image/png' },
+        { url: hashedAsset('icons/icon-32.png'), sizes: '32x32', type: 'image/png' },
+        { url: hashedAsset('icons/icon-96.png'), sizes: '96x96', type: 'image/png' },
       ],
       shortcut: '/favicon.ico',
       apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],

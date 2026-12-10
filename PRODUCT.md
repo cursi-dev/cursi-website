@@ -15,14 +15,15 @@ A small studio landing page presenting linha., Lasso RI and Luneta, with direct 
 https://uselinha.com, https://lassori.app and https://helloluneta.app.
 linha. is a simple weekly planner; its card links to the web product, without claiming store availability.
 
-The book pages at /livro/ (Portuguese) and /en/book/ (English) also present Patrick
+The book pages at /livro/ (Portuguese) and /en/book/ (English) present Patrick
 Fonseca's children's book with its official cover, synopsis, edition details and
 external purchase links. The advertised Ases da Literatura edition is in Portuguese.
+The book is not in the main nav. A band under the studio and a footer link reach it.
+Unmatched URLs use a bilingual 404 with links back to both homepages.
 
 ## Brand Personality
 
-Independent, clear and considered. Keep the monochrome studio identity and provide equivalent English and Brazilian
-Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
+Independent, clear and considered. The ground stays quiet; ultramarine (`#3a50ca` / `#9eaeff`) is the only studio accent. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
 
 ## Anti-references
 
@@ -48,6 +49,6 @@ at the neutral entry; explicit URLs take precedence. Remember manual language se
 Use canonical URLs, reciprocal hreflang, sitemap, robots, translated social metadata
 and factual structured data. Never invent offers, reviews or app availability.
 
-## Development and release roadmap
+## Stages and estimates
 
-The founder updated platforms and stages on November 17, 2026: linha. and Lasso RI list iPhone, Web and Android; Luneta lists iPhone and iPad. Lasso RI also lists the founder-confirmed MCP integration with its own label. linha. displays In QA in its card and roadmap, with the web available and mobile apps in testing. Lasso RI and Luneta remain In development, with estimated releases in the first and second halves of 2027 respectively. Platform labels describe the product platforms and link to the official website, not store downloads. Present release windows as estimates that can change, not store availability or guaranteed delivery dates.
+The founder updated platforms and stages on November 17, 2026: linha. and Lasso RI list iPhone, Web and Android; Luneta lists iPhone and iPad. Lasso RI also lists the founder-confirmed MCP integration with its own label. linha. displays In QA, with the web available. Lasso RI and Luneta remain In development, with estimated releases in the first and second halves of 2027. Those stages sit on the app cards. Platform labels describe the product platforms. The calls to action open the product sites, not store downloads. Present release windows as estimates that can change. Luneta is the third app, after linha. and Lasso RI. The contact address is a real `mailto:team@cursi.dev` in the HTML. Keep the `email_off` comments around it, and leave Cloudflare email obfuscation off for cursi.dev so the link is not replaced by a script.

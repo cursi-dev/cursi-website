@@ -1,11 +1,9 @@
 import Image from 'next/image';
 import { ArrowDownRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
-import { LanguageSwitch } from '@/components/language-switch';
-import { ThemeSwitch } from '@/components/theme-switch';
+import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { book } from '@/lib/book';
 import { bookTranslations, translations, type Locale } from '@/lib/i18n';
 import { bookStructuredData } from '@/lib/seo';
-import { site } from '@/lib/site';
 
 export function BookPage({ locale }: { locale: Locale }) {
   const copy = bookTranslations[locale];
@@ -29,18 +27,7 @@ export function BookPage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookStructuredData(locale)).replace(/</g, '\\u003c') }} />
       <a href="#main" className="skip-link">{shared.skip}</a>
       <div className="site-shell book-shell">
-        <header className="site-header">
-          <a className="brand-link" href={`/${locale}/`} aria-label={shared.home}>{site.name}</a>
-          <nav aria-label={shared.navigation} className="nav-links">
-            <a href={`/${locale}/#apps`}>{shared.apps}</a>
-            <a href={`/${locale}/#studio`}>{shared.studio}</a>
-            <a href={book.paths[locale]} aria-current="page">{shared.book}</a>
-          </nav>
-          <div className="header-preferences">
-            <LanguageSwitch locale={locale} href={book.paths[locale === 'en' ? 'pt-br' : 'en']} />
-            <ThemeSwitch locale={locale} />
-          </div>
-        </header>
+        <SiteHeader locale={locale} languageHref={book.paths[locale === 'en' ? 'pt-br' : 'en']} />
         <main id="main" tabIndex={-1}>
           <section id="top" className="book-hero" aria-labelledby="book-title">
             <div className="book-introduction">
@@ -49,7 +36,7 @@ export function BookPage({ locale }: { locale: Locale }) {
               <p className="book-byline">{copy.byline}</p>
               <p className="book-summary">{copy.summary}</p>
               <div className="book-actions">
-                <a href="#comprar" className="contact-button">{copy.buy}<ArrowDownRightIcon size={20} aria-hidden="true" /></a>
+                <a href="#comprar" className="btn btn-primary">{copy.buy}<ArrowDownRightIcon size={20} aria-hidden="true" /></a>
                 <a href="#sinopse" className="text-link">{copy.readSynopsis}</a>
               </div>
             </div>
@@ -100,11 +87,7 @@ export function BookPage({ locale }: { locale: Locale }) {
             </div>
           </section>
         </main>
-        <footer className="site-footer">
-          <a className="footer-wordmark" href={`/${locale}/`} aria-label={shared.home}>{site.name}</a>
-          <span>{copy.footer}</span>
-          <span className="copyright">© {new Date().getFullYear()} cursi.</span>
-        </footer>
+        <SiteFooter locale={locale} bookCurrent />
       </div>
     </>
   );
