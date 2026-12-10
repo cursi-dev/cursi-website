@@ -1,3 +1,5 @@
+import { hashedAsset } from './generated/assets.mjs';
+
 /** Edition and artwork: Ases da Literatura's official catalogue. See README.md. */
 export const book = {
   title: 'O Dr. Bicicletinha e a magia dos sorrisos',
@@ -10,7 +12,7 @@ export const book = {
   published: '2026-01-15',
   year: '2026',
   pages: 60,
-  cover: '/books/dr-bicicletinha.webp',
+  cover: hashedAsset('books/dr-bicicletinha.webp'),
   publisherUrl: 'https://asesdaliteratura.com/catalogo/livros/o-dr-bicicletinha-e-a-magia-dos-sorrisos/',
   paths: { en: '/en/book/', 'pt-br': '/livro/' },
   stores: [

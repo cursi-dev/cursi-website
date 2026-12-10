@@ -54,3 +54,6 @@ for (const [locale, copy] of Object.entries(translations)) {
     .toFile(fileURLToPath(asset(`social/cover-${locale}.png`)));
 }
 console.log('Generated symbol A favicon, device icons and EN/PT-BR social covers.');
+const { spawnSync } = await import('node:child_process');
+const hashed = spawnSync(process.execPath, [fileURLToPath(new URL('./hash-public-assets.mjs', import.meta.url))], { stdio: 'inherit' });
+if (hashed.status) process.exit(hashed.status ?? 1);

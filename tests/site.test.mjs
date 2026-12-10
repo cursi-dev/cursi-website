@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { preferredLocale, translations } from '../lib/i18n.ts';
 import { book } from '../lib/book.ts';
 import { bookTranslations } from '../lib/i18n.ts';
+import { hashedAssets } from '../lib/generated/assets.mjs';
 
 const output = (path) => readFile(new URL(`../out/${path}`, import.meta.url), 'utf8');
 
@@ -38,10 +40,10 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes('name="robots" content="index, follow"'));
     assert.ok(html.includes('rel="manifest" href="/manifest.webmanifest"'));
     assert.ok(html.includes('href="/favicon.ico"'));
-    assert.ok(html.includes('href="/icons/icon-96.png"'));
+    assert.ok(html.includes(`href="${hashedAssets['icons/icon-96.png']}"`));
     assert.ok(html.includes('rel="apple-touch-icon" href="/icons/apple-touch-icon.png"'));
     assert.ok(!html.includes('/icon.svg'));
-    assert.ok(html.includes(`content="https://cursi.dev/social/cover-${locale}.png"`));
+    assert.ok(html.includes(`content="https://cursi.dev${hashedAssets[locale === 'en' ? 'social/cover-en.png' : 'social/cover-pt-br.png']}"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
     const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
     assert.ok(json, 'JSON-LD must be included in the static HTML');
@@ -49,19 +51,20 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(graph.find((node) => node['@type'] === 'CollectionPage').inLanguage, copy.htmlLang);
     const organization = graph.find((node) => node['@type'] === 'Organization');
     assert.equal(organization.description, copy.studioDescription);
-    assert.equal(organization.logo.url, 'https://cursi.dev/icons/icon-512.png');
+    assert.equal(organization.logo.url, `https://cursi.dev${hashedAssets['icons/icon-512.png']}`);
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
     assert.equal(apps.length, 3);
     assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app']);
     assert.ok(html.includes('id="linha-title">linha.</h3>'));
-    assert.ok(html.includes('src="/apps/linha-216.webp"'));
-    assert.ok(html.includes('https://cursi.dev/apps/linha.webp'));
-    assert.ok(html.includes('src="/apps/linha-screen.webp"'));
-    assert.ok(html.includes('src="/apps/linha-screen-dark.webp"'));
-    assert.ok(html.includes('src="/apps/lasso-ri-screen.webp"'));
-    assert.ok(html.includes('src="/apps/lasso-ri-screen-dark.webp"'));
+    assert.ok(html.includes(`src="${hashedAssets['apps/linha-216.webp']}"`));
+    assert.ok(html.includes(`https://cursi.dev${hashedAssets['apps/linha.webp']}`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen.webp']}"`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen-dark.webp']}"`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/lasso-ri-screen.webp']}"`));
+    assert.ok(html.includes(`src="${hashedAssets['apps/lasso-ri-screen-dark.webp']}"`));
+    assert.ok(!html.includes('src="/apps/linha-screen.webp"'));
     assert.ok(html.includes('hero-accent'));
     assert.ok(html.includes('href="mailto:team@cursi.dev"'));
     assert.ok(html.includes('<!--email_off-->') && html.includes('<!--/email_off-->'));
@@ -105,6 +108,23 @@ test('crawlers can discover both canonical languages and the sitemap', async () 
   }
 });
 
+test('hashed media matches the source bytes and stable favicon names stay short-cached', async () => {
+  const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
+  assert.match(headers, /\/media\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(headers, /\/favicon\.ico\n {2}Cache-Control: public, max-age=300, must-revalidate/);
+  assert.match(headers, /\/icons\/\*\n {2}Cache-Control: public, max-age=300, must-revalidate/);
+  assert.ok(!headers.includes('2592000'));
+  for (const [source, url] of Object.entries(hashedAssets)) {
+    const bytes = await readFile(new URL(`../public/${source}`, import.meta.url));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
+    assert.ok(url.includes(`.${hash}.`), `${source} should include hash ${hash}`);
+    const published = await readFile(new URL(`../public${url}`, import.meta.url));
+    assert.ok(published.equals(bytes));
+  }
+  const favicon = await readFile(new URL('../out/favicon.ico', import.meta.url));
+  assert.ok(favicon.length > 0);
+});
+
 test('404 page is branded and offers both languages', async () => {
   const html = await output('404.html');
   assert.ok(html.includes('Página não encontrada'));
@@ -141,7 +161,7 @@ for (const locale of ['en', 'pt-br']) {
     }
     assert.ok(html.includes(`src="${book.cover}"`));
     assert.ok(html.includes('property="og:type" content="book"'));
-    assert.ok(html.includes(`content="https://cursi.dev/social/book-${locale}.png"`));
+    assert.ok(html.includes(`content="https://cursi.dev${hashedAssets[locale === 'en' ? 'social/book-en.png' : 'social/book-pt-br.png']}"`));
     const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
     assert.ok(json);
     const graph = JSON.parse(json[1])['@graph'];

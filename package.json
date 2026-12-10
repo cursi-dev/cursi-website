@@ -1,11 +1,15 @@
 {
   "name": "cursi-site",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
+    "predev": "node scripts/hash-public-assets.mjs",
     "build": "next build",
+    "prebuild": "node scripts/hash-public-assets.mjs",
     "typecheck": "tsc --noEmit",
+    "pretypecheck": "node scripts/hash-public-assets.mjs",
+    "assets:hash": "node scripts/hash-public-assets.mjs",
     "preview": "serve out -l 3000",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "brand:generate": "node --experimental-strip-types scripts/generate-brand-assets.mjs",
