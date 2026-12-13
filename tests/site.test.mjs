@@ -184,3 +184,15 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok((await output('sitemap.xml')).includes(`<loc>https://cursi.dev${path}</loc>`));
   });
 }
+
+test('the published Pages policy prevents embedding and restricts forms and base URLs', async () => {
+  const headers = await output('_headers');
+  const global = headers.split('\n\n')[0];
+  assert.match(global, /^\/\*\n/);
+  assert.match(global, /X-Frame-Options: DENY/);
+  const csp = global.split('Content-Security-Policy: ')[1].split('\n')[0];
+  const directives = new Set(csp.split(';').map(value => value.trim()));
+  for (const rule of ["frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'self'", "script-src-attr 'none'"]) {
+    assert.ok(directives.has(rule), rule);
+  }
+});
