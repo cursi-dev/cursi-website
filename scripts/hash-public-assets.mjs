@@ -19,6 +19,7 @@ const sources = [
   'apps/luneta-screen.webp',
   'apps/luneta-screen-dark.webp',
   'books/dr-bicicletinha.webp',
+  'brand/cursi-favicon.svg',
   'brand/cursi-wordmark-dark.svg',
   'brand/cursi-wordmark-light.svg',
   'icons/icon-192.png',

@@ -72,14 +72,20 @@ A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globa
 
 ## Localization
 
-Keep both translations in lib/i18n.ts. Use complete translated sentences and translate
+Keep both translations together in lib/i18n.ts or, for the brand guide, lib/brand.ts. Use complete translated sentences and translate
 accessible labels too. Language links show the destination language in its own language.
 Test the longer Portuguese headings and footer at 320px. The HTML lang is set statically
 by each root layout, not changed after hydration.
 
-## Brand symbol
+## Ponto justo
 
-Symbol A is the approved mark: the Allo c with a round ultramarine dot (`#3a50ca` on light, `#9eaeff` on the dark app icon). Sources in `public/brand/` are the wordmarks, lockups, naked symbol and rounded app icon (`cursi-favicon.svg`). Do not use the diagonal-stroke symbol. `npm run brand:generate` rasterizes that SVG into `favicon.ico` and the 16–96px PNG favicons with the tile’s 24% corner radius and transparent corners. The 180px Apple icon, the 192 and 512px PWA icons, and the 1024px `cursi-icon.png` stay full-bleed squares, because those platforms mask the icon. The same command writes the 1200×630 EN/PT-BR covers in `public/social/`. The manifest, page metadata and `Organization.logo` use this family through content-hashed `/media/` URLs. `/favicon.ico` and the Apple touch icon keep their stable paths. The page wordmark is the SVG, not a font glyph.
+The five letters are custom outlines. Preserve the spacing and equal diameter of the two dots. The symbol has a curved cutout at the lower terminal of the c. Keep the channel open, including in single-color artwork. Use Allo Friendly for supporting copy at 400 and headings at 720.
+
+Use #1B1B1B with #3A50CA on #F7F7F5. On #121212 use #F7F7F5 with #9EAEFF. Show the complete wordmark in the site header and footer. Use the standalone mark for profiles and small square surfaces. Preserve the backgrounds of each specimen regardless of the site theme.
+
+The footer links to `/marca/` and `/en/brand/`. Keep the construction diagram aligned with `cursi-symbol-light.svg`. The five color codes can be copied directly. Download links work on the static export without JavaScript.
+
+Edit the SVG masters in `public/brand/` and run `npm run brand:generate`. The micro master provides extra separation at 16 and 32 px. Favicons up to 128 px have transparent corners. Apple, PWA and 1024 px icons stay square for platform masking. The generator also builds the ZIP, both pairs of 1200 × 630 social images and the hashed media used in metadata. Keep the ICO and Apple touch paths stable.
 
 ## Product order
 

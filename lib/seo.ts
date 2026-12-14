@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { hashedAsset } from './generated/assets.mjs';
 import { bookTranslations, locales, translations, type Locale } from '@/lib/i18n';
 import { book } from '@/lib/book';
+import { brandPaths, brandCopy } from '@/lib/brand';
 import { site } from '@/lib/site';
 
 export const languageAlternates = {
@@ -73,6 +74,7 @@ export function pageMetadata(locale: Locale): Metadata {
     manifest: '/manifest.webmanifest',
     icons: {
       icon: [
+        { url: hashedAsset('brand/cursi-favicon.svg'), sizes: 'any', type: 'image/svg+xml' },
         { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
         { url: hashedAsset('icons/icon-32.png'), sizes: '32x32', type: 'image/png' },
         { url: hashedAsset('icons/icon-96.png'), sizes: '96x96', type: 'image/png' },
@@ -118,5 +120,23 @@ export function structuredData(locale: Locale) {
         },
       },
     ],
+  };
+}
+
+export const brandLanguageAlternates = {
+  en: site.url + brandPaths.en,
+  'pt-BR': site.url + brandPaths['pt-br'],
+  'x-default': site.url + brandPaths.en,
+};
+
+export function brandMetadata(locale: Locale): Metadata {
+  const { title, description } = brandCopy[locale];
+  const base = pageMetadata(locale);
+  return {
+    ...base,
+    title, description,
+    alternates: { canonical: brandPaths[locale], languages: brandLanguageAlternates },
+    openGraph: { ...base.openGraph, type: 'website', title, description, url: brandPaths[locale] },
+    twitter: { ...base.twitter, card: 'summary_large_image', title, description },
   };
 }

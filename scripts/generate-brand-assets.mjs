@@ -1,5 +1,6 @@
 import sharp from 'sharp';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { zipSync } from 'fflate';
+import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { translations } from '../lib/i18n.ts';
 import { site } from '../lib/site.ts';
@@ -7,16 +8,32 @@ import { site } from '../lib/site.ts';
 const asset = (path) => new URL(`../public/${path}`, import.meta.url);
 await Promise.all(['icons/', 'social/', 'brand/'].map((path) => mkdir(asset(path), { recursive: true })));
 
-const favicon = await readFile(asset('brand/cursi-favicon.svg'));
-// Browser tiles keep the SVG corner radius. Apple and the PWA icons are full-bleed squares:
-// those platforms mask the icon, and transparent corners would show as black.
+// The 16/32 px master has a wider channel between the letter and its dot.
+const micro = await readFile(asset('brand/cursi-favicon.svg'));
+const tile = await readFile(asset('brand/cursi-appicon-dark.svg'));
+const square = Buffer.from(tile.toString().replace(/<path id="p1-fundo"[^>]*\/>/,
+  '<rect width="256" height="256" fill="#121212"/>'));
+if (square.equals(tile)) throw new Error('Missing Ponto justo tile background');
 const squareSizes = new Set([180, 192, 512, 1024]);
-const sized = (size, square) => Buffer.from(favicon.toString().replace(/rx="[^"]*"/, square ? 'rx="0"' : 'rx="246"').replace('<svg ', `<svg width="${size}" height="${size}" `));
-const sizes = [16, 32, 48, 96, 180, 192, 512, 1024];
-for (const size of sizes) {
+for (const size of [16, 32, 48, 64, 96, 128, 180, 192, 512, 1024]) {
+  const src = size <= 32 ? micro : squareSizes.has(size) ? square : tile;
   const name = size === 180 ? 'icons/apple-touch-icon.png' : size === 1024 ? 'brand/cursi-icon.png' : `icons/icon-${size}.png`;
-  await sharp(sized(size, squareSizes.has(size))).png().toFile(fileURLToPath(asset(name)));
+  await sharp(src, { density: 288 }).resize(size).png().toFile(fileURLToPath(asset(name)));
 }
+
+const files = {};
+for (const file of (await readdir(asset('brand/'))).filter(name => /^cursi-.*\.svg$/.test(name)).sort()) {
+  const source = await readFile(asset('brand/' + file));
+  files['svg/' + file] = source;
+  const width = /wordmark|lockup/.test(file) ? 2000 : 1024;
+  const data = await sharp(source, { density: 288 }).resize({ width }).png().toBuffer();
+  const png = file.replace('.svg', '.png');
+  files['png/' + png] = data;
+  if (/^cursi-(wordmark|symbol)-(light|dark)\.svg$|^cursi-avatar\.svg$/.test(file)) {
+    await writeFile(asset('brand/' + png), data);
+  }
+}
+files['png/cursi-icon.png'] = await readFile(asset('brand/cursi-icon.png'));
 
 const icoSizes = [16, 32, 48];
 const images = await Promise.all(icoSizes.map((size) => readFile(asset(`icons/icon-${size}.png`))));
@@ -36,9 +53,16 @@ icoSizes.forEach((size, index) => {
 });
 await writeFile(asset('favicon.ico'), Buffer.concat([header, ...images]));
 
+files['icons/favicon.ico'] = await readFile(asset('favicon.ico'));
+for (const file of (await readdir(asset('icons/'))).sort()) {
+  if (/^(icon-\d+|apple-touch-icon)\.png$/.test(file)) files['icons/' + file] = await readFile(asset('icons/' + file));
+}
+// Stable metadata makes two generations from the same inputs byte-identical.
+await writeFile(asset('brand/cursi-brand.zip'), zipSync(files, { level: 6, mtime: new Date(2000, 0, 1) }));
+
 const escape = (text) => text.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]);
 const wordmark = await sharp(await readFile(asset('brand/cursi-wordmark-light.svg')), { density: 300 }).resize({ height: 108 }).png().toBuffer();
-const mark = await sharp(sized(220, false)).png().toBuffer();
+const mark = await sharp(tile, { density: 144 }).resize(220).png().toBuffer();
 for (const [locale, copy] of Object.entries(translations)) {
   const [first, second] = copy.tagline.split('. ');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
@@ -53,7 +77,6 @@ for (const [locale, copy] of Object.entries(translations)) {
     .png()
     .toFile(fileURLToPath(asset(`social/cover-${locale}.png`)));
 }
-console.log('Generated symbol A favicon, device icons and EN/PT-BR social covers.');
-const { spawnSync } = await import('node:child_process');
-const hashed = spawnSync(process.execPath, [fileURLToPath(new URL('./hash-public-assets.mjs', import.meta.url))], { stdio: 'inherit' });
-if (hashed.status) process.exit(hashed.status ?? 1);
+console.log('Generated Ponto justo assets, favicon, device icons and EN/PT-BR social covers.');
+// The book cards carry the same mark. Rebuild both before refreshing /media.
+await import('./generate-book-assets.mjs');

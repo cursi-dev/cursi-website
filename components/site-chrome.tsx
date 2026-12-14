@@ -1,6 +1,7 @@
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { Wordmark } from '@/components/wordmark';
+import { brandPaths } from '@/lib/brand';
 import { book } from '@/lib/book';
 import { translations, type Locale } from '@/lib/i18n';
 import { site } from '@/lib/site';
@@ -37,17 +38,18 @@ export function SiteHeader({ locale, languageHref }: { locale: Locale; languageH
   );
 }
 
-export function SiteFooter({ locale, bookCurrent = false }: { locale: Locale; bookCurrent?: boolean }) {
+export function SiteFooter({ locale, bookCurrent = false, brandCurrent = false }: { locale: Locale; bookCurrent?: boolean; brandCurrent?: boolean }) {
   const copy = translations[locale];
   const home = `/${locale}/`;
   return (
     <footer className="site-footer">
-      <a className="footer-brand" href={bookCurrent ? home : `${home}#top`} aria-label={bookCurrent ? copy.home : copy.backToTop}>
+      <a className="footer-brand" href={bookCurrent || brandCurrent ? home : `${home}#top`} aria-label={bookCurrent || brandCurrent ? copy.home : copy.backToTop}>
         <Wordmark size="footer" />
       </a>
       <nav aria-label={copy.footerNav}>
         <a href={`${home}#apps`}>{copy.apps}</a>
         <a href={`${home}#studio`}>{copy.studio}</a>
+        <a href={brandPaths[locale]} aria-current={brandCurrent ? 'page' : undefined}>{copy.brand}</a>
         <a href={book.paths[locale]} aria-current={bookCurrent ? 'page' : undefined}>{copy.book}</a>
         <a href={`${home}#contact`}>{copy.contact}</a>
       </nav>
