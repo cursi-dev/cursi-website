@@ -152,7 +152,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 ## Editar conteúdo e aparência
 
 - **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa as cópias com hash em `/media/` (`*-216`, `*-screen` e, para linha. e Lasso RI, `*-screen-dark`). A tela do Luneta tem o fundo claro removido. Não renomeie os arquivos estáveis à mão: rode `npm run assets:hash` depois de trocar um binário.
+- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa as cópias com hash em `/media/` (`*-216`, `*-screen` e, para linha. e Lasso RI, `*-screen-dark`). As três telas têm versões clara e escura. Não renomeie os arquivos estáveis à mão: rode `npm run assets:hash` depois de trocar um binário.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
 - **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O wordmark é o SVG do símbolo A.
 - **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
@@ -161,6 +161,12 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 - **SEO:** `lib/seo.ts` monta canonical, hreflang, Open Graph, Twitter e JSON-LD. As imagens sociais têm 1200×630.
 
 ### Origem dos ícones
+
+O build estático usa o Sharp local para gerar variantes AVIF e WebP dos ícones, das telas nos dois temas e da capa. O navegador escolhe a largura via `picture`, `srcset` e `sizes`. Na página inicial a miniatura ocupa 84 px. Nas páginas do livro a capa tem prioridade de carregamento e chega a 340 px de largura em CSS. O WebP original fica disponível para compatibilidade.
+
+Os comandos `npm run dev`, `npm run typecheck` e `npm run build` geram `lib/generated/responsive.json` e `public/media/responsive/`. Esses arquivos derivados são locais e ficam fora do Git. O hash no nome permite o cache imutável de `/media/*`. Cada variante deve ser menor que a imagem de origem e não pode incluir EXIF ou XMP. Ao trocar a arte, remova esses metadados do original, rode `npm run assets:hash` e inclua as mudanças dos arquivos rastreados. Depois confira o build com `npm test`.
+
+O processamento dispensa transformações em tempo de requisição. A exportação funciona sem o endpoint de imagens do Next.js e sem ativar o Polish.
 
 As imagens são versões WebP otimizadas dos arquivos usados pelos próprios produtos:
 

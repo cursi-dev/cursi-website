@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ResponsiveImage } from '@/components/responsive-image';
 import { ArrowDownIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 import { ContactActions } from '@/components/contact-actions';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
@@ -39,7 +39,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="lineup-label">{copy.lineupLabel}</p>
               {site.apps.map((app) => (
                 <a className="lineup-card" href={`#${app.id}`} key={app.id}>
-                  <Image className="lineup-icon" src={app.iconDisplay} alt="" width={216} height={216} sizes="72px" />
+                  <ResponsiveImage className="lineup-icon" src={app.iconDisplay} alt="" width={216} height={216} sizes="(max-width: 767px) 60px, 72px" />
                   <span className="lineup-text">
                     <span className="lineup-category">{copy.products[app.id].category}</span>
                     <span className="lineup-name">{app.name}</span>
@@ -59,7 +59,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <article id={app.id} key={app.id} className={index % 2 ? 'showcase showcase-reverse' : 'showcase'} aria-labelledby={`${app.id}-title`}>
                     <div className="showcase-copy">
                       <div className="showcase-meta">
-                        <Image className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="64px" />
+                        <ResponsiveImage className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="64px" />
                         <span className="badge" data-status={app.status}><span className="badge-dot" aria-hidden="true" />{copy.statusLine[app.id]}</span>
                       </div>
                       <p className="showcase-category">{copy.products[app.id].category}</p>
@@ -77,8 +77,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                     </div>
                     <div className={`showcase-visual showcase-visual-${app.id}`}>
                       <div className="phone">
-                        <Image className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
-                        <Image className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="280px" />
+                        <ResponsiveImage className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
+                        <ResponsiveImage className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
                       </div>
                     </div>
                   </article>
@@ -103,7 +103,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ol>
             </div>
             <a className="book-band" href={book.paths[locale]}>
-              <Image className="book-band-cover" src={book.cover} alt="" width={1100} height={1553} sizes="84px" />
+              <ResponsiveImage className="book-band-cover" src={book.cover} alt="" width={1100} height={1553} sizes="84px" />
               <span className="book-band-copy">
                 <span className="book-band-kicker">{copy.bookKicker}</span>
                 <span className="book-band-title" lang="pt-BR">{book.title}</span>

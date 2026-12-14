@@ -4,3 +4,5 @@ out/
 *.tsbuildinfo
 .DS_Store
 .env*
+/public/media/responsive/
+/lib/generated/responsive.json
