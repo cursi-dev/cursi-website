@@ -12,7 +12,7 @@ export declare const hashedAssets: {
   "apps/luneta-216.webp": "/media/luneta-216.2e4df5c5.webp";
   "apps/luneta-screen.webp": "/media/luneta-screen.8d3b1dc5.webp";
   "apps/luneta-screen-dark.webp": "/media/luneta-screen-dark.07b53d94.webp";
-  "books/dr-bicicletinha.webp": "/media/dr-bicicletinha.b022d5b5.webp";
+  "books/dr-bicicletinha.webp": "/media/dr-bicicletinha.1e50f6cf.webp";
   "brand/cursi-wordmark-dark.svg": "/media/cursi-wordmark-dark.1db69893.svg";
   "brand/cursi-wordmark-light.svg": "/media/cursi-wordmark-light.30753008.svg";
   "icons/icon-192.png": "/media/icon-192.1ec35954.png";

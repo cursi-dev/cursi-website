@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ResponsiveImage } from '@/components/responsive-image';
 import { ArrowDownRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { book } from '@/lib/book';
@@ -41,8 +41,8 @@ export function BookPage({ locale }: { locale: Locale }) {
               </div>
             </div>
             <div className="book-artwork">
-              <Image className="book-cover" src={book.cover} alt={copy.coverAlt} width={1100} height={1553}
-                sizes="(max-width: 767px) 260px, (max-width: 1023px) 300px, 340px" preload />
+              <ResponsiveImage className="book-cover" src={book.cover} alt={copy.coverAlt} width={1100} height={1553}
+                sizes="(max-width: 767px) 260px, (max-width: 1023px) 300px, 340px" priority />
             </div>
           </section>
           <div className="book-reading-grid">

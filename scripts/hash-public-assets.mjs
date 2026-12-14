@@ -1,3 +1,4 @@
+import { generateResponsiveImages } from './responsive-images.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname } from 'node:path';
@@ -37,7 +38,7 @@ const manifestTypes = new URL('../lib/generated/assets.d.mts', import.meta.url);
 
 await mkdir(mediaDir, { recursive: true });
 for (const name of await readdir(mediaDir)) {
-  if (name !== '.gitkeep') await unlink(new URL(name, mediaDir));
+  if (name !== '.gitkeep' && name !== 'responsive') await unlink(new URL(name, mediaDir));
 }
 
 const hashed = {};
@@ -71,4 +72,5 @@ export type HashedAsset = keyof typeof hashedAssets;
 
 export declare function hashedAsset<K extends HashedAsset>(path: K): (typeof hashedAssets)[K];
 `);
+await generateResponsiveImages(hashed);
 console.log(`Hashed ${sources.length} public assets into public/media/.`);

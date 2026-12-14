@@ -84,6 +84,10 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 img { max-width: 100%; }
+/* Keep the image in its original grid cell. A source must not consume a track. */
+.responsive-image { display: contents; }
+.responsive-image > source { display: none; }
+.book-cover, .book-band-cover { aspect-ratio: 1100 / 1553; }
 ::selection { background: var(--ultra); color: var(--ultra-ink); }
 :focus-visible { outline: 2px solid var(--foreground); outline-offset: 6px; }
 main:focus { outline: none; }
