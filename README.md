@@ -59,27 +59,30 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 
 ## Apps
 
-| App | Proposta | Site oficial |
+| App | Proposta | Saiba mais |
 | --- | --- | --- |
-| <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do linha." /> **linha.** | Planejar os dias, tarefas e listas com simplicidade. | [uselinha.com](https://uselinha.com) |
-| <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | Organizar comunicados, documentos e eventos de relações com investidores. | [lassori.app](https://lassori.app) |
+| <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do Linha" /> **Linha** | Planejar os dias, tarefas e listas com simplicidade. | [uselinha.com](https://uselinha.com) |
+| <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso" /> **Lasso** | Organizar comunicados, documentos e eventos de relações com investidores. | [lassori.app](https://lassori.app) |
 | <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Ajudar crianças e famílias a reconhecer e conversar sobre emoções. | [helloluneta.app](https://helloluneta.app) |
+| <img src="public/apps/lirumo.webp" width="48" height="48" alt="Ícone do Lirumo" /> **Lirumo** | Acompanhar gastos, uso e renovações de assinaturas de IA. | [Prévia do Lirumo](https://cursi.dev/pt-br/#lirumo) |
 
-[![linha.](https://img.shields.io/badge/linha.-uselinha.com-202020?style=flat-square)](https://uselinha.com)
-[![Lasso RI](https://img.shields.io/badge/Lasso_RI-lassori.app-202020?style=flat-square)](https://lassori.app)
+[![Linha](https://img.shields.io/badge/Linha-uselinha.com-202020?style=flat-square)](https://uselinha.com)
+[![Lasso](https://img.shields.io/badge/Lasso-lassori.app-202020?style=flat-square)](https://lassori.app)
 [![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
+[![Lirumo](https://img.shields.io/badge/Lirumo-cursi.dev-202020?style=flat-square)](https://cursi.dev/pt-br/#lirumo)
 
-O **linha.** está **Em QA**, com a web disponível. Lasso RI e Luneta permanecem **Em desenvolvimento**. A etapa fica no card. Plataformas e etapas foram atualizadas pelo fundador em 17/11/2026:
+O **Linha** está em QA, com a web disponível. **Lasso**, **Luneta** e **Lirumo** estão em desenvolvimento.
 
 | App | Plataformas | Etapa ou lançamento previsto |
 | --- | --- | --- |
-| linha. | iPhone, Web, Android | Em QA |
-| Lasso RI | iPhone, Web, Android e integração MCP | 1º semestre de 2027 |
+| Linha | iPhone, Web, Android | Em QA |
+| Lasso | iPhone, Web, Android e integração MCP | 1º semestre de 2027 |
 | Luneta | iPhone, iPad | 2º semestre de 2027 |
+| Lirumo | Mac, iPhone | Em desenvolvimento, sem previsão anunciada |
 
 As etapas são previsões, sem confirmar publicação nas lojas. Plataformas e a integração MCP são chips de texto. O MCP não é um sistema operacional.
 
-Os links levam aos sites dos produtos. Não indicam disponibilidade de download ou lançamento.
+Os três primeiros apps têm sites próprios. A vitrine do Lirumo permite abrir a prévia para Mac sem sair da página.
 
 ## Estrutura do site
 
@@ -91,8 +94,8 @@ oferece um link para trocar de idioma; ele funciona mesmo sem JavaScript.
 Cada versão tem estas partes:
 
 1. **Cabeçalho:** wordmark, Apps, Estúdio e Contato, idioma e aparência. No celular, idioma e aparência ficam na mesma linha do wordmark.
-2. **Apresentação (`#top`):** título em duas linhas, o que os apps fazem, dois convites e os três apps com etapa.
-3. **Apps (`#apps`):** vitrines alternadas, com tela do produto, etapa, plataformas e um link para o site. Não há lojas nem um roadmap separado.
+2. **Apresentação (`#top`):** título em duas linhas, o que os apps fazem, dois convites e os quatro apps com etapa.
+3. **Apps (`#apps`):** vitrines alternadas, com tela do produto, etapa, plataformas e um link para o site do produto ou uma prévia local. Não há lojas nem um roadmap separado.
 4. **Estúdio (`#studio`):** bloco escuro com três princípios, e a faixa do livro.
 5. **Contato (`#contact`) e rodapé:** convite, `mailto:team@cursi.dev` real no HTML, e links para a marca e o livro. URLs sem página caem numa 404 bilíngue (`app/global-not-found.tsx`), com atalhos para `/pt-br/` e `/en/`.
 
@@ -129,7 +132,7 @@ Cada versão tem estas partes:
 │   ├── site.ts                 # Apps, telas e janelas de lançamento
 │   └── theme.ts
 ├── public/
-│   ├── apps/                   # Ícones 512 e 216, e as telas dos três apps
+│   ├── apps/                   # Ícones 512 e 216, e as telas dos quatro apps
 │   ├── brand/                  # Vetores, PNGs e cursi-brand.zip
 │   ├── icons/                  # PNG 16–512 e Apple touch, gerados do favicon SVG
 │   ├── fonts/Allo-OFL.txt
@@ -170,10 +173,10 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 
 ## Editar conteúdo e aparência
 
-- **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
-- **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa as cópias com hash em `/media/` (`*-216`, `*-screen` e, para linha. e Lasso RI, `*-screen-dark`). As três telas têm versões clara e escura. Não renomeie os arquivos estáveis à mão: rode `npm run assets:hash` depois de trocar um binário.
+- **Apps e links** — Edite `lib/site.ts`. A ordem é Linha, Lasso, Luneta e Lirumo. Preserve a âncora `#lasso-ri` e o endereço `lassori.app`. O Lirumo usa uma prévia local de Mac, com `url`, `domain` e `releaseWindow` nulos. O JSON-LD aponta para a seção do produto em cada idioma. Atualize os textos e as etapas nos dois idiomas de `lib/i18n.ts`. Após mudar nomes ou ordem, rode `npm run brand:generate` para atualizar as capas de compartilhamento.
+- **Ícones e telas** — Os ícones de 512 e 216 px e as capturas em WebP ficam em `public/apps/`. A página usa cópias com hash em `/media/`. Rode `npm run assets:hash` após trocar um arquivo de imagem.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
-- **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O logotipo é um desenho vetorial próprio.
+- **Tipografia:** Allo variável (OFL), o mesmo arquivo do Linha, em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O logotipo é um desenho vetorial próprio.
 - **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
 - **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, inclusive rótulos de acessibilidade, títulos e descrições.
 - **Logo e favicons** — Os vetores originais ficam em `public/brand/`. Após edições, execute `npm run brand:generate` para recriar os PNGs, o ICO, o ZIP da marca, as quatro capas sociais do site e do livro e os arquivos com hash. O comando atualiza também as cópias usadas pelo manifest e por `site.logo`. Versione os resultados com os vetores.
@@ -189,11 +192,12 @@ O processamento dispensa transformações em tempo de requisição. A exportaç�
 
 As imagens são versões WebP otimizadas dos arquivos usados pelos próprios produtos:
 
-- Lasso RI: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
+- Lasso: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
-- linha.: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
+- Linha: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
+- Lirumo — ícone de `Mobile/assets/icon.png` e capturas de `Docs/Imagens/` do projeto Lirumo, revisão `81a2e7d`.
 
-As cores e o desenho dos ícones foram preservados. As vitrines usam capturas reais: a semana do app nativo do linha. (iPhone, build 1.0.0) e a Home do Lasso RI, cada uma no claro e no escuro, dentro do mesmo frame de iPhone; o Luneta fica sem o retângulo claro ao redor.
+As vitrines preservam as telas de iPhone de cada produto. Linha, Lasso e Luneta têm versões clara e escura. O Lirumo mantém a captura original do iPhone nos dois temas. Sua prévia do Mac acompanha o tema do site e usa dados de demonstração.
 
 ## Publicação
 
@@ -236,7 +240,7 @@ ficam apenas neste README.
 - A raiz mantém conteúdo de fallback e canonical para `/en/`, evitando uma terceira cópia canônica.
 - [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
-- JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
+- JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os quatro apps. Não inventa preços, avaliações nem disponibilidade.
 - Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com a assinatura Ponto justo e a frase traduzida.
 - O ICO reúne os PNGs de 16, 32 e 48 px. Os dois menores usam o desenho especial `cursi-favicon.svg`. Os de 48 a 128 px usam `cursi-appicon-dark.svg` com cantos transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
 - A 404 não entra no sitemap e pede `noindex`.
@@ -262,7 +266,7 @@ npm test
 
 Na revisão visual, confira `320`, `390`, `768` e `1280` px, ambos os idiomas,
 os três modos de aparência, persistência após recarregar, foco por teclado e links
-dos três produtos. Métricas locais variam com dispositivo, rede e hospedagem.
+dos quatro produtos. Métricas locais variam com dispositivo, rede e hospedagem.
 
 ## Referências
 

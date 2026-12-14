@@ -55,9 +55,17 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
-    assert.equal(apps.length, 3);
-    assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app']);
-    assert.ok(html.includes('id="linha-title">linha.</h3>'));
+    const names = ['Linha', 'Lasso', 'Luneta', 'Lirumo'];
+    assert.deepEqual(apps.map(app => app.item.name), names);
+    assert.deepEqual(apps.map(app => app.position), [1, 2, 3, 4]);
+    assert.deepEqual([...html.matchAll(/class="lineup-name">([^<]+)<\/span>/g)].map(match => match[1]), names);
+    assert.deepEqual([...html.matchAll(/<h3 id="[^"]+-title">([^<]+)<\/h3>/g)].map(match => match[1]), names);
+    assert.equal(copy.lineup, names.join(' · '));
+    assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app', `https://cursi.dev/${locale}/#lirumo`]);
+    assert.ok(html.includes('href="#lirumo"'));
+    assert.ok(html.includes('href="#lasso-ri"'));
+    assert.ok(!html.includes('Lasso RI'));
+    assert.ok(!html.includes('github.com/patrickfcf/lirumo'));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-216.webp']}"`));
     assert.ok(html.includes(`https://cursi.dev${hashedAssets['apps/linha.webp']}`));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen.webp']}"`));
@@ -77,12 +85,12 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes(`href="${book.paths[locale]}"`));
     for (const principle of copy.principles) assert.ok(html.includes(principle.title));
     const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
-    assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta']);
+    assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta', 'lirumo']);
     assert.ok(entries.every((entry) => entry[2].includes('class="phone"')));
-    const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad']];
-    const expectedIntegrations = [[], ['mcp'], []];
-    const expectedStatuses = ['qa', 'development', 'development'];
-    const statusLines = [copy.statusLine.linha, copy.statusLine['lasso-ri'], copy.statusLine.luneta];
+    const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad'], ['mac', 'iphone']];
+    const expectedIntegrations = [[], ['mcp'], [], []];
+    const expectedStatuses = ['qa', 'development', 'development', 'development'];
+    const statusLines = [copy.statusLine.linha, copy.statusLine['lasso-ri'], copy.statusLine.luneta, copy.statusLine.lirumo];
     entries.forEach((entry, index) => {
       assert.ok(entry[2].includes(`data-status="${expectedStatuses[index]}"`));
       assert.ok(entry[2].includes(copy.statuses[expectedStatuses[index]]));
@@ -95,6 +103,25 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(!html.includes('Link coming soon'));
   });
 }
+
+test('Lirumo uses the public preview in both languages without announcing a release date', async () => {
+  for (const locale of ['en', 'pt-br']) {
+    const copy = translations[locale];
+    const page = await output(locale + '/index.html');
+    const product = page.match(/<article id="lirumo"[^>]*>(.*?)<\/article>/s)?.[1];
+    assert.ok(product);
+    assert.ok(!product.includes('2027'));
+    assert.ok(product.includes(copy.ctas.lirumo));
+    assert.match(product, /popovertarget="mac-preview"/i);
+    assert.match(product, /id="mac-preview" popover="auto" role="dialog"/);
+    assert.ok(product.includes(copy.macPreview.close));
+    for (const suffix of ['-216', '-screen', '-mac', '-mac-dark']) {
+      const file = hashedAssets['apps/lirumo' + suffix + '.webp'];
+      assert.ok(file && product.includes(file), suffix);
+    }
+    assert.ok(page.includes('https://cursi.dev' + hashedAssets['apps/lirumo.webp']));
+  }
+});
 
 test('crawlers can discover both canonical languages and the sitemap', async () => {
   const sitemap = await output('sitemap.xml');

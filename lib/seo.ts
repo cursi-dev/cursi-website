@@ -112,7 +112,7 @@ export function structuredData(locale: Locale) {
           '@type': 'ItemList', itemListElement: site.apps.map((app, index) => ({
             '@type': 'ListItem', position: index + 1,
             item: {
-              '@type': 'SoftwareApplication', name: app.name, url: app.url,
+              '@type': 'SoftwareApplication', name: app.name, url: app.url ?? `${site.url}/${locale}/#${app.id}`,
               image: `${site.url}${app.icon}`, description: copy.products[app.id].description,
               publisher: { '@id': organization },
             },

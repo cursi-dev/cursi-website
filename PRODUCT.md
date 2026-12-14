@@ -7,13 +7,14 @@ brand
 ## Users
 
 People discovering cursi. and its independent apps across Apple platforms, the web and Android.
-Visitors need to identify the studio, understand each app and reach its official website.
+Visitors need to identify the studio, understand each app and reach its website or see a product preview.
 
 ## Product Purpose
 
-A small studio landing page presenting linha., Lasso RI and Luneta, with direct links to
-https://uselinha.com, https://lassori.app and https://helloluneta.app.
-linha. is a simple weekly planner; its card links to the web product, without claiming store availability.
+The landing page presents Linha, Lasso, Luneta and Lirumo, in that order.
+Linha links to https://uselinha.com, Lasso to https://lassori.app and Luneta to
+https://helloluneta.app. The Lirumo card shows the iPhone app and offers a Mac
+preview. Lirumo helps people track AI subscriptions, renewals and usage.
 
 The book pages at /livro/ (Portuguese) and /en/book/ (English) present Patrick
 Fonseca's children's book with its official cover, synopsis, edition details and
@@ -55,4 +56,6 @@ and factual structured data. Never invent offers, reviews or app availability.
 
 ## Stages and estimates
 
-The founder updated platforms and stages on November 17, 2026: linha. and Lasso RI list iPhone, Web and Android; Luneta lists iPhone and iPad. Lasso RI also lists the founder-confirmed MCP integration with its own label. linha. displays In QA, with the web available. Lasso RI and Luneta remain In development, with estimated releases in the first and second halves of 2027. Those stages sit on the app cards. Platform labels describe the product platforms. The calls to action open the product sites, not store downloads. Present release windows as estimates that can change. Luneta is the third app, after linha. and Lasso RI. The contact address is a real `mailto:team@cursi.dev` in the HTML. Keep the `email_off` comments around it, and leave Cloudflare email obfuscation off for cursi.dev so the link is not replaced by a script.
+Linha and Lasso list iPhone, Web and Android. Lasso also lists MCP as an integration. Luneta lists iPhone and iPad. Lirumo lists Mac and iPhone. Linha is in QA and available on the web. Lasso and Luneta are in development, with estimated releases in the first and second halves of 2027 respectively. Lirumo is in development with no public release date. Keep these stages on the app cards. Retain the original `#lasso-ri` fragment for incoming links.
+
+The contact address is a real `mailto:team@cursi.dev` in the HTML. Keep the `email_off` comments around it, and leave Cloudflare email obfuscation off for cursi.dev so the link is not replaced by a script.

@@ -15,6 +15,9 @@ for (const [locale, route] of Object.entries(brandPaths)) {
     const guide = await html(route);
     const other = brandPaths[locale === 'en' ? 'pt-br' : 'en'];
     assert.ok(guide.includes(brandCopy[locale].heading));
+    const credits = guide.match(/class="brand-preview brand-credits">(.*?)<\/figure>/s)?.[1];
+    assert.ok(credits);
+    assert.deepEqual([...credits.matchAll(/alt="(?!cursi\.)([^"]+)"/g)].map(m => m[1]), ['Linha', 'Lasso', 'Luneta', 'Lirumo']);
     assert.ok(guide.includes('rel="canonical" href="https://cursi.dev' + route + '"'));
     assert.ok(guide.includes('href="' + other + '"'));
     assert.ok(guide.includes('href="' + route + '" aria-current="page"'));

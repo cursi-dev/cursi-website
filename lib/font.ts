@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 
-/** Allo (OFL), the same variable cut linha. ships. Round tittles echo the Ponto justo wordmark. */
+/** Allo (OFL), the same variable cut Linha ships. Round tittles echo the Ponto justo wordmark. */
 export const allo = localFont({
   src: '../fonts/AlloVariableFriendly.woff2',
   weight: '100 900',
