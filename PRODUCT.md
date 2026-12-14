@@ -21,6 +21,10 @@ external purchase links. The advertised Ases da Literatura edition is in Portugu
 The book is not in the main nav. A band under the studio and a footer link reach it.
 Unmatched URLs use a bilingual 404 with links back to both homepages.
 
+## Brand guide
+
+The footer links to the studio’s bilingual visual identity guide at `/marca/` and `/en/brand/`. Visitors can download Ponto justo in vector and raster formats, copy colors and see how the signature appears alongside independent product identities. The language switch keeps visitors on the same guide.
+
 ## Brand Personality
 
 Independent, clear and considered. The ground stays quiet; ultramarine (`#3a50ca` / `#9eaeff`) is the only studio accent. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.

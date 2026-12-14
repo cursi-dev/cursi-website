@@ -1,11 +1,12 @@
-# cursi.
-
-<img src="public/brand/cursi-icon.png" width="72" height="72" alt="Símbolo da cursi.: c com ponto ultramarino" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/cursi-wordmark-dark.svg">
+  <img src="public/brand/cursi-wordmark-light.svg" width="196" alt="cursi.">
+</picture>
 
 [![Website](https://img.shields.io/badge/site-cursi.dev-202020?style=flat-square)](https://cursi.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16-202020?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-202020?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-202020?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Allo](https://img.shields.io/badge/type-Allo-3a50ca?style=flat-square)](https://joshpuckett.me)
 
@@ -16,6 +17,20 @@ Para preparar mudanças e executar as verificações, consulte
 [CONTRIBUTING.md](CONTRIBUTING.md). Para reportar um problema de segurança,
 consulte [SECURITY.md](SECURITY.md). O código é proprietário; veja a
 [licença](LICENSE) e as condições aplicáveis a componentes e materiais de terceiros.
+
+## Marca
+
+<img src="public/brand/cursi-appicon-dark.svg" width="72" height="72" alt="Símbolo Ponto justo" />
+
+**Ponto justo** é a identidade da cursi. O ponto ultramarino se encaixa na curva
+inferior do “c”. No logotipo, o ponto final tem o mesmo diâmetro do pingo do “i”.
+A tipografia de apoio é a Allo Friendly.
+
+[Guia da marca](https://cursi.dev/marca/) · [English brand guide](https://cursi.dev/en/brand/) · [Baixar kit completo](https://cursi.dev/brand/cursi-brand.zip)
+
+Os guias são acessíveis pelo rodapé. Os textos estão em `lib/brand.ts` e a
+apresentação em `components/brand-page.tsx`. O kit inclui o logotipo, o símbolo,
+as composições horizontal e compacta, o avatar, os ícones e o favicon.
 
 ## Livro
 
@@ -79,24 +94,27 @@ Cada versão tem estas partes:
 2. **Apresentação (`#top`):** título em duas linhas, o que os apps fazem, dois convites e os três apps com etapa.
 3. **Apps (`#apps`):** vitrines alternadas, com tela do produto, etapa, plataformas e um link para o site. Não há lojas nem um roadmap separado.
 4. **Estúdio (`#studio`):** bloco escuro com três princípios, e a faixa do livro.
-5. **Contato (`#contact`) e rodapé:** convite, `mailto:team@cursi.dev` real no HTML, e links incluindo o livro. URLs sem página caem numa 404 bilíngue (`app/global-not-found.tsx`), com atalhos para `/pt-br/` e `/en/`.
+5. **Contato (`#contact`) e rodapé:** convite, `mailto:team@cursi.dev` real no HTML, e links para a marca e o livro. URLs sem página caem numa 404 bilíngue (`app/global-not-found.tsx`), com atalhos para `/pt-br/` e `/en/`.
 
 ```text
 .
 ├── app/
 │   ├── (entry)/                # Entrada neutra e detecção de idioma
+│   ├── (pt)/                   # /marca/ e /livro/
+│   ├── (en)/                   # /en/brand/ e /en/book/
 │   ├── [locale]/               # /en/ e /pt-br/
 │   ├── global-not-found.tsx    # 404 bilíngue
 │   ├── globals.css             # Tokens, Allo, temas e o mockup aprovado
-│   ├── manifest.ts             # Ícones do símbolo A
+│   ├── manifest.ts             # Ícones Ponto justo
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
 │   ├── home-page.tsx           # Herói, vitrines, estúdio, faixa do livro e contato
+│   ├── brand-page.tsx          # Guia e downloads em /marca/ e /en/brand/
 │   ├── book-page.tsx
 │   ├── site-chrome.tsx         # Cabeçalho e rodapé
 │   ├── site-document.tsx       # HTML, Allo e tema antes do paint
-│   ├── wordmark.tsx            # Wordmark claro/escuro do símbolo A
+│   ├── wordmark.tsx            # Logotipo claro/escuro
 │   ├── contact-actions.tsx     # mailto real, com email_off
 │   ├── language-switch.tsx
 │   └── theme-switch.tsx        # Ciclo sistema, claro e escuro
@@ -104,6 +122,7 @@ Cada versão tem estas partes:
 │   ├── AlloVariableFriendly.woff2
 │   └── Allo-OFL.txt
 ├── lib/
+│   ├── brand.ts                # Textos, cores e rotas do guia
 │   ├── font.ts                 # next/font/local
 │   ├── i18n.ts
 │   ├── seo.ts
@@ -111,7 +130,7 @@ Cada versão tem estas partes:
 │   └── theme.ts
 ├── public/
 │   ├── apps/                   # Ícones 512 e 216, e as telas dos três apps
-│   ├── brand/                  # SVGs do símbolo A, wordmarks, lockups e cursi-icon.png
+│   ├── brand/                  # Vetores, PNGs e cursi-brand.zip
 │   ├── icons/                  # PNG 16–512 e Apple touch, gerados do favicon SVG
 │   ├── fonts/Allo-OFL.txt
 │   ├── social/                 # Capas 1200×630 do estúdio e do livro
@@ -154,10 +173,10 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 - **Apps e links:** edite `lib/site.ts`. A ordem é linha., Lasso RI e Luneta. Cada app tem `id`, `name`, `url`, `domain`, `icon`, `iconDisplay`, `screen`, `platforms`, `status` e `releaseWindow`, com `integrations` opcional para o MCP. Textos, etapas (`statusLine`), chamadas e descrições ficam nas duas entradas de `translations` em `lib/i18n.ts`. Não há grade de roadmap. Mantenha `url` e `domain` correspondentes e use URLs HTTPS.
 - **Ícones e telas:** os masters de 512px ficam em `public/apps/*.webp`. A página usa as cópias com hash em `/media/` (`*-216`, `*-screen` e, para linha. e Lasso RI, `*-screen-dark`). As três telas têm versões clara e escura. Não renomeie os arquivos estáveis à mão: rode `npm run assets:hash` depois de trocar um binário.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
-- **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O wordmark é o SVG do símbolo A.
+- **Tipografia:** Allo variável (OFL), o mesmo arquivo do linha., em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O logotipo é um desenho vetorial próprio.
 - **Contato:** `site.email` é `team@cursi.dev`. O HTML publica um `mailto:` real, com assunto e corpo traduzidos, entre `<!--email_off-->` e `<!--/email_off-->`. Desligue a ofuscação de e-mail do Cloudflare em cursi.dev (Scrape Shield). Sem isso, o Cloudflare pode trocar o link por um script. O e-mail no JSON-LD fica dentro de `<script>` e em geral não é reescrito.
 - **Traduções:** edite as duas entradas de `translations` em `lib/i18n.ts`, inclusive rótulos de acessibilidade, títulos e descrições.
-- **Logo e favicons:** o símbolo A está em `public/brand/cursi-favicon.svg` e nos wordmarks, lockups e símbolos `*-light`, `*-dark` e `*-mono`. `npm run brand:generate` grava o ICO, os PNGs, o ícone Apple, `cursi-icon.png` e as capas `public/social/cover-*.png`, e em seguida atualiza os hashes. `site.logo` aponta para a cópia com hash de `icon-512.png`. `/favicon.ico` permanece nesse caminho.
+- **Logo e favicons** — Os vetores originais ficam em `public/brand/`. Após edições, execute `npm run brand:generate` para recriar os PNGs, o ICO, o ZIP da marca, as quatro capas sociais do site e do livro e os arquivos com hash. O comando atualiza também as cópias usadas pelo manifest e por `site.logo`. Versione os resultados com os vetores.
 - **SEO:** `lib/seo.ts` monta canonical, hreflang, Open Graph, Twitter e JSON-LD. As imagens sociais têm 1200×630.
 
 ### Origem dos ícones
@@ -218,8 +237,8 @@ ficam apenas neste README.
 - [Sitemap](https://cursi.dev/sitemap.xml) com ambas as versões e alternâncias de idioma.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os três apps. Não inventa preços, avaliações nem disponibilidade.
-- Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com o símbolo A e a frase traduzida.
-- Favicon ICO e os PNG de 16, 32, 48 e 96 px saem de `cursi-favicon.svg` com cantos arredondados e transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
+- Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com a assinatura Ponto justo e a frase traduzida.
+- O ICO reúne os PNGs de 16, 32 e 48 px. Os dois menores usam o desenho especial `cursi-favicon.svg`. Os de 48 a 128 px usam `cursi-appicon-dark.svg` com cantos transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
 - A 404 não entra no sitemap e pede `noindex`.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.

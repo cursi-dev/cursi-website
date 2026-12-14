@@ -29,3 +29,32 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
+
+  release-brand:
+    name: Publish Ponto justo v1.5.0
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v1.5.0]')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag the verified merge and publish its brand files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(node -p "require('./package.json').version")" = "1.5.0"
+          if gh release view v1.5.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create v1.5.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'v1.5.0 · Ponto justo e guia da marca' \
+            --notes 'A cursi. ganhou um logotipo redesenhado e um símbolo que encaixa o ponto ultramarino na curva do c. Atualizamos o site, os favicons, os ícones de instalação e as imagens de compartilhamento do estúdio e do livro.
+
+          O rodapé agora leva ao [guia da marca](https://cursi.dev/marca/) ou ao [guia em inglês](https://cursi.dev/en/brand/). O kit inclui as versões em SVG e PNG, as composições, o avatar, os ícones e o favicon.' \
+            public/brand/cursi-brand.zip public/brand/cursi-wordmark-light.svg \
+            public/brand/cursi-wordmark-dark.svg public/brand/cursi-symbol-light.svg \
+            public/brand/cursi-icon.png public/favicon.ico

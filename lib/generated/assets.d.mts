@@ -13,16 +13,17 @@ export declare const hashedAssets: {
   "apps/luneta-screen.webp": "/media/luneta-screen.8d3b1dc5.webp";
   "apps/luneta-screen-dark.webp": "/media/luneta-screen-dark.07b53d94.webp";
   "books/dr-bicicletinha.webp": "/media/dr-bicicletinha.1e50f6cf.webp";
-  "brand/cursi-wordmark-dark.svg": "/media/cursi-wordmark-dark.1db69893.svg";
-  "brand/cursi-wordmark-light.svg": "/media/cursi-wordmark-light.30753008.svg";
-  "icons/icon-192.png": "/media/icon-192.1ec35954.png";
-  "icons/icon-32.png": "/media/icon-32.c9f1cfb0.png";
-  "icons/icon-512.png": "/media/icon-512.08ffd468.png";
-  "icons/icon-96.png": "/media/icon-96.2afdf84d.png";
-  "social/book-en.png": "/media/book-en.188ffb59.png";
-  "social/book-pt-br.png": "/media/book-pt-br.c8a93462.png";
-  "social/cover-en.png": "/media/cover-en.7d70197a.png";
-  "social/cover-pt-br.png": "/media/cover-pt-br.47502891.png";
+  "brand/cursi-favicon.svg": "/media/cursi-favicon.e55b3a0d.svg";
+  "brand/cursi-wordmark-dark.svg": "/media/cursi-wordmark-dark.fe317dc0.svg";
+  "brand/cursi-wordmark-light.svg": "/media/cursi-wordmark-light.0e2a30fa.svg";
+  "icons/icon-192.png": "/media/icon-192.44cdfe38.png";
+  "icons/icon-32.png": "/media/icon-32.f5732db9.png";
+  "icons/icon-512.png": "/media/icon-512.7492c6e4.png";
+  "icons/icon-96.png": "/media/icon-96.780450a3.png";
+  "social/book-en.png": "/media/book-en.8c0473e1.png";
+  "social/book-pt-br.png": "/media/book-pt-br.daeeec47.png";
+  "social/cover-en.png": "/media/cover-en.da5985e6.png";
+  "social/cover-pt-br.png": "/media/cover-pt-br.fc539d53.png";
 };
 
 export type HashedAsset = keyof typeof hashedAssets;
