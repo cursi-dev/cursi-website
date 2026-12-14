@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Wordmark } from '@/components/wordmark';
+import { pageMetadata } from '@/lib/seo';
 import { allo } from '@/lib/font';
 import { themeScript } from '@/lib/theme';
 import '@/app/globals.css';
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Página não encontrada · Page not found | cursi.',
   description: 'Esse endereço não existe. This address does not exist.',
   robots: { index: false, follow: false },
+  icons: pageMetadata('pt-br').icons,
 };
 
 export default function GlobalNotFound() {

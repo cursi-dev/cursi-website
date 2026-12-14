@@ -100,6 +100,8 @@ Cada versão tem estas partes:
 .
 ├── app/
 │   ├── (entry)/                # Entrada neutra e detecção de idioma
+│   ├── (pt)/                   # /marca/ e /livro/
+│   ├── (en)/                   # /en/brand/ e /en/book/
 │   ├── [locale]/               # /en/ e /pt-br/
 │   ├── global-not-found.tsx    # 404 bilíngue
 │   ├── globals.css             # Tokens, Allo, temas e o mockup aprovado
@@ -120,6 +122,7 @@ Cada versão tem estas partes:
 │   ├── AlloVariableFriendly.woff2
 │   └── Allo-OFL.txt
 ├── lib/
+│   ├── brand.ts                # Textos, cores e rotas do guia
 │   ├── font.ts                 # next/font/local
 │   ├── i18n.ts
 │   ├── seo.ts

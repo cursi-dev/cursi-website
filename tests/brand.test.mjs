@@ -34,6 +34,15 @@ for (const [locale, route] of Object.entries(brandPaths)) {
   });
 }
 
+test('the neutral entry and 404 use the current Ponto justo assets', async () => {
+  for (const file of ['/index.html', '/404.html']) {
+    const page = (await read(file)).toString();
+    for (const key of ['brand/cursi-favicon.svg', 'brand/cursi-wordmark-light.svg', 'brand/cursi-wordmark-dark.svg']) {
+      assert.ok(page.includes(hashedAssets[key]), file + ' missing ' + key);
+    }
+  }
+});
+
 test('kit includes current vector masters and platform icons', async () => {
   const kit = unzipSync(await read('/brand/cursi-brand.zip'));
   for (const type of ['wordmark', 'symbol', 'lockup', 'compact']) {

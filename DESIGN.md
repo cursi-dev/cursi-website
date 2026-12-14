@@ -24,7 +24,7 @@ The entire page follows one theme. System preference is the default; manual over
 
 ## Typography
 
-Allo variable, SIL Open Font License, self-hosted with `next/font/local` from `fonts/AlloVariableFriendly.woff2`. It is the same file linha. uses. Round dots on i and the period match symbol A. Arial and Helvetica are the fallbacks. The header and footer use the approved wordmark SVG, not a live text logo.
+Allo Friendly variable, SIL Open Font License, self-hosted with `next/font/local` from `fonts/AlloVariableFriendly.woff2`. It is the same file linha. uses. Its round dots echo the Ponto justo lettering. Arial and Helvetica are the fallbacks. The header and footer use the approved wordmark SVG, not a live text logo.
 
 - Small labels and links: 14px.
 - Body: 16px, line height 1.55.
