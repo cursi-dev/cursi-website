@@ -1,5 +1,5 @@
 import { ResponsiveImage } from '@/components/responsive-image';
-import { ArrowDownIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
+import { ArrowDownIcon, ArrowUpRightIcon, MonitorIcon, XIcon } from '@phosphor-icons/react/ssr';
 import { ContactActions } from '@/components/contact-actions';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { book } from '@/lib/book';
@@ -71,14 +71,34 @@ export function HomePage({ locale }: { locale: Locale }) {
                           <li key={integration} className="chip" data-integration={integration} title="Model Context Protocol">{copy.integrations[integration]}</li>
                         ))}
                       </ul>
-                      <a className={app.id === 'linha' ? 'btn btn-ultra' : 'btn btn-secondary'} href={app.url} target="_blank" rel="noopener noreferrer">
-                        {copy.ctas[app.id]}<ArrowUpRightIcon size={18} aria-hidden="true" /><span className="sr-only">{copy.newTab}</span>
-                      </a>
+                      {app.url ? (
+                        <a className={app.id === 'linha' ? 'btn btn-ultra' : 'btn btn-secondary'} href={app.url} target="_blank" rel="noopener noreferrer">
+                          {copy.ctas[app.id]}<ArrowUpRightIcon size={18} aria-hidden="true" /><span className="sr-only">{copy.newTab}</span>
+                        </a>
+                      ) : (
+                        <>
+                          <button type="button" className="btn btn-secondary" popoverTarget="mac-preview" aria-haspopup="dialog">
+                            {copy.ctas[app.id]}<MonitorIcon size={18} aria-hidden="true" />
+                          </button>
+                          <div id="mac-preview" popover="auto" role="dialog" aria-labelledby="mac-preview-title">
+                            <div className="preview-heading">
+                              <strong id="mac-preview-title">{copy.macPreview.title}</strong>
+                              <button type="button" popoverTarget="mac-preview" popoverTargetAction="hide" aria-label={copy.macPreview.close}>
+                                <XIcon size={20} aria-hidden="true" />
+                              </button>
+                            </div>
+                            <img className="shot-light" src={app.mac.light} loading="lazy" width={1120} height={850} alt={copy.macPreview.alt} />
+                            <img className="shot-dark" src={app.mac.dark} loading="lazy" width={1120} height={850} alt={copy.macPreview.alt} />
+                          </div>
+                        </>
+                      )}
                     </div>
                     <div className={`showcase-visual showcase-visual-${app.id}`}>
                       <div className="phone">
-                        <ResponsiveImage className="phone-shot phone-shot-light" src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
-                        <ResponsiveImage className="phone-shot phone-shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
+                        <ResponsiveImage className={'screenDark' in app ? 'phone-shot shot-light' : 'phone-shot'} src={app.screen} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
+                        {'screenDark' in app && (
+                          <ResponsiveImage className="phone-shot shot-dark" src={app.screenDark} alt={copy.screens[app.id]} width={app.screenWidth} height={app.screenHeight} sizes="(max-width: 767px) 224px, 246px" />
+                        )}
                       </div>
                     </div>
                   </article>

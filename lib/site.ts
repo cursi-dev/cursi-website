@@ -9,7 +9,7 @@ export const site = {
   apps: [
     {
       id: 'linha',
-      name: 'linha.',
+      name: 'Linha',
       url: 'https://uselinha.com',
       domain: 'uselinha.com',
       icon: hashedAsset('apps/linha.webp'),
@@ -24,7 +24,7 @@ export const site = {
     },
     {
       id: 'lasso-ri',
-      name: 'Lasso RI',
+      name: 'Lasso',
       url: 'https://lassori.app',
       domain: 'lassori.app',
       icon: hashedAsset('apps/lasso-ri.webp'),
@@ -52,6 +52,24 @@ export const site = {
       platforms: ['iphone', 'ipad'],
       status: 'development',
       releaseWindow: 'h22027',
+    },
+    {
+      id: 'lirumo',
+      name: 'Lirumo',
+      url: null,
+      domain: null,
+      icon: hashedAsset('apps/lirumo.webp'),
+      iconDisplay: hashedAsset('apps/lirumo-216.webp'),
+      screen: hashedAsset('apps/lirumo-screen.webp'),
+      screenWidth: 786,
+      screenHeight: 1709,
+      mac: {
+        light: hashedAsset('apps/lirumo-mac.webp'),
+        dark: hashedAsset('apps/lirumo-mac-dark.webp'),
+      },
+      platforms: ['mac', 'iphone'],
+      status: 'development',
+      releaseWindow: null,
     },
   ],
 } as const;
