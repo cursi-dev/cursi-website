@@ -5,6 +5,7 @@ export const site = {
   name: 'cursi.',
   url: 'https://cursi.dev',
   email: 'team@cursi.dev',
+  supportEmail: 'support@cursi.dev',
   logo: hashedAsset('icons/icon-512.png'),
   apps: [
     {

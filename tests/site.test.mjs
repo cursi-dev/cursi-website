@@ -224,3 +224,22 @@ test('the published Pages policy prevents embedding and restricts forms and base
     assert.ok(directives.has(rule), rule);
   }
 });
+
+test('static support and contact pages separate studio and support channels in both languages', async () => {
+  const sitemap = await output('sitemap.xml');
+  for (const [locale, prefix, other] of [['pt-br', '', 'en/'], ['en', 'en/', '']]) {
+    const home = await output(`${locale}/index.html`);
+    assert.ok(home.includes(`href="/${prefix}support/"`));
+    for (const section of ['support', 'contact', 'privacy']) {
+      const route = `/${prefix}${section}/`;
+      const html = await output(route.slice(1) + 'index.html');
+      const email = section === 'contact' ? 'team@cursi.dev' : 'support@cursi.dev';
+      assert.ok(html.includes(`href="mailto:${email}">${email}</a>`));
+      assert.ok(html.includes(`href="mailto:${email}?subject=`));
+      assert.ok(html.includes(`href="/${other}${section}/"`));
+      assert.ok(html.includes(`rel="canonical" href="https://cursi.dev${route}"`));
+      assert.ok(sitemap.includes(`<loc>https://cursi.dev${route}</loc>`));
+      assert.ok(!html.includes('patrick@'));
+    }
+  }
+});
