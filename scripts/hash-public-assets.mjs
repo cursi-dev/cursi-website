@@ -21,6 +21,7 @@ const sources = [
   'apps/lirumo.webp',
   'apps/lirumo-216.webp',
   'apps/lirumo-screen.webp',
+  'apps/lirumo-screen-dark.webp',
   'apps/lirumo-mac.webp',
   'apps/lirumo-mac-dark.webp',
   'books/dr-bicicletinha.webp',

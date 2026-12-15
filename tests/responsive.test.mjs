@@ -13,7 +13,7 @@ test('every advertised size decodes, preserves the aspect ratio and fits the ori
   const targets = Object.entries(hashedAssets)
     .filter(([key]) => /(-216|-screen(-dark)?|dr-bicicletinha)\.webp$/.test(key))
     .map(([, url]) => url);
-  assert.equal(targets.length, 12);
+  assert.equal(targets.length, 13);
   assert.deepEqual(Object.keys(manifest).sort(), targets.sort());
   for (const [src, variants] of Object.entries(manifest)) {
     const master = await exported(src);
@@ -47,7 +47,7 @@ test('both languages use responsive static files and avoid preloading the origin
   for (const path of ['/en/', '/pt-br/', '/livro/', '/en/book/']) {
     const html = (await exported(path + 'index.html')).toString();
     const home = path === '/en/' || path === '/pt-br/';
-    assert.equal((html.match(/<picture /g) || []).length, home ? 16 : 1);
+    assert.equal((html.match(/<picture /g) || []).length, home ? 17 : 1);
     assert.ok(!html.includes('/_next/image?'));
     assert.ok(!html.includes('href="' + cover + '"'));
     const picture = html.match(/<picture [^>]*><source [^>]+><img [^>]*class="book-(band-)?cover"[^>]*>/)?.[0];

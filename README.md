@@ -195,9 +195,9 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 - Lasso: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
 - Linha: master aprovado Risco, [app-icon-1024.png](https://github.com/cursi-dev/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
-- Lirumo — ícone de `Mobile/assets/icon.png` e capturas de `Docs/Imagens/` do projeto Lirumo, revisão `81a2e7d`.
+- Lirumo — Lume, o vaga-lume do ícone oficial de iPhone. Use os derivados em WebP da arte e das capturas do Lirumo v0.2.0-alpha.2.
 
-As vitrines preservam as telas de iPhone de cada produto. Linha, Lasso e Luneta têm versões clara e escura. O Lirumo mantém a captura original do iPhone nos dois temas. Sua prévia do Mac acompanha o tema do site e usa dados de demonstração.
+As vitrines preservam as telas de iPhone de cada produto. Os quatro apps têm versões clara e escura. O Lirumo mostra o primeiro acesso no iPhone e dados de demonstração na prévia do Mac. Ambos acompanham o tema do site.
 
 ## Publicação
 
