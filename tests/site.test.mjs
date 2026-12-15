@@ -66,6 +66,7 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes('href="#lasso-ri"'));
     assert.ok(!html.includes('Lasso RI'));
     assert.ok(!html.includes('github.com/patrickfcf/lirumo'));
+    assert.ok(!html.includes('github.com/cursi-dev/lirumo'));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-216.webp']}"`));
     assert.ok(html.includes(`https://cursi.dev${hashedAssets['apps/linha.webp']}`));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen.webp']}"`));
