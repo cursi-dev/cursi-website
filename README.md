@@ -194,7 +194,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 
 - Lasso: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
 - Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
-- Linha: master aprovado Risco, [app-icon-1024.png](https://github.com/patrickfcf/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
+- Linha: master aprovado Risco, [app-icon-1024.png](https://github.com/cursi-dev/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
 - Lirumo — ícone de `Mobile/assets/icon.png` e capturas de `Docs/Imagens/` do projeto Lirumo, revisão `81a2e7d`.
 
 As vitrines preservam as telas de iPhone de cada produto. Linha, Lasso e Luneta têm versões clara e escura. O Lirumo mantém a captura original do iPhone nos dois temas. Sua prévia do Mac acompanha o tema do site e usa dados de demonstração.
@@ -205,7 +205,7 @@ O projeto não exige banco de dados, chaves de API nem variáveis de ambiente em
 
 ### Cloudflare Pages com Git integration
 
-1. Em **Workers & Pages**, crie um projeto Pages e importe `patrickfcf/cursi-website`.
+1. Em **Workers & Pages**, crie um projeto Pages e importe `cursi-dev/cursi-website`.
 2. Selecione a branch de produção `main` e a raiz do repositório como diretório raiz.
 3. Use o preset **Next.js (Static HTML Export)**, quando disponível, ou **None**.
 4. Configure **Build command:** `npm run build`; **Build output directory:** `out`.
