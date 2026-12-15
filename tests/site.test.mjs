@@ -116,7 +116,7 @@ test('Lirumo uses the public preview in both languages without announcing a rele
     assert.match(product, /popovertarget="mac-preview"/i);
     assert.match(product, /id="mac-preview" popover="auto" role="dialog"/);
     assert.ok(product.includes(copy.macPreview.close));
-    for (const suffix of ['-216', '-screen', '-mac', '-mac-dark']) {
+    for (const suffix of ['-216', '-screen', '-screen-dark', '-mac', '-mac-dark']) {
       const file = hashedAssets['apps/lirumo' + suffix + '.webp'];
       assert.ok(file && product.includes(file), suffix);
     }

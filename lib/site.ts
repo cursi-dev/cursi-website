@@ -61,6 +61,7 @@ export const site = {
       icon: hashedAsset('apps/lirumo.webp'),
       iconDisplay: hashedAsset('apps/lirumo-216.webp'),
       screen: hashedAsset('apps/lirumo-screen.webp'),
+      screenDark: hashedAsset('apps/lirumo-screen-dark.webp'),
       screenWidth: 786,
       screenHeight: 1709,
       mac: {
