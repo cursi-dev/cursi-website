@@ -4,6 +4,7 @@ import { Wordmark } from '@/components/wordmark';
 import { brandPaths } from '@/lib/brand';
 import { book } from '@/lib/book';
 import { translations, type Locale } from '@/lib/i18n';
+import { help, helpPath, sections } from '@/lib/help';
 import { site } from '@/lib/site';
 
 function links(locale: Locale) {
@@ -12,6 +13,7 @@ function links(locale: Locale) {
   return [
     { href: `${home}#apps`, label: copy.apps },
     { href: `${home}#studio`, label: copy.studio },
+    { href: helpPath(locale, 'support'), label: help[locale].support.label },
     { href: `${home}#contact`, label: copy.contact },
   ];
 }
@@ -51,7 +53,9 @@ export function SiteFooter({ locale, bookCurrent = false, brandCurrent = false }
         <a href={`${home}#studio`}>{copy.studio}</a>
         <a href={brandPaths[locale]} aria-current={brandCurrent ? 'page' : undefined}>{copy.brand}</a>
         <a href={book.paths[locale]} aria-current={bookCurrent ? 'page' : undefined}>{copy.book}</a>
-        <a href={`${home}#contact`}>{copy.contact}</a>
+        {sections.map(section => (
+          <a key={section} href={helpPath(locale, section)}>{help[locale][section].label}</a>
+        ))}
       </nav>
       <span>© {new Date().getFullYear()} {site.name}</span>
     </footer>

@@ -276,3 +276,7 @@ dos quatro produtos. Métricas locais variam com dispositivo, rede e hospedagem.
 - [Tailwind CSS com Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
 - [Next.js estático no Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
 - [Badges do Shields.io](https://shields.io/badges/static-badge)
+
+## Canais públicos
+
+[Suporte, contato institucional e privacidade](docs/contacts.md) têm rotas próprias em português e inglês.

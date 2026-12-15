@@ -174,7 +174,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
               <figure>
                 <div className="brand-preview brand-cards">
                   <div><img src={path('wordmark-light')} alt="cursi." /></div>
-                  <div><img src={path('symbol-white')} alt="" /><strong>Patrick Fonseca</strong><span>{copy.founder}</span><span>team@cursi.dev · cursi.dev</span></div>
+                  <div><img src={path('symbol-white')} alt="" /><strong>Patrick Fonseca</strong><span>{copy.founder}</span><span>{site.email} · cursi.dev</span></div>
                 </div>
                 <figcaption>{copy.card}</figcaption>
               </figure>
