@@ -62,27 +62,26 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 | App | Proposta | Saiba mais |
 | --- | --- | --- |
 | <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do Linha" /> **Linha** | Organize a semana com uma tarefa por linha e guarde o que pode esperar em listas sem data. | [uselinha.com](https://uselinha.com) |
-| <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo. | [lassori.app](https://lassori.app) |
-| <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Seu filho pode mostrar como se sente e o que ajudaria naquele momento. Vocês escolhem quando conversar. | [helloluneta.app](https://helloluneta.app) |
 | <img src="public/apps/lirumo.webp" width="48" height="48" alt="Ícone do Lirumo" /> **Lirumo** | Acompanhar gastos, uso e renovações de assinaturas de IA. | [Prévia do Lirumo](https://cursi.dev/pt-br/#lirumo) |
+| <img src="public/apps/luneta.webp" width="48" height="48" alt="Ícone do Luneta" /> **Luneta** | Seu filho pode mostrar como se sente e o que ajudaria naquele momento. Vocês escolhem quando conversar. | [helloluneta.app](https://helloluneta.app) |
+| <img src="public/apps/lasso-ri.webp" width="48" height="48" alt="Ícone do Lasso RI" /> **Lasso RI** | O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo. | [lassori.app](https://lassori.app) |
 
 [![Linha](https://img.shields.io/badge/Linha-uselinha.com-202020?style=flat-square)](https://uselinha.com)
-[![Lasso RI](https://img.shields.io/badge/Lasso%20RI-lassori.app-202020?style=flat-square)](https://lassori.app)
-[![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
 [![Lirumo](https://img.shields.io/badge/Lirumo-cursi.dev-202020?style=flat-square)](https://cursi.dev/pt-br/#lirumo)
+[![Luneta](https://img.shields.io/badge/Luneta-helloluneta.app-202020?style=flat-square)](https://helloluneta.app)
+[![Lasso RI](https://img.shields.io/badge/Lasso%20RI-lassori.app-202020?style=flat-square)](https://lassori.app)
 
-O **Linha** está em QA, com a web disponível. **Lasso RI**, **Luneta** e **Lirumo** estão em desenvolvimento.
+| App | Plataformas | Etapa em português | Etapa em inglês |
+| --- | --- | --- | --- |
+| Linha | iPhone, Web, Android | Em desenvolvimento | In development |
+| Lirumo | Mac, iPhone | Em design | In design |
+| Luneta | iPhone, iPad | Na sequência | Up next |
+| Lasso RI | iPhone, Web, Android | Na sequência | Up next |
 
-| App | Plataformas | Etapa ou lançamento previsto |
-| --- | --- | --- |
-| Linha | iPhone, Web, Android | Em QA |
-| Lasso RI | iPhone, Web, Android e integração MCP planejada | 1º semestre de 2027 |
-| Luneta | iPhone, iPad | 2º semestre de 2027 |
-| Lirumo | Mac, iPhone | Em desenvolvimento, sem previsão anunciada |
-
-As etapas são previsões, sem confirmar publicação nas lojas. O cartão do Lasso RI identifica a integração MCP como planejada.
-
-Os três primeiros apps têm sites próprios. A vitrine do Lirumo permite abrir a prévia para Mac sem sair da página.
+A ordem indica prioridade. Os cartões mostram a etapa de cada app sem estimar datas.
+O botão do Linha abre a versão web disponível. O Lirumo oferece uma prévia para Mac
+na própria página. Luneta e Lasso RI têm sites próprios. A integração MCP do Lasso RI
+está nos planos.
 
 ## Estrutura do site
 
@@ -129,7 +128,7 @@ Cada versão tem estas partes:
 │   ├── font.ts                 # next/font/local
 │   ├── i18n.ts
 │   ├── seo.ts
-│   ├── site.ts                 # Apps, telas e janelas de lançamento
+│   ├── site.ts                 # Apps, telas, ordem e etapas
 │   └── theme.ts
 ├── public/
 │   ├── apps/                   # Ícones 512 e 216, e as telas dos quatro apps
@@ -173,7 +172,7 @@ O preview usa a porta 3000; encerre o servidor de desenvolvimento antes de inici
 
 ## Editar conteúdo e aparência
 
-- **Apps e links** — Edite `lib/site.ts`. A ordem é Linha, Lasso RI, Luneta e Lirumo. Preserve a âncora `#lasso-ri` e o endereço `lassori.app`. O Lirumo usa uma prévia local de Mac, com `url`, `domain` e `releaseWindow` nulos. O JSON-LD aponta para a seção do produto em cada idioma. Atualize os textos e as etapas nos dois idiomas de `lib/i18n.ts`. Após mudar nomes ou ordem, rode `npm run brand:generate` para atualizar as capas de compartilhamento.
+- **Apps e links** — `site.apps` em `lib/site.ts` define a ordem e a etapa de cada app. Edite os rótulos de `statuses` em `lib/i18n.ts` nos dois idiomas. Preserve `#lasso-ri` e `lassori.app`. O Lirumo usa uma prévia local de Mac, com `url` e `domain` nulos. O JSON-LD aponta para a seção do produto em cada idioma. Após mudar nomes ou ordem, revise o texto de apresentação e as descrições e rode `npm run brand:generate` para atualizar as capas de compartilhamento.
 - **Ícones e telas** — Os ícones de 512 e 216 px e as capturas em WebP ficam em `public/apps/`. A página usa cópias com hash em `/media/`. Rode `npm run assets:hash` após trocar um arquivo de imagem.
 - **Estilo:** os tokens em `app/globals.css` controlam cores, tipo e temas. O acento é `#3a50ca` no claro e `#9eaeff` no escuro. Consulte `DESIGN.md` antes de reabrir espaços que o mockup deixa encostados.
 - **Tipografia:** Allo variável (OFL), o mesmo arquivo do Linha, em `fonts/AlloVariableFriendly.woff2`, carregada por `next/font/local` em `lib/font.ts`. A licença está ao lado da fonte e em `public/fonts/Allo-OFL.txt`. O logotipo é um desenho vetorial próprio.
@@ -256,7 +255,7 @@ não garantem resultados enriquecidos ou posição nas buscas.
 
 Os testes de regressão verificam prioridade da escolha manual, idioma do navegador,
 fallback, conteúdo traduzido no HTML exportado, canonical, `hreflang`, JSON-LD,
-links dos produtos, sitemap, robots, logo, favicons e manifest exportado. Execute depois do build:
+ordem, etapas e links dos produtos, ausência de previsões de lançamento, sitemap, robots, logo, favicons e manifest exportado. Execute depois do build:
 
 ```sh
 npm run typecheck

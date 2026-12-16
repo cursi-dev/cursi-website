@@ -18,9 +18,9 @@ Use semantic CSS variables in `app/globals.css`, never one-off color overrides f
 | Card | `#ffffff` | `#1a1a1a` |
 | Accent | `#3a50ca` | `#9eaeff` |
 
-The studio block stays `#171717` in both themes. Status badges stay green for QA and amber for development. The accent is ultramarine, including the second line of the hero and the Linha call to action.
+The studio block stays `#171717` in both themes. The accent is ultramarine, including the second line of the hero and the Linha call to action.
 
-The entire page follows one theme. System preference is the default; manual overrides use `data-theme` and `localStorage`. A single control cycles system, light and dark and shows the current mode. Official app artwork keeps its own palette. Status badges are green for QA and amber for development. Platform and MCP chips are neutral text, not colored operating-system badges. MCP is an integration, not an operating system. Text carries the meaning; color is secondary.
+The entire page follows one theme. System preference is the default; manual overrides use `data-theme` and `localStorage`. A single control cycles system, light and dark and shows the current mode. Official app artwork keeps its own palette. Use an ultramarine dot on a light tint for development, an outlined diamond for design and a muted ring for up next. Pair each shape with its localized label. Platform and MCP chips are neutral text, not colored operating-system badges. MCP is an integration, not an operating system. Text carries the meaning; color is secondary.
 
 ## Typography
 
@@ -42,7 +42,7 @@ The last showcase keeps the same 28px gap as the cards above it before the dark 
 
 - Hero lineup cards link to each showcase. Linha, Lasso RI and Luneta link to their sites. Lirumo opens an in-page Mac preview. There are no store links.
 - All four products share the same front-facing iPhone frame. Switch screenshots with the page theme when both variants exist. Use both themes for Lirumo’s iPhone screenshot and Mac preview.
-- Status and the release window live on the card. There is no separate roadmap grid.
+- Show the stage on the card. Keep web availability in the product action. Omit release estimates and separate roadmap grids.
 - Show the localized product tagline between the app name and the description when available.
 - Platform chips are text. Label the MCP integration as planned.
 - Language and appearance controls are 44px pills. Calls to action are 52px.
@@ -90,4 +90,4 @@ Edit the SVG masters in `public/brand/` and run `npm run brand:generate`. The mi
 
 ## Product order
 
-Use Linha, Lasso RI, Luneta, Lirumo in the hero, the showcases and the structured data. Each card shows the current stage or the founder-supplied release window. No invented day, percentage or progress animation. Preserve readable contrast and a keyboard path to each product site.
+Use Linha, Lirumo, Luneta and Lasso RI in the hero, showcases, brand guide, sharing images and structured data. Follow the order and stages in `site.apps`. Avoid percentages and progress animations. Preserve readable contrast and a keyboard path to each product site.

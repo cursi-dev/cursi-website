@@ -63,7 +63,7 @@ export function bookStructuredData(locale: Locale) {
 
 export function pageMetadata(locale: Locale): Metadata {
   const copy = translations[locale];
-  const image = { url: hashedAsset(locale === 'en' ? 'social/cover-en.png' : 'social/cover-pt-br.png'), width: 1200, height: 630, alt: `${site.name} ${copy.tagline}` };
+  const image = { url: hashedAsset(locale === 'en' ? 'social/cover-en.png' : 'social/cover-pt-br.png'), width: 1200, height: 630, alt: `${site.name} ${copy.tagline} ${site.apps.map(app => app.name).join(' · ')}` };
   return {
     metadataBase: new URL(site.url),
     title: copy.title,

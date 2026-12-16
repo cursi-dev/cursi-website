@@ -55,13 +55,14 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
-    const names = ['Linha', 'Lasso RI', 'Luneta', 'Lirumo'];
+    const names = ['Linha', 'Lirumo', 'Luneta', 'Lasso RI'];
     assert.deepEqual(apps.map(app => app.item.name), names);
     assert.deepEqual(apps.map(app => app.position), [1, 2, 3, 4]);
     assert.deepEqual([...html.matchAll(/class="lineup-name">([^<]+)<\/span>/g)].map(match => match[1]), names);
     assert.deepEqual([...html.matchAll(/<h3 id="[^"]+-title">([^<]+)<\/h3>/g)].map(match => match[1]), names);
-    assert.equal(copy.lineup, names.join(' · '));
-    assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app', `https://cursi.dev/${locale}/#lirumo`]);
+    assert.ok(html.includes(`property="og:image:alt" content="cursi. ${copy.tagline} ${names.join(' · ')}"`));
+    assert.match(copy.description, /Linha.*Lirumo.*Luneta.*Lasso RI/);
+    assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', `https://cursi.dev/${locale}/#lirumo`, 'https://helloluneta.app', 'https://lassori.app']);
     assert.ok(html.includes('href="#lirumo"'));
     assert.ok(html.includes('href="#lasso-ri"'));
     assert.ok(!html.includes('github.com/patrickfcf/lirumo'));
@@ -85,25 +86,39 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes(`href="${book.paths[locale]}"`));
     for (const principle of copy.principles) assert.ok(html.includes(principle.title));
     const entries = [...html.matchAll(/<article[^>]*id="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
-    assert.deepEqual(entries.map((entry) => entry[1]), ['linha', 'lasso-ri', 'luneta', 'lirumo']);
-    assert.ok(entries.every((entry) => entry[2].includes('class="phone"')));
-    const expectedPlatforms = [['iphone', 'web', 'android'], ['iphone', 'web', 'android'], ['iphone', 'ipad'], ['mac', 'iphone']];
-    const expectedIntegrations = [[], ['mcp'], [], []];
-    const expectedStatuses = ['qa', 'development', 'development', 'development'];
-    const statusLines = [copy.statusLine.linha, copy.statusLine['lasso-ri'], copy.statusLine.luneta, copy.statusLine.lirumo];
+    const ids = ['linha', 'lirumo', 'luneta', 'lasso-ri'];
+    assert.deepEqual(entries.map(entry => entry[1]), ids);
+    assert.ok(entries.every(entry => entry[2].includes('class="phone"')));
+    const lineup = [...html.matchAll(/<a class="lineup-card" href="#([^"]+)">(.*?)<\/a>/gs)];
+    assert.deepEqual(lineup.map(card => card[1]), ids);
+    const expectedStages = {
+      linha: ['development', locale === 'en' ? 'In development' : 'Em desenvolvimento'],
+      lirumo: ['design', locale === 'en' ? 'In design' : 'Em design'],
+      luneta: ['next', locale === 'en' ? 'Up next' : 'Na sequência'],
+      'lasso-ri': ['next', locale === 'en' ? 'Up next' : 'Na sequência'],
+    };
+    for (const [, id, card] of [...lineup, ...entries]) {
+      const stages = [...card.matchAll(/data-status="([^"]+)">([^<]+)<\/span>/g)];
+      assert.deepEqual(stages.map(match => match.slice(1)), [expectedStages[id]], id);
+    }
+    const catalog = html.match(/<section id="top".*?(?=<section id="studio")/s)?.[0];
+    assert.ok(catalog);
+    const text = catalog.replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(text, /\b(?:20\d{2}|QA|coming soon|em breve|[12]H|Q[1-4]|semestre|trimestre|quarter)\b/i);
+    assert.ok(entries[0][2].includes('href="https://uselinha.com"'));
+    assert.ok(entries[0][2].includes(copy.ctas.linha));
+    const expectedPlatforms = [['iphone', 'web', 'android'], ['mac', 'iphone'], ['iphone', 'ipad'], ['iphone', 'web', 'android']];
+    const expectedIntegrations = [[], [], [], ['mcp']];
     entries.forEach((entry, index) => {
       const product = copy.products[entry[1]];
       const taglines = [...entry[2].matchAll(/<p class="showcase-tagline">([^<]+)<\/p>/g)];
       assert.deepEqual(taglines.map(match => match[1]), entry[1] === 'lirumo' ? [] : [product.tagline]);
       assert.ok(entry[2].includes(`<p class="showcase-description">${product.description}</p>`));
       assert.equal(apps[index].item.description, product.description);
-      assert.ok(entry[2].includes(`data-status="${expectedStatuses[index]}"`));
-      assert.ok(entry[2].includes(copy.statuses[expectedStatuses[index]]));
-      assert.ok(entry[2].includes(statusLines[index]));
       assert.deepEqual([...entry[2].matchAll(/data-platform="([^"]+)"/g)].map((match) => match[1]), expectedPlatforms[index]);
       assert.deepEqual([...entry[2].matchAll(/data-integration="([^"]+)"/g)].map((match) => match[1]), expectedIntegrations[index]);
     });
-    assert.ok(entries[1][2].includes(locale === 'en' ? 'MCP (planned)' : 'MCP (planejado)'));
+    assert.ok(entries[3][2].includes(locale === 'en' ? 'MCP (planned)' : 'MCP (planejado)'));
     assert.ok(!html.includes('id="roadmap"'));
     assert.ok(apps.every((app) => !('offers' in app.item) && !('aggregateRating' in app.item)));
     assert.ok(!html.includes('Link coming soon'));
@@ -116,7 +131,6 @@ test('Lirumo uses the public preview in both languages without announcing a rele
     const page = await output(locale + '/index.html');
     const product = page.match(/<article id="lirumo"[^>]*>(.*?)<\/article>/s)?.[1];
     assert.ok(product);
-    assert.ok(!product.includes('2027'));
     assert.ok(product.includes(copy.ctas.lirumo));
     assert.match(product, /popovertarget="mac-preview"/i);
     assert.match(product, /id="mac-preview" popover="auto" role="dialog"/);
