@@ -55,7 +55,7 @@ for (const locale of ['en', 'pt-br']) {
     assert.equal(organization.logo.width, 512);
     assert.equal(organization.logo.height, 512);
     const apps = graph.find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
-    const names = ['Linha', 'Lasso', 'Luneta', 'Lirumo'];
+    const names = ['Linha', 'Lasso RI', 'Luneta', 'Lirumo'];
     assert.deepEqual(apps.map(app => app.item.name), names);
     assert.deepEqual(apps.map(app => app.position), [1, 2, 3, 4]);
     assert.deepEqual([...html.matchAll(/class="lineup-name">([^<]+)<\/span>/g)].map(match => match[1]), names);
@@ -64,7 +64,6 @@ for (const locale of ['en', 'pt-br']) {
     assert.deepEqual(apps.map((app) => app.item.url), ['https://uselinha.com', 'https://lassori.app', 'https://helloluneta.app', `https://cursi.dev/${locale}/#lirumo`]);
     assert.ok(html.includes('href="#lirumo"'));
     assert.ok(html.includes('href="#lasso-ri"'));
-    assert.ok(!html.includes('Lasso RI'));
     assert.ok(!html.includes('github.com/patrickfcf/lirumo'));
     assert.ok(!html.includes('github.com/cursi-dev/lirumo'));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-216.webp']}"`));
@@ -93,12 +92,18 @@ for (const locale of ['en', 'pt-br']) {
     const expectedStatuses = ['qa', 'development', 'development', 'development'];
     const statusLines = [copy.statusLine.linha, copy.statusLine['lasso-ri'], copy.statusLine.luneta, copy.statusLine.lirumo];
     entries.forEach((entry, index) => {
+      const product = copy.products[entry[1]];
+      const taglines = [...entry[2].matchAll(/<p class="showcase-tagline">([^<]+)<\/p>/g)];
+      assert.deepEqual(taglines.map(match => match[1]), entry[1] === 'lirumo' ? [] : [product.tagline]);
+      assert.ok(entry[2].includes(`<p class="showcase-description">${product.description}</p>`));
+      assert.equal(apps[index].item.description, product.description);
       assert.ok(entry[2].includes(`data-status="${expectedStatuses[index]}"`));
       assert.ok(entry[2].includes(copy.statuses[expectedStatuses[index]]));
       assert.ok(entry[2].includes(statusLines[index]));
       assert.deepEqual([...entry[2].matchAll(/data-platform="([^"]+)"/g)].map((match) => match[1]), expectedPlatforms[index]);
       assert.deepEqual([...entry[2].matchAll(/data-integration="([^"]+)"/g)].map((match) => match[1]), expectedIntegrations[index]);
     });
+    assert.ok(entries[1][2].includes(locale === 'en' ? 'MCP (planned)' : 'MCP (planejado)'));
     assert.ok(!html.includes('id="roadmap"'));
     assert.ok(apps.every((app) => !('offers' in app.item) && !('aggregateRating' in app.item)));
     assert.ok(!html.includes('Link coming soon'));

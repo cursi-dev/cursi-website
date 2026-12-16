@@ -40,10 +40,11 @@ The last showcase keeps the same 28px gap as the cards above it before the dark 
 
 ## Components
 
-- Hero lineup cards link to each showcase. Linha, Lasso and Luneta link to their sites. Lirumo opens an in-page Mac preview. There are no store links.
+- Hero lineup cards link to each showcase. Linha, Lasso RI and Luneta link to their sites. Lirumo opens an in-page Mac preview. There are no store links.
 - All four products share the same front-facing iPhone frame. Switch screenshots with the page theme when both variants exist. Use both themes for Lirumo’s iPhone screenshot and Mac preview.
 - Status and the release window live on the card. There is no separate roadmap grid.
-- Platform chips are text. MCP stays a chip, not an operating system.
+- Show the localized product tagline between the app name and the description when available.
+- Platform chips are text. Label the MCP integration as planned.
 - Language and appearance controls are 44px pills. Calls to action are 52px.
 - Icons: Phosphor regular.
 
@@ -66,7 +67,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-Store 512px masters and 216px display icons in `public/apps/`. Keep the approved Risco artwork and Week screen for Linha, the iPhone Home renders for Lasso and the “Depois” child Hoje screens for Luneta. Lirumo uses the official Lume firefly icon, iPhone setup screen and macOS overview with sample data. Keep the four icons legible on the brand guide at 320px.
+Store 512px masters and 216px display icons in `public/apps/`. Keep the approved Risco artwork and Week screen for Linha, the iPhone Home renders for Lasso RI and the “Depois” child Hoje screens for Luneta. Lirumo uses the official Lume firefly icon, iPhone setup screen and macOS overview with sample data. Keep the four icons legible on the brand guide at 320px.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
@@ -89,4 +90,4 @@ Edit the SVG masters in `public/brand/` and run `npm run brand:generate`. The mi
 
 ## Product order
 
-Use Linha, Lasso, Luneta, Lirumo in the hero, the showcases and the structured data. Each card shows the current stage or the founder-supplied release window. No invented day, percentage or progress animation. Preserve readable contrast and a keyboard path to each product site.
+Use Linha, Lasso RI, Luneta, Lirumo in the hero, the showcases and the structured data. Each card shows the current stage or the founder-supplied release window. No invented day, percentage or progress animation. Preserve readable contrast and a keyboard path to each product site.

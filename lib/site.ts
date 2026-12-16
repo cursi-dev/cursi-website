@@ -25,7 +25,7 @@ export const site = {
     },
     {
       id: 'lasso-ri',
-      name: 'Lasso',
+      name: 'Lasso RI',
       url: 'https://lassori.app',
       domain: 'lassori.app',
       icon: hashedAsset('apps/lasso-ri.webp'),
