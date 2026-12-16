@@ -54,6 +54,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h2 id="apps-title" className="sr-only">{copy.ourApps}</h2>
             <div className="showcases">
               {site.apps.map((app, index) => {
+                const product = copy.products[app.id];
                 const names = [...app.platforms.map((platform) => copy.platforms[platform]), ...('integrations' in app ? app.integrations.map((integration) => copy.integrations[integration]) : [])];
                 return (
                   <article id={app.id} key={app.id} className={index % 2 ? 'showcase showcase-reverse' : 'showcase'} aria-labelledby={`${app.id}-title`}>
@@ -62,9 +63,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                         <ResponsiveImage className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="64px" />
                         <span className="badge" data-status={app.status}><span className="badge-dot" aria-hidden="true" />{copy.statusLine[app.id]}</span>
                       </div>
-                      <p className="showcase-category">{copy.products[app.id].category}</p>
+                      <p className="showcase-category">{product.category}</p>
                       <h3 id={`${app.id}-title`}>{app.name}</h3>
-                      <p className="showcase-description">{copy.products[app.id].description}</p>
+                      {'tagline' in product && <p className="showcase-tagline">{product.tagline}</p>}
+                      <p className="showcase-description">{product.description}</p>
                       <ul className="chips" aria-label={`${copy.platformsLabel}: ${names.join(', ')}`}>
                         {app.platforms.map((platform) => <li key={platform} className="chip" data-platform={platform}>{copy.platforms[platform]}</li>)}
                         {'integrations' in app && app.integrations.map((integration) => (

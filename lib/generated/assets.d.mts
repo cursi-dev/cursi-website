@@ -28,8 +28,8 @@ export declare const hashedAssets: {
   "icons/icon-96.png": "/media/icon-96.780450a3.png";
   "social/book-en.png": "/media/book-en.8c0473e1.png";
   "social/book-pt-br.png": "/media/book-pt-br.daeeec47.png";
-  "social/cover-en.png": "/media/cover-en.6856002d.png";
-  "social/cover-pt-br.png": "/media/cover-pt-br.3329ee7c.png";
+  "social/cover-en.png": "/media/cover-en.687d4649.png";
+  "social/cover-pt-br.png": "/media/cover-pt-br.9904833a.png";
 };
 
 export type HashedAsset = keyof typeof hashedAssets;
