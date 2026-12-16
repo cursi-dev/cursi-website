@@ -22,9 +22,13 @@ consulte [SECURITY.md](SECURITY.md). O código é proprietário; veja a
 
 <img src="public/brand/cursi-appicon-dark.svg" width="72" height="72" alt="Símbolo Ponto justo" />
 
-**Ponto justo** é a identidade da cursi. O ponto ultramarino se encaixa na curva
-inferior do “c”. No logotipo, o ponto final tem o mesmo diâmetro do pingo do “i”.
+**Ponto justo** é a identidade da cursi. O ponto final do logotipo define o azul
+ultramarino `#3A50CA` do símbolo, do ícone, do avatar e do favicon, em fundos claros
+e escuros. O tom `#9EAEFF` fica reservado à interface no tema escuro.
+O ponto se encaixa na curva inferior do “c”. No logotipo, o ponto final tem o mesmo diâmetro do pingo do “i”.
 A tipografia de apoio é a Allo Friendly.
+
+[Ícone em SVG](public/brand/cursi-appicon-dark.svg) · [Ícone em PNG 1024 × 1024](public/brand/cursi-icon.png) · [Logotipo em SVG](public/brand/cursi-wordmark-light.svg)
 
 [Guia da marca](https://cursi.dev/marca/) · [English brand guide](https://cursi.dev/en/brand/) · [Baixar kit completo](https://cursi.dev/brand/cursi-brand.zip)
 

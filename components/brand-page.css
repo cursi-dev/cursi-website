@@ -27,16 +27,16 @@
 .brand-art img { width: 64%; max-height: 116px; object-fit: contain; place-self: center; }
 .brand-pair .brand-art { min-height: clamp(310px, 31vw, 424px); }
 .brand-pair .brand-art img { max-height: 184px; }
-.brand-pair .brand-ultra img { width: 42%; }
+.brand-pair .brand-night img { width: 42%; }
 .brand-art figcaption { display: flex; align-items: center; color: inherit; gap: 6px; font-size: 14px; font-weight: 550; }
 .brand-art figcaption span { margin-right: auto; }
 .brand-art a, .brand-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .brand-art a:focus-visible { outline-color: currentColor; outline-offset: 0; }
-.brand-paper, .brand-white, .brand-black, .brand-ultra, .brand-night { color-scheme: light; }
+.brand-paper, .brand-white, .brand-black, .brand-night { color-scheme: light; }
 .brand-paper { background: var(--paper); color: var(--ink); }
 .brand-white { background: white; color: black; }
 .brand-black { background: black; color: white; }
-.brand-ultra { background: var(--blue); color: white; }
+.brand-dot { color: var(--blue); }
 .brand-night { background: var(--night); color: var(--paper); }
 .brand-story figure { text-align: center; }
 .brand-grid { width: min(100%, 330px); margin: auto; display: block; color: var(--ultra); }

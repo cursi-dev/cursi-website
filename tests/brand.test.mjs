@@ -15,6 +15,7 @@ for (const [locale, route] of Object.entries(brandPaths)) {
     const guide = await html(route);
     const other = brandPaths[locale === 'en' ? 'pt-br' : 'en'];
     assert.ok(guide.includes(brandCopy[locale].heading));
+    assert.ok(guide.includes(brandCopy[locale].colorUsage));
     const credits = guide.match(/class="brand-preview brand-credits">(.*?)<\/figure>/s)?.[1];
     assert.ok(credits);
     assert.deepEqual([...credits.matchAll(/alt="(?!cursi\.)([^"]+)"/g)].map(m => m[1]), ['Linha', 'Lirumo', 'Luneta', 'Lasso RI']);
@@ -30,7 +31,7 @@ for (const [locale, route] of Object.entries(brandPaths)) {
     }
     for (const hex of palette) assert.ok(guide.includes('<code>' + hex + '</code>'));
     const downloads = [...guide.matchAll(/<a [^>]*download=""[^>]*>/g)].map(([link]) => link.match(/href="([^"]+)"/)[1]);
-    for (const path of ['/brand/cursi-brand.zip', '/brand/cursi-wordmark-light.svg', '/brand/cursi-symbol-light.png', '/brand/cursi-icon.png', '/favicon.ico']) {
+    for (const path of ['/brand/cursi-brand.zip', '/brand/cursi-wordmark-light.svg', '/brand/cursi-symbol-light.png', '/brand/cursi-symbol-dark.svg', '/brand/cursi-symbol-white.svg', '/brand/cursi-icon.png', '/favicon.ico']) {
       assert.ok(downloads.includes(path), path);
     }
     for (const path of new Set(downloads)) assert.ok((await read(path)).length > 0, path);
@@ -43,6 +44,20 @@ test('the neutral entry and 404 use the current Ponto justo assets', async () =>
     for (const key of ['brand/cursi-favicon.svg', 'brand/cursi-wordmark-light.svg', 'brand/cursi-wordmark-dark.svg']) {
       assert.ok(page.includes(hashedAssets[key]), file + ' missing ' + key);
     }
+  }
+});
+
+test('every full-color logo and icon uses the primary wordmark blue, including in the kit', async () => {
+  const kit = unzipSync(await read('/brand/cursi-brand.zip'));
+  const variants = ['wordmark', 'symbol', 'lockup', 'compact', 'appicon']
+    .flatMap(name => [name + '-light', name + '-dark']);
+  for (const name of [...variants, 'avatar', 'favicon']) {
+    const file = 'cursi-' + name + '.svg';
+    const svg = await read('/brand/' + file);
+    assert.deepEqual(Buffer.from(kit['svg/' + file]), svg);
+    const dots = [...svg.toString().matchAll(/id="p\d+-ponto" fill="([^"]+)"/g)];
+    const count = /^(lockup|compact)-/.test(name) ? 2 : 1;
+    assert.deepEqual(dots.map(dot => dot[1]), Array(count).fill('#3A50CA'), file);
   }
 });
 
@@ -72,12 +87,15 @@ test('kit includes current vector masters and platform icons', async () => {
   }
 });
 
-test('only browser icons have transparent corners', async () => {
+test('icons retain the ultramarine dot and only browser icons have transparent corners', async () => {
   for (const size of [16, 32, 48, 64, 96, 128, 180, 192, 512, 1024]) {
     const path = size === 180 ? '/icons/apple-touch-icon.png' : size === 1024 ? '/brand/cursi-icon.png' : '/icons/icon-' + size + '.png';
     const { data, info } = await sharp(await read(path)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     assert.equal(info.width, size);
     assert.equal(info.height, size);
+    // An interior pixel shared by the micro and full-size dots, away from antialiasing.
+    const dot = (Math.floor(size * 0.72) * size + Math.floor(size * 0.74)) * 4;
+    assert.equal(data.toString('hex', dot, dot + 4), '3a50caff', path);
     // At 16 px the antialiased corner covers about 1% of the first pixel.
     if (size <= 128) assert.ok(data[3] <= 5, path);
     else assert.equal(data[3], 255, path);

@@ -28,7 +28,7 @@ The footer links to the studio’s bilingual visual identity guide at `/marca/` 
 
 ## Brand Personality
 
-Independent, clear and considered. The ground stays quiet; ultramarine (`#3a50ca` / `#9eaeff`) is the only studio accent. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
+Independent, clear and considered. The full-color wordmark, symbol and icons all share the same ultramarine dot (`#3A50CA`) on light and dark backgrounds. Text and controls use the lighter `#9EAEFF` in dark mode. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
 
 ## Anti-references
 

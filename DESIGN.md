@@ -16,7 +16,8 @@ Use semantic CSS variables in `app/globals.css`, never one-off color overrides f
 | Muted text | `#5d5d5d` | `#a8a8a4` |
 | Line | `#e3e3df` | `#2a2a2a` |
 | Card | `#ffffff` | `#1a1a1a` |
-| Accent | `#3a50ca` | `#9eaeff` |
+| Interface accent | `#3a50ca` | `#9eaeff` |
+| Brand dot | `#3A50CA` | `#3A50CA` |
 
 The studio block stays `#171717` in both themes. The accent is ultramarine, including the second line of the hero and the Linha call to action.
 
@@ -82,7 +83,7 @@ by each root layout, not changed after hydration.
 
 The five letters are custom outlines. Preserve the spacing and equal diameter of the two dots. The symbol has a curved cutout at the lower terminal of the c. Keep the channel open, including in single-color artwork. Use Allo Friendly for supporting copy at 400 and headings at 720.
 
-Use #1B1B1B with #3A50CA on #F7F7F5. On #121212 use #F7F7F5 with #9EAEFF. Show the complete wordmark in the site header and footer. Use the standalone mark for profiles and small square surfaces. Preserve the backgrounds of each specimen regardless of the site theme.
+Use the full stop of the primary wordmark as the color reference. Every full-color wordmark, symbol, lockup, avatar, app icon and favicon uses `#3A50CA` for its dot in both themes. Use `#1B1B1B` lettering on `#F7F7F5` and `#F7F7F5` lettering on `#121212`. Reserve `#9EAEFF` for dark interface accents. Keep the black and white masters monochrome. Show the complete wordmark in the site header and footer. Use the standalone mark for profiles and small square surfaces. Preserve the backgrounds of each specimen regardless of the site theme.
 
 The footer links to `/marca/` and `/en/brand/`. Keep the construction diagram aligned with `cursi-symbol-light.svg`. The five color codes can be copied directly. Download links work on the static export without JavaScript.
 
