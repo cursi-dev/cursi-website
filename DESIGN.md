@@ -18,10 +18,12 @@ Use semantic CSS variables in `app/globals.css`, never one-off color overrides f
 | Card | `#ffffff` | `#1a1a1a` |
 | Interface accent | `#3a50ca` | `#9eaeff` |
 | Brand dot | `#3A50CA` | `#3A50CA` |
+| In design · text on background | `#00705e` on `#dcf6ed` | `#70e2c1` on `#10372f` |
+| Up next · text on background | `#8d4b06` on `#ffefda` | `#ffc37c` on `#3a2817` |
 
 The studio block stays `#171717` in both themes. The accent is ultramarine, including the second line of the hero and the Linha call to action.
 
-The entire page follows one theme. System preference is the default; manual overrides use `data-theme` and `localStorage`. A single control cycles system, light and dark and shows the current mode. Official app artwork keeps its own palette. Use an ultramarine dot on a light tint for development, an outlined diamond for design and a muted ring for up next. Pair each shape with its localized label. Platform and MCP chips are neutral text, not colored operating-system badges. MCP is an integration, not an operating system. Text carries the meaning; color is secondary.
+The entire page follows one theme. System preference is the default; manual overrides use `data-theme` and `localStorage`. A single control cycles system, light and dark and shows the current mode. Official app artwork keeps its own palette. Use the same stage colors in the lineup and showcases. An ultramarine dot marks development, a teal diamond marks design and an amber ring marks up next. Pair each shape with its localized label on a matching tint. Reserve teal and amber for these stages. Platform and MCP chips are neutral text, not colored operating-system badges. MCP is an integration, not an operating system. Text carries the meaning; color is secondary.
 
 ## Typography
 

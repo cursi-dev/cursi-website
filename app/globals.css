@@ -12,6 +12,10 @@
   --surface: var(--soft);
   --ultra: #3a50ca;
   --ultra-ink: #ffffff;
+  --stage-design: #00705e;
+  --stage-design-bg: #dcf6ed;
+  --stage-next: #8d4b06;
+  --stage-next-bg: #ffefda;
   --linha-bg: #e9ecfb;
   --luneta-bg: #f1eafb;
   --lirumo-bg: #def1eb;
@@ -45,6 +49,10 @@
   --soft: #1e1e1e;
   --ultra: #9eaeff;
   --ultra-ink: #10142b;
+  --stage-design: #70e2c1;
+  --stage-design-bg: #10372f;
+  --stage-next: #ffc37c;
+  --stage-next-bg: #3a2817;
   --linha-bg: #1a1f36;
   --luneta-bg: #231a30;
   --lirumo-bg: #122b27;
@@ -60,6 +68,10 @@
     --soft: #1e1e1e;
     --ultra: #9eaeff;
     --ultra-ink: #10142b;
+    --stage-design: #70e2c1;
+    --stage-design-bg: #10372f;
+    --stage-next: #ffc37c;
+    --stage-next-bg: #3a2817;
     --linha-bg: #1a1f36;
     --luneta-bg: #231a30;
     --lirumo-bg: #122b27;
@@ -123,12 +135,13 @@ main:focus { outline: none; }
 .lineup-category, .showcase-category { color: var(--muted); font-size: var(--text-small); font-weight: 600; }
 .lineup-name { font-size: 26px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .lineup-go { display: grid; place-items: center; width: var(--control-size); height: var(--control-size); border: 1px solid var(--line); border-radius: 50%; }
-.badge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .8125rem; font-weight: 600; line-height: 1.4; }
+.badge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 600; line-height: 1.4; }
 .badge::before { content: ''; flex: none; width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50%; }
 .badge[data-status='development'] { color: var(--ultra); background: color-mix(in srgb, var(--ultra) 10%, var(--card)); font-weight: 650; }
 .badge[data-status='development']::before { background: currentColor; }
-.badge[data-status='design'] { color: var(--foreground); }
+.badge[data-status='design'] { color: var(--stage-design); background: var(--stage-design-bg); }
 .badge[data-status='design']::before { border-radius: 2px; transform: rotate(45deg); }
+.badge[data-status='next'] { color: var(--stage-next); background: var(--stage-next-bg); }
 .lineup-text .badge { margin-top: var(--space-2); }
 .apps-section { padding: 0; }
 .showcases { display: flex; flex-direction: column; gap: 28px; }
