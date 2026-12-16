@@ -71,14 +71,14 @@ export function BrandPage({ locale }: { locale: Locale }) {
         <main className="brand-page" id="main" tabIndex={-1}>
           <header className="brand-intro" id="top">
             <div>
-              <h1>{copy.heading}<span className="hero-accent">.</span></h1>
+              <h1>{copy.heading}<span className="brand-dot">.</span></h1>
               <p>{copy.intro}</p>
             </div>
             {kit}
           </header>
           <div className="brand-pair">
             <Artwork name="wordmark-light" label={copy.primary} tone="paper" png action={copy.file} />
-            <Artwork name="symbol-white" label={copy.symbol} tone="ultra" png={false} action={copy.file} />
+            <Artwork name="symbol-dark" label={copy.symbol} tone="night" png action={copy.file} />
           </div>
 
           <section className="brand-row brand-story">
@@ -96,6 +96,9 @@ export function BrandPage({ locale }: { locale: Locale }) {
           <section>
             <h2>{copy.versions}</h2>
             <p>{copy.guidance}</p>
+            <div className="brand-links">
+              <a download href={path('symbol-white')}>{copy.whiteSymbol} SVG</a>
+            </div>
             <div className="brand-variants">
               {variants.map(([name, tone, png], index) => (
                 <Artwork key={name} name={name} label={copy.labels[index]} tone={tone} png={png} action={copy.file} />
@@ -105,6 +108,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
 
           <section>
             <h2>{copy.colors}</h2>
+            <p>{copy.colorUsage}</p>
             <BrandPalette names={copy.colorNames} copy={copy.copy} copied={copy.copied} manual={copy.manual} />
           </section>
 

@@ -12,6 +12,10 @@ function taglineLines(tagline: string): [string, string] {
   return [tagline.slice(0, splitAt + 1), tagline.slice(splitAt + 2)];
 }
 
+function AppStage({ status, locale }: { status: (typeof site.apps)[number]['status']; locale: Locale }) {
+  return <span className="badge" data-status={status}>{translations[locale].statuses[status]}</span>;
+}
+
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = translations[locale];
   const [line, accent] = taglineLines(copy.tagline);
@@ -39,11 +43,11 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="lineup-label">{copy.lineupLabel}</p>
               {site.apps.map((app) => (
                 <a className="lineup-card" href={`#${app.id}`} key={app.id}>
-                  <ResponsiveImage className="lineup-icon" src={app.iconDisplay} alt="" width={216} height={216} sizes="(max-width: 767px) 60px, 72px" />
+                  <ResponsiveImage className="lineup-icon" src={app.iconDisplay} alt="" width={216} height={216} sizes="(max-width: 359px) 48px, (max-width: 767px) 60px, 72px" />
                   <span className="lineup-text">
                     <span className="lineup-category">{copy.products[app.id].category}</span>
                     <span className="lineup-name">{app.name}</span>
-                    <span className="badge" data-status={app.status}><span className="badge-dot" aria-hidden="true" />{copy.statusLine[app.id]}</span>
+                    <AppStage status={app.status} locale={locale} />
                   </span>
                   <span className="lineup-go" aria-hidden="true"><ArrowUpRightIcon size={18} /></span>
                 </a>
@@ -60,8 +64,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <article id={app.id} key={app.id} className={index % 2 ? 'showcase showcase-reverse' : 'showcase'} aria-labelledby={`${app.id}-title`}>
                     <div className="showcase-copy">
                       <div className="showcase-meta">
-                        <ResponsiveImage className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="64px" />
-                        <span className="badge" data-status={app.status}><span className="badge-dot" aria-hidden="true" />{copy.statusLine[app.id]}</span>
+                        <ResponsiveImage className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="(max-width: 359px) 48px, 64px" />
+                        <AppStage status={app.status} locale={locale} />
                       </div>
                       <p className="showcase-category">{product.category}</p>
                       <h3 id={`${app.id}-title`}>{app.name}</h3>

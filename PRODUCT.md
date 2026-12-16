@@ -11,7 +11,7 @@ Visitors need to identify the studio, understand each app and reach its website 
 
 ## Product Purpose
 
-The landing page presents Linha, Lasso RI, Luneta and Lirumo, in that order.
+The landing page presents Linha, Lirumo, Luneta and Lasso RI, in that order.
 Linha links to https://uselinha.com, Lasso RI to https://lassori.app and Luneta to
 https://helloluneta.app. The Lirumo card shows the iPhone app and offers a Mac
 preview. Lirumo helps people track AI subscriptions, renewals and usage.
@@ -28,7 +28,7 @@ The footer links to the studio’s bilingual visual identity guide at `/marca/` 
 
 ## Brand Personality
 
-Independent, clear and considered. The ground stays quiet; ultramarine (`#3a50ca` / `#9eaeff`) is the only studio accent. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
+Independent, clear and considered. The full-color wordmark, symbol and icons all share the same ultramarine dot (`#3A50CA`) on light and dark backgrounds. Text and controls use the lighter `#9EAEFF` in dark mode. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
 
 ## Anti-references
 
@@ -54,9 +54,15 @@ at the neutral entry; explicit URLs take precedence. Remember manual language se
 Use canonical URLs, reciprocal hreflang, sitemap, robots, translated social metadata
 and factual structured data. Never invent offers, reviews or app availability.
 
-## Stages and estimates
+## Product stages
 
-Linha and Lasso RI list iPhone, Web and Android. Lasso RI labels MCP as a planned integration and uses sample data in the preview. Luneta lists iPhone and iPad. Lirumo lists Mac and iPhone. Linha is in QA and available on the web. Lasso RI and Luneta are in development, with estimated releases in the first and second halves of 2027 respectively. Lirumo is in development with no public release date. Keep these stages on the app cards. Retain the original `#lasso-ri` fragment for incoming links.
+Show the same stage in the lineup and on each showcase. The order conveys priority.
+Do not publish release dates, estimates or store availability.
+
+- Linha is in development for iPhone, Web and Android. Its web version is available through the primary action.
+- Lirumo is in design for Mac and iPhone. Keep the local Mac preview.
+- Luneta is up next for iPhone and iPad.
+- Lasso RI is up next for iPhone, Web and Android. Its preview uses sample data. Mark MCP as a planned integration and retain the original `#lasso-ri` fragment.
 
 The contact address is a real `mailto:team@cursi.dev` in the HTML. Keep the `email_off` comments around it, and leave Cloudflare email obfuscation off for cursi.dev so the link is not replaced by a script.
 
