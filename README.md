@@ -198,7 +198,7 @@ As imagens são versões WebP otimizadas dos arquivos usados pelos próprios pro
 - Lasso RI: apito com moeda, aprovado em 18/12/2026.
 - Luneta: luneta de frente, aprovada em 18/12/2026. As telas do app ainda mostram a luneta anterior, que muda na fase 2.
 - Linha: linhas cruzadas, aprovadas em 18/12/2026. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
-- Lirumo: personagem em forma de L de um olho só, aprovado em 18/12/2026. As telas do iPhone são do build Release no simulador (iOS 27.2). As do Mac ainda mostram o vaga-lume e serão refeitas.
+- Lirumo: personagem em forma de L de um olho só, aprovado em 18/12/2026. As telas do iPhone são do build Release no simulador (iOS 27.2). As do Mac vêm da demonstração, com dados fictícios.
 
 As vitrines preservam as telas de iPhone de cada produto. Os quatro apps têm versões clara e escura. O Lirumo mostra o primeiro acesso no iPhone e dados de demonstração na prévia do Mac. Ambos acompanham o tema do site.
 
