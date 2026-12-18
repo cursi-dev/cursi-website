@@ -57,7 +57,8 @@ export function HelpPage({ locale, section }: { locale: Locale; section: Section
             <>
               <h2>{copy.apps}</h2>
               {site.apps.map(app => app.url && <a className="help-product" key={app.id} href={app.url}>
-                <img alt="" width="36" height="36" src={app.iconDisplay} />{app.name}
+                <img className="icon-light" alt="" width="36" height="36" src={app.iconDisplay} />
+                <img className="icon-dark" alt="" width="36" height="36" src={app.iconDisplayDark} />{app.name}
               </a>)}
             </>
           )}

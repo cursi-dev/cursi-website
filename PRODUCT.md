@@ -28,7 +28,7 @@ The footer links to the studio’s bilingual visual identity guide at `/marca/` 
 
 ## Brand Personality
 
-Independent, clear and considered. The full-color wordmark, symbol and icons all share the same ultramarine dot (`#3A50CA`) on light and dark backgrounds. Text and controls use the lighter `#9EAEFF` in dark mode. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
+Independent, clear and considered. The dot follows the background: ultramarine (`#3A50CA`) on light, light blue (`#9EAEFF`) on ultramarine or dark. The rule covers the wordmark, symbol and icons. Text and controls use `#9EAEFF` in dark mode. Provide equivalent English and Brazilian Portuguese content, including accessible labels. Official app artwork retains each product's own colors.
 
 ## Anti-references
 

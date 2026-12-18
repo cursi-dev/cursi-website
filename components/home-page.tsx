@@ -43,7 +43,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="lineup-label">{copy.lineupLabel}</p>
               {site.apps.map((app) => (
                 <a className="lineup-card" href={`#${app.id}`} key={app.id}>
-                  <ResponsiveImage className="lineup-icon" src={app.iconDisplay} alt="" width={216} height={216} sizes="(max-width: 359px) 48px, (max-width: 767px) 60px, 72px" />
+                  <ResponsiveImage className="lineup-icon icon-light" src={app.iconDisplay} alt="" width={216} height={216} sizes="(max-width: 359px) 48px, (max-width: 767px) 60px, 72px" />
+                  <ResponsiveImage className="lineup-icon icon-dark" src={app.iconDisplayDark} alt="" width={216} height={216} sizes="(max-width: 359px) 48px, (max-width: 767px) 60px, 72px" />
                   <span className="lineup-text">
                     <span className="lineup-category">{copy.products[app.id].category}</span>
                     <span className="lineup-name">{app.name}</span>
@@ -64,7 +65,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <article id={app.id} key={app.id} className={index % 2 ? 'showcase showcase-reverse' : 'showcase'} aria-labelledby={`${app.id}-title`}>
                     <div className="showcase-copy">
                       <div className="showcase-meta">
-                        <ResponsiveImage className="showcase-icon" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="(max-width: 359px) 48px, 64px" />
+                        <ResponsiveImage className="showcase-icon icon-light" src={app.iconDisplay} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="(max-width: 359px) 48px, 64px" />
+                        <ResponsiveImage className="showcase-icon icon-dark" src={app.iconDisplayDark} alt={`${app.name}: ${copy.appIcon}`} width={216} height={216} sizes="(max-width: 359px) 48px, 64px" />
                         <AppStage status={app.status} locale={locale} />
                       </div>
                       <p className="showcase-category">{product.category}</p>

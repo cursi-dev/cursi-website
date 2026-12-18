@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="cursi.">
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#465BDA"/><stop offset="1" stop-color="#3347BF"/></linearGradient></defs>
+<path id="p1-fundo" fill="url(#fundo)" d="M58.88 0H197.12Q256 0 256 58.88V197.12Q256 256 197.12 256H58.88Q0 256 0 197.12V58.88Q0 0 58.88 0Z"/>
+<path id="p2-c" fill="#F7F7F5" d="M133.97 203.24L137.81 214.39A5.5 5.5 0 0 1 133.06 221.66A97 97 0 1 1 200.81 64.48A10 10 0 0 1 198.29 79.2L176.03 93.11A10 10 0 0 1 163.24 91.25A51 51 0 1 0 125.05 176A6 6 0 0 1 131.05 182.1L131.01 184.55A0 0 0 0 1 131.01 184.55A54.5 54.5 0 0 0 133.97 203.24A0 0 0 0 1 133.97 203.24Z"/>
+<path id="p3-ponto" fill="#9EAEFF" d="M149 185.5A36.5 36.5 0 1 1 222 185.5A36.5 36.5 0 1 1 149 185.5Z"/>
+</svg>

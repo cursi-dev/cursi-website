@@ -36,7 +36,7 @@
 .brand-paper { background: var(--paper); color: var(--ink); }
 .brand-white { background: white; color: black; }
 .brand-black { background: black; color: white; }
-.brand-dot { color: var(--blue); }
+.brand-dot { color: var(--ultra); }
 .brand-night { background: var(--night); color: var(--paper); }
 .brand-story figure { text-align: center; }
 .brand-grid { width: min(100%, 330px); margin: auto; display: block; color: var(--ultra); }

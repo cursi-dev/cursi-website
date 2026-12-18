@@ -10,9 +10,10 @@ await Promise.all(['icons/', 'social/', 'brand/'].map((path) => mkdir(asset(path
 
 // The 16/32 px master has a wider channel between the letter and its dot.
 const micro = await readFile(asset('brand/cursi-favicon.svg'));
-const tile = await readFile(asset('brand/cursi-appicon-dark.svg'));
-const square = Buffer.from(tile.toString().replace(/<path id="p1-fundo"[^>]*\/>/,
-  '<rect width="256" height="256" fill="#121212"/>'));
+const tile = await readFile(asset('brand/cursi-appicon-light.svg'));
+const fill = (source) => Buffer.from(source.toString().replace(/<path id="p1-fundo"[^>]*\/>/,
+  '<rect width="256" height="256" fill="url(#fundo)"/>'));
+const square = fill(tile);
 if (square.equals(tile)) throw new Error('Missing Ponto justo tile background');
 const squareSizes = new Set([180, 192, 512, 1024]);
 for (const size of [16, 32, 48, 64, 96, 128, 180, 192, 512, 1024]) {
@@ -20,6 +21,10 @@ for (const size of [16, 32, 48, 64, 96, 128, 180, 192, 512, 1024]) {
   const name = size === 180 ? 'icons/apple-touch-icon.png' : size === 1024 ? 'brand/cursi-icon.png' : `icons/icon-${size}.png`;
   await sharp(src, { density: 288 }).resize(size).png().toFile(fileURLToPath(asset(name)));
 }
+
+// The avatar keeps the drawing inside the maskable safe zone.
+const maskable = fill(await readFile(asset('brand/cursi-avatar.svg')));
+await sharp(maskable, { density: 288 }).resize(512).png().toFile(fileURLToPath(asset('icons/icon-maskable-512.png')));
 
 const files = {};
 for (const file of (await readdir(asset('brand/'))).filter(name => /^cursi-.*\.svg$/.test(name)).sort()) {
@@ -55,7 +60,7 @@ await writeFile(asset('favicon.ico'), Buffer.concat([header, ...images]));
 
 files['icons/favicon.ico'] = await readFile(asset('favicon.ico'));
 for (const file of (await readdir(asset('icons/'))).sort()) {
-  if (/^(icon-\d+|apple-touch-icon)\.png$/.test(file)) files['icons/' + file] = await readFile(asset('icons/' + file));
+  if (/^(icon-(maskable-)?\d+|apple-touch-icon)\.png$/.test(file)) files['icons/' + file] = await readFile(asset('icons/' + file));
 }
 // Stable metadata makes two generations from the same inputs byte-identical.
 await writeFile(asset('brand/cursi-brand.zip'), zipSync(files, { level: 6, mtime: new Date(2000, 0, 1) }));
