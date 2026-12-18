@@ -70,7 +70,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-Store 512px masters and 216px display icons in `public/apps/`. Display icons have light and dark files that follow the page theme, including the manual choice. The four icons were approved on 2026-12-18: the crossed lines for Linha, the whistle and coin for Lasso RI, the one-eyed L for Lirumo and the telescope facing the viewer for Luneta. Do not redraw them here. Keep the Week screen for Linha, the iPhone Home renders for Lasso RI, the “Depois” child Hoje screens for Luneta, and the iPhone setup screen and macOS overview with sample data for Lirumo. Keep the four icons legible on the brand guide at 320px.
+Store 512px masters and 216px display icons in `public/apps/`. Display icons have light and dark files that follow the page theme, including the manual choice. The four icons were approved on 2026-12-18: the crossed lines for Linha, the clipboard with three rising bars for Lasso RI, the usage ring with two round eyes for Lirumo and the telescope facing the viewer for Luneta. Do not redraw them here. Keep the Week screen for Linha, the iPhone Home renders for Lasso RI, the “Depois” child Hoje screens for Luneta, and the iPhone setup screen and macOS overview with sample data for Lirumo. Keep the four icons legible on the brand guide at 320px.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
