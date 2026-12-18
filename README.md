@@ -20,15 +20,15 @@ consulte [SECURITY.md](SECURITY.md). O código é proprietário; veja a
 
 ## Marca
 
-<img src="public/brand/cursi-appicon-dark.svg" width="72" height="72" alt="Símbolo Ponto justo" />
+<img src="public/brand/cursi-appicon-light.svg" width="72" height="72" alt="Símbolo Ponto justo" />
 
-**Ponto justo** é a identidade da cursi. O ponto final do logotipo define o azul
-ultramarino `#3A50CA` do símbolo, do ícone, do avatar e do favicon, em fundos claros
-e escuros. O tom `#9EAEFF` fica reservado à interface no tema escuro.
+**Ponto justo** é a identidade da cursi. A cor do ponto segue o fundo: `#3A50CA` sobre
+claro e `#9EAEFF` sobre ultramarino ou escuro. A regra vale para o logotipo, o símbolo,
+o ícone, o avatar e o favicon.
 O ponto se encaixa na curva inferior do “c”. No logotipo, o ponto final tem o mesmo diâmetro do pingo do “i”.
 A tipografia de apoio é a Allo Friendly.
 
-[Ícone em SVG](public/brand/cursi-appicon-dark.svg) · [Ícone em PNG 1024 × 1024](public/brand/cursi-icon.png) · [Logotipo em SVG](public/brand/cursi-wordmark-light.svg)
+[Ícone em SVG](public/brand/cursi-appicon-light.svg) · [Ícone em PNG 1024 × 1024](public/brand/cursi-icon.png) · [Logotipo em SVG](public/brand/cursi-wordmark-light.svg)
 
 [Guia da marca](https://cursi.dev/marca/) · [English brand guide](https://cursi.dev/en/brand/) · [Baixar kit completo](https://cursi.dev/brand/cursi-brand.zip)
 
@@ -195,10 +195,10 @@ O processamento dispensa transformações em tempo de requisição. A exportaç�
 
 As imagens são versões WebP otimizadas dos arquivos usados pelos próprios produtos:
 
-- Lasso RI: [lassori.app/assets/lasso-icon.png](https://lassori.app/assets/lasso-icon.png).
-- Luneta: [helloluneta.app/assets/app-icon.png](https://helloluneta.app/assets/app-icon.png).
-- Linha: master aprovado Risco, [app-icon-1024.png](https://github.com/cursi-dev/linha/blob/main/public/brand/app-icon-1024.png), convertido para WebP de 512 px. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
-- Lirumo — Lume, o vaga-lume do ícone oficial de iPhone. Use os derivados em WebP da arte e das capturas do Lirumo v0.2.0-alpha.2.
+- Lasso RI: apito com moeda, aprovado em 18/12/2026.
+- Luneta: luneta de frente, aprovada em 18/12/2026. As telas do app ainda mostram a luneta anterior, que muda na fase 2.
+- Linha: linhas cruzadas, aprovadas em 18/12/2026. Produto web em [uselinha.com](https://uselinha.com); não há link de loja anunciado.
+- Lirumo: personagem em forma de L de um olho só, aprovado em 18/12/2026. As telas do iPhone são do build Release no simulador (iOS 27.2). As do Mac vêm da demonstração, com dados fictícios.
 
 As vitrines preservam as telas de iPhone de cada produto. Os quatro apps têm versões clara e escura. O Lirumo mostra o primeiro acesso no iPhone e dados de demonstração na prévia do Mac. Ambos acompanham o tema do site.
 
@@ -245,7 +245,7 @@ ficam apenas neste README.
 - [robots.txt](https://cursi.dev/robots.txt) permite indexação e informa o sitemap.
 - JSON-LD descreve `Organization`, `WebSite`, `CollectionPage` e os quatro apps. Não inventa preços, avaliações nem disponibilidade.
 - Open Graph e Twitter usam imagens PNG locais de 1200 × 630 com a assinatura Ponto justo e a frase traduzida.
-- O ICO reúne os PNGs de 16, 32 e 48 px. Os dois menores usam o desenho especial `cursi-favicon.svg`. Os de 48 a 128 px usam `cursi-appicon-dark.svg` com cantos transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda.
+- O ICO reúne os PNGs de 16, 32 e 48 px. Os dois menores usam o desenho especial `cursi-favicon.svg`. Os de 48 a 128 px usam `cursi-appicon-light.svg` com cantos transparentes. O Apple Touch Icon de 180 px, o `cursi-icon.png` e os ícones do manifest (192 e 512) ficam quadrados, de borda a borda. O manifest também tem um ícone `maskable` de 512 px, com o desenho dentro da área segura.
 - A 404 não entra no sitemap e pede `noindex`.
 - `Organization.logo` identifica a imagem de marca de 512 × 512 por URL absoluta. Os arquivos ficam acessíveis aos rastreadores.
 - Cabeçalhos semânticos, links descritivos, fontes locais e imagens compactas completam a base técnica.

@@ -17,7 +17,7 @@ Use semantic CSS variables in `app/globals.css`, never one-off color overrides f
 | Line | `#e3e3df` | `#2a2a2a` |
 | Card | `#ffffff` | `#1a1a1a` |
 | Interface accent | `#3a50ca` | `#9eaeff` |
-| Brand dot | `#3A50CA` | `#3A50CA` |
+| Brand dot | `#3A50CA` | `#9EAEFF` |
 | In design · text on background | `#00705e` on `#dcf6ed` | `#70e2c1` on `#10372f` |
 | Up next · text on background | `#8d4b06` on `#ffefda` | `#ffc37c` on `#3a2817` |
 
@@ -70,7 +70,7 @@ on mobile. Four bookstore links form a two-column list, then one column on mobil
 Booklover is a separate comparison link. Keep the artwork colorful in both themes.
 Translations live in lib/i18n.ts; edition data and canonical paths in lib/book.ts.
 
-Store 512px masters and 216px display icons in `public/apps/`. Keep the approved Risco artwork and Week screen for Linha, the iPhone Home renders for Lasso RI and the “Depois” child Hoje screens for Luneta. Lirumo uses the official Lume firefly icon, iPhone setup screen and macOS overview with sample data. Keep the four icons legible on the brand guide at 320px.
+Store 512px masters and 216px display icons in `public/apps/`. Display icons have light and dark files that follow the page theme, including the manual choice. The four icons were approved on 2026-12-18: the crossed lines for Linha, the whistle and coin for Lasso RI, the one-eyed L for Lirumo and the telescope facing the viewer for Luneta. Do not redraw them here. Keep the Week screen for Linha, the iPhone Home renders for Lasso RI, the “Depois” child Hoje screens for Luneta, and the iPhone setup screen and macOS overview with sample data for Lirumo. Keep the four icons legible on the brand guide at 320px.
 
 A branded bilingual 404 lives in `app/global-not-found.tsx` (`experimental.globalNotFound`). It offers `/pt-br/` and `/en/` and is not indexed.
 
@@ -85,7 +85,7 @@ by each root layout, not changed after hydration.
 
 The five letters are custom outlines. Preserve the spacing and equal diameter of the two dots. The symbol has a curved cutout at the lower terminal of the c. Keep the channel open, including in single-color artwork. Use Allo Friendly for supporting copy at 400 and headings at 720.
 
-Use the full stop of the primary wordmark as the color reference. Every full-color wordmark, symbol, lockup, avatar, app icon and favicon uses `#3A50CA` for its dot in both themes. Use `#1B1B1B` lettering on `#F7F7F5` and `#F7F7F5` lettering on `#121212`. Reserve `#9EAEFF` for dark interface accents. Keep the black and white masters monochrome. Show the complete wordmark in the site header and footer. Use the standalone mark for profiles and small square surfaces. Preserve the backgrounds of each specimen regardless of the site theme.
+The dot follows the background: `#3A50CA` on light and `#9EAEFF` on ultramarine or dark. The rule covers every full-color wordmark, symbol, lockup, avatar, app icon and favicon. The icon, avatar and favicon sit on an ultramarine gradient from `#465BDA` to `#3347BF`, or from `#1F2A70` to `#121940` in the dark version. Use `#1B1B1B` lettering on `#F7F7F5` and `#F7F7F5` lettering on `#121212`. Dark interface accents also use `#9EAEFF`. Keep the black and white masters monochrome. Show the complete wordmark in the site header and footer. Use the standalone mark for profiles and small square surfaces. Preserve the backgrounds of each specimen regardless of the site theme.
 
 The footer links to `/marca/` and `/en/brand/`. Keep the construction diagram aligned with `cursi-symbol-light.svg`. The five color codes can be copied directly. Download links work on the static export without JavaScript.
 

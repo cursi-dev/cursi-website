@@ -67,7 +67,9 @@ for (const locale of ['en', 'pt-br']) {
     assert.ok(html.includes('href="#lasso-ri"'));
     assert.ok(!html.includes('github.com/patrickfcf/lirumo'));
     assert.ok(!html.includes('github.com/cursi-dev/lirumo'));
-    assert.ok(html.includes(`src="${hashedAssets['apps/linha-216.webp']}"`));
+    for (const app of ['linha', 'lirumo', 'luneta', 'lasso-ri']) {
+      for (const suffix of ['-216', '-dark-216']) assert.ok(html.includes(`src="${hashedAssets[`apps/${app}${suffix}.webp`]}"`), app + suffix);
+    }
     assert.ok(html.includes(`https://cursi.dev${hashedAssets['apps/linha.webp']}`));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen.webp']}"`));
     assert.ok(html.includes(`src="${hashedAssets['apps/linha-screen-dark.webp']}"`));

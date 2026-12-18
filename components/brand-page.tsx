@@ -131,7 +131,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
               <p>{copy.sizes}</p>
               <div className="brand-links">
                 <a download href={path('icon', 'png')}>{copy.icon} PNG</a>
-                <a download href={path('appicon-dark')}>{copy.icon} SVG</a>
+                <a download href={path('appicon-light')}>{copy.icon} SVG</a>
                 <a download href="/favicon.ico">{copy.favicon} ICO</a>
                 <a download href={path('favicon')}>{copy.favicon} SVG</a>
                 <a download href={path('avatar', 'png')}>{copy.avatar} PNG</a>

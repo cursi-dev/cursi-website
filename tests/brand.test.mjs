@@ -47,7 +47,7 @@ test('the neutral entry and 404 use the current Ponto justo assets', async () =>
   }
 });
 
-test('every full-color logo and icon uses the primary wordmark blue, including in the kit', async () => {
+test('the dot follows the background in every full-color logo and icon, including in the kit', async () => {
   const kit = unzipSync(await read('/brand/cursi-brand.zip'));
   const variants = ['wordmark', 'symbol', 'lockup', 'compact', 'appicon']
     .flatMap(name => [name + '-light', name + '-dark']);
@@ -57,7 +57,9 @@ test('every full-color logo and icon uses the primary wordmark blue, including i
     assert.deepEqual(Buffer.from(kit['svg/' + file]), svg);
     const dots = [...svg.toString().matchAll(/id="p\d+-ponto" fill="([^"]+)"/g)];
     const count = /^(lockup|compact)-/.test(name) ? 2 : 1;
-    assert.deepEqual(dots.map(dot => dot[1]), Array(count).fill('#3A50CA'), file);
+    // Ultramarine on light surfaces. Light blue on ultramarine or dark ones.
+    const onLight = /^(wordmark|symbol|lockup|compact)-light$/.test(name);
+    assert.deepEqual(dots.map(dot => dot[1]), Array(count).fill(onLight ? '#3A50CA' : '#9EAEFF'), file);
   }
 });
 
@@ -87,7 +89,7 @@ test('kit includes current vector masters and platform icons', async () => {
   }
 });
 
-test('icons retain the ultramarine dot and only browser icons have transparent corners', async () => {
+test('icons keep the light blue dot and only browser icons have transparent corners', async () => {
   for (const size of [16, 32, 48, 64, 96, 128, 180, 192, 512, 1024]) {
     const path = size === 180 ? '/icons/apple-touch-icon.png' : size === 1024 ? '/brand/cursi-icon.png' : '/icons/icon-' + size + '.png';
     const { data, info } = await sharp(await read(path)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -95,9 +97,18 @@ test('icons retain the ultramarine dot and only browser icons have transparent c
     assert.equal(info.height, size);
     // An interior pixel shared by the micro and full-size dots, away from antialiasing.
     const dot = (Math.floor(size * 0.72) * size + Math.floor(size * 0.74)) * 4;
-    assert.equal(data.toString('hex', dot, dot + 4), '3a50caff', path);
+    assert.equal(data.toString('hex', dot, dot + 4), '9eaeffff', path);
     // At 16 px the antialiased corner covers about 1% of the first pixel.
     if (size <= 128) assert.ok(data[3] <= 5, path);
     else assert.equal(data[3], 255, path);
   }
+});
+
+test('the manifest offers a maskable icon that fills the square', async () => {
+  const { icons } = JSON.parse(await read('/manifest.webmanifest'));
+  const icon = icons.find(({ purpose }) => purpose === 'maskable');
+  assert.equal(icon.src, hashedAssets['icons/icon-maskable-512.png']);
+  const { data, info } = await sharp(await read(icon.src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.equal(info.width, 512);
+  assert.equal(data[3], 255);
 });
