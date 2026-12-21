@@ -63,6 +63,8 @@ Os arquivos gerados em `public/social/book-*.png` são versionados.
 
 ## Apps
 
+Para revisar disponibilidade, planos e encaminhamento de suporte, consulte o [guia de assinaturas dos aplicativos](docs/app-subscriptions.md).
+
 | App | Proposta | Saiba mais |
 | --- | --- | --- |
 | <img src="public/apps/linha.webp" width="48" height="48" alt="Ícone do Linha" /> **Linha** | Organize a semana com uma tarefa por linha e guarde o que pode esperar em listas sem data. | [uselinha.com](https://uselinha.com) |
